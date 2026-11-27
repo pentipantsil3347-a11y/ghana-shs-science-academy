@@ -10,6 +10,9 @@ A browser-based digital textbook project for learners in Ghana's SHS Science lea
 - Expanded SHS 1 Physics starter lessons covering measurement and SI units, scalars and vectors, matter and particle theory, kinematics, motion graphs, uniform acceleration, Newton’s laws, force and pressure; includes diagrams and a ten-question quiz
 - Physics interactive simulations: acceleration calculator, Newton’s second-law force explorer and pressure/contact-area model
 - SHS 1 Physics now includes detailed Heat and Thermometry plus Waves, plane and curved mirrors, refraction and total internal reflection lessons, with labelled diagrams, worked examples and 7 additional quiz questions
+- SHS 1 Physics now covers all 11 opening curriculum topic sections: measurement, matter, kinematics, dynamics, heat, waves/optics, electrostatics, magnetostatics, analogue electronics, atomic physics and nuclear physics
+- Physics practice bank expanded with additional heat, waves, electricity, electronics and nuclear questions
+- Physics simulations include thermometer scale conversion, wave speed, Snell's law, electric charge interactions and magnetic pole interactions, alongside motion, force and pressure models
 - Physics simulations: Celsius-to-Kelvin thermometer scale explorer, wave speed/frequency/wavelength calculator and Snell's law refraction explorer
 - Expanded SHS 1 Chemistry foundation lesson covering matter, particle theory, atoms, symbols and formulae, chemical equations, the mole, solution concentration and laboratory safety, with a ten-question practice quiz
 - Chemistry diagrams: particle arrangements in solids, liquids and gases; a labelled simplified atom
