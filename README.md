@@ -7,6 +7,8 @@ A browser-based digital textbook project for learners in Ghana's SHS Science lea
 - Core subjects: English Language, Mathematics, Social Studies and Core Physical Education and Health (PEH)
 - Electives: Additional Mathematics, ICT, Biology, Chemistry and Physics
 - Expanded SHS 1 Biology lesson and ten-question practice quiz
+- Expanded SHS 1 Physics starter lessons covering measurement and SI units, scalars and vectors, matter and particle theory, kinematics, motion graphs, uniform acceleration, Newton’s laws, force and pressure; includes diagrams and a ten-question quiz
+- Physics interactive simulations: acceleration calculator, Newton’s second-law force explorer and pressure/contact-area model
 - Expanded SHS 1 Chemistry foundation lesson covering matter, particle theory, atoms, symbols and formulae, chemical equations, the mole, solution concentration and laboratory safety, with a ten-question practice quiz
 - Chemistry diagrams: particle arrangements in solids, liquids and gases; a labelled simplified atom
 - Chemistry interactive simulations: particle-state model, mole calculator and balanced-equation explorer
