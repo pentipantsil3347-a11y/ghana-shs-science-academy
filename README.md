@@ -58,3 +58,9 @@ Biology has an expanded SHS 1 lesson for Strand 1, Sub-strand 1 (Biology as the 
 
 ## Technology
 Plain HTML, CSS and JavaScript. No external dependencies.
+
+
+## Mathematics development update
+- SHS 1 Mathematics starter lessons: number systems, sets, standard form, algebra, equations, geometry, mensuration, coordinate graphs, functions, statistics, probability and right-triangle trigonometry; includes an 8-question auto-marked quiz
+- SHS 1 Additional Mathematics starter lessons: functions and inverses, quadratics, sequences and series, binomial expansion, differentiation, integration, vectors and radians; includes an 8-question auto-marked quiz
+- Mathematics simulations: straight-line graph and quadratic explorer, right-triangle trigonometry calculator, and a derivative/tangent-gradient explorer
