@@ -21,7 +21,7 @@ Official references:
 - [NaCCA Secondary Education Curriculum documents](https://nacca.gov.gh/secondary-education-curriculum/)
 
 ## Content status
-Biology currently has a starter lesson. The other eight subjects are catalogued but their full SHS 1–3 topic sequences, lessons, practical work and assessments have not yet been written. Interactive simulations are available as introductory learning models; they do not replace the complete subject lessons or supervised practical work. These will be developed from the matching official NaCCA curriculum documents, not guessed from older syllabuses.
+Biology now has an expanded SHS 1 lesson for Strand 1, Sub-strand 1 (Biology as the Science of Life), aligned to the curriculum learning outcomes on Biology's importance and branches, the scientific method, symmetry/orientation/sectioning, and safe microscope use. Its practice quiz includes ten questions. The other eight subjects are catalogued but their full SHS 1–3 topic sequences, lessons, practical work and assessments have not yet been written. Interactive simulations are available as introductory learning models; they do not replace the complete subject lessons or supervised practical work. These will be developed from the matching official NaCCA curriculum documents, not guessed from older syllabuses.
 
 ## Planned next steps
 1. Add curriculum maps and learning indicators for every subject in the Science combination.
