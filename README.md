@@ -14,6 +14,19 @@ A browser-based digital textbook project for learners in Ghana's SHS Science lea
 - Search and responsive layout for desktop and mobile browsers
 - Interactive simulations for microscope magnification, particle states, motion and speed, straight-line graphs, quadratic roots, binary conversion, sentence structure, population growth and exercise heart-rate estimates
 
+## View the real website
+
+**Run it immediately on your computer:** open the repository, choose `index.html`, then use the Download raw file option and open the downloaded file in Chrome or Edge. Alternatively, download the repository as a ZIP, extract it, and double-click `index.html`. The app is a static website and does not need installation.
+
+**Publish it free with GitHub Pages:**
+1. Open the repository on GitHub.
+2. Select **Settings** → **Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Choose branch **main** and folder **/ (root)**, then click **Save**.
+5. Wait for GitHub Pages to finish publishing. The public address will be `https://pentipantsil3347-a11y.github.io/ghana-shs-science-academy/`.
+
+If the page is not available immediately, wait a few minutes and refresh the Pages settings screen to check the deployment status.
+
 ## Run locally
 Open `index.html` in a modern browser. No build step or package installation is required.
 
