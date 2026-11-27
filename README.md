@@ -126,3 +126,7 @@ The Biology textbook has also been extended with lessons on cellular respiration
 ### Latest Biology textbook expansion
 
 The Biology SHS1 starter textbook now includes lessons 21–24 on leaf structure and photosynthesis investigations, plant reproduction and pollination, seed structure and germination, and disease, pathogens and immunity. These lessons include labelled in-text diagrams, embedded photosynthesis and germination explorers, and additional revision questions. The starch-test practical includes an ethanol flame-safety warning. The curriculum remains an expanding starter resource and should not yet be described as complete SHS1–SHS3 coverage.
+
+### Biology expansion: variation, evolution, enzymes and cell division
+
+The Biology textbook now includes lessons 25–28 on continuous and discontinuous variation, sources of genetic and environmental variation, natural selection and evolution, enzyme action and factors affecting enzyme activity, and mitosis compared with meiosis. The lessons include labelled diagrams and embedded interactive explorers for variation data, enzyme activity and cell-division outcomes. Eight revision questions have also been added. These additions expand the learning materials but do not yet represent complete SHS1–SHS3 curriculum coverage.
