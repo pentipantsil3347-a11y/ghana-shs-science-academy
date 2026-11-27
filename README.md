@@ -130,3 +130,5 @@ The Biology SHS1 starter textbook now includes lessons 21–24 on leaf structure
 ### Biology expansion: variation, evolution, enzymes and cell division
 
 The Biology textbook now includes lessons 25–28 on continuous and discontinuous variation, sources of genetic and environmental variation, natural selection and evolution, enzyme action and factors affecting enzyme activity, and mitosis compared with meiosis. The lessons include labelled diagrams and embedded interactive explorers for variation data, enzyme activity and cell-division outcomes. Eight revision questions have also been added. These additions expand the learning materials but do not yet represent complete SHS1–SHS3 curriculum coverage.
+
+Biology lessons 29–30 now cover ecology fieldwork (quadrat and transect sampling, representative samples, mean estimates and fieldwork ethics) and plant mineral nutrition (nitrate, magnesium, phosphate and potassium ions, soil care and sustainable fertiliser use). The ecology lesson includes an embedded quadrat estimator and labelled sampling diagram; four revision questions have been added.
