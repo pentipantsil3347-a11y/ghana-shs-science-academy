@@ -122,3 +122,7 @@ The Biology textbook now includes additional lessons on plant transport (xylem, 
 
 
 The Biology textbook has also been extended with lessons on cellular respiration and human gas exchange, excretion and the urinary system, homeostasis, and human reproduction. New labelled diagrams are embedded in relevant lessons, alongside an interactive minute-ventilation calculation activity and six revision questions. Coverage remains in progress across SHS 1–3.
+
+### Latest Biology textbook expansion
+
+The Biology SHS1 starter textbook now includes lessons 21–24 on leaf structure and photosynthesis investigations, plant reproduction and pollination, seed structure and germination, and disease, pathogens and immunity. These lessons include labelled in-text diagrams, embedded photosynthesis and germination explorers, and additional revision questions. The starch-test practical includes an ethanol flame-safety warning. The curriculum remains an expanding starter resource and should not yet be described as complete SHS1–SHS3 coverage.
