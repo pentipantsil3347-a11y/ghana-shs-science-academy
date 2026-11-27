@@ -98,3 +98,11 @@ Plain HTML, CSS and JavaScript. No external dependencies.
 - Embedded three interactive activities directly in the relevant Physics lessons: Newton's second-law force explorer, wave-speed calculator, and Ohm's-law circuit explorer.
 - Added six revision questions covering energy, power, circuits, density and wave speed.
 - Existing introductory coverage across the eleven Physics strands remains in place. The new material is an extension of the SHS 1 starter resource, not a claim of complete SHS 1–3 curriculum coverage.
+
+
+## Mathematics and Additional Mathematics textbook expansion
+- Expanded the Mathematics starter textbook with lessons on simultaneous linear equations and rates, percentage change and simple interest, including worked examples and solution checks.
+- Embedded a simple-interest calculator directly in the Mathematics finance lesson, using Ghana cedi examples and a note that it is a classroom model rather than a bank quote.
+- Expanded Additional Mathematics with logarithms and exponential equations, plus trigonometric functions, identities and periodicity.
+- Embedded logarithm/exponent and trigonometric-ratio explorers in the matching Additional Mathematics lessons.
+- Added eight revision questions across the two subjects. These additions deepen the SHS 1 starter books; full SHS 1–3 indicator-by-indicator coverage is still ongoing.
