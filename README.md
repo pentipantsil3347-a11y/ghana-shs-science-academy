@@ -106,3 +106,11 @@ Plain HTML, CSS and JavaScript. No external dependencies.
 - Expanded Additional Mathematics with logarithms and exponential equations, plus trigonometric functions, identities and periodicity.
 - Embedded logarithm/exponent and trigonometric-ratio explorers in the matching Additional Mathematics lessons.
 - Added eight revision questions across the two subjects. These additions deepen the SHS 1 starter books; full SHS 1–3 indicator-by-indicator coverage is still ongoing.
+
+
+## Chemistry textbook expansion
+- Added detailed lessons on oxidation and reduction, electrolysis, and rates of chemical reactions, including collision theory, activation energy, catalysts and fair-test planning.
+- Embedded an interactive pH/universal-indicator colour explorer in the acids, bases and neutralisation lesson.
+- Added labelled schematic diagrams for an electrolytic cell and particle-collision comparison directly in the relevant textbook lessons.
+- Added four Chemistry revision questions covering redox, electrode attraction, reaction-rate factors and catalysts.
+- Practical safety reminder: electrolysis and chemical demonstrations must use teacher-approved materials, low-voltage equipment where applicable, and direct teacher supervision.
