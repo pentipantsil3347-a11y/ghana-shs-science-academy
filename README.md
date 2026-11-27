@@ -18,7 +18,7 @@ A browser-based digital textbook project for learners in Ghana's SHS Science lea
 - Physics simulations: Celsius-to-Kelvin thermometer scale explorer, wave speed/frequency/wavelength calculator and Snell's law refraction explorer
 - Expanded SHS 1 Chemistry foundation lesson covering matter, particle theory, atoms, symbols and formulae, chemical equations, the mole, solution concentration and laboratory safety, with a ten-question practice quiz
 - Chemistry diagrams: particle arrangements in solids, liquids and gases; a labelled simplified atom
-- Chemistry interactive simulations: particle-state model, mole calculator and balanced-equation explorer
+- Chemistry interactive simulations: particle-state model and an in-topic chemical-equation balancing explorer
 - Local-device progress marker for the Biology starter lesson
 - Search and responsive layout for desktop and mobile browsers
 - Textbook-first learning experience: relevant interactive simulations are embedded inside the topic where learners need them; the separate simulations menu has been removed
@@ -77,3 +77,10 @@ Plain HTML, CSS and JavaScript. No external dependencies.
 - **Core PEH inline activity:** a rough age-based heart-rate estimate (220 − age) embedded in the fitness topic, with a clear warning that it is not a diagnosis, target or individual exercise prescription.
 - Both subjects include an eight-question auto-marked revision quiz and a reflection/application prompt after each topic.
 - These are introductory SHS 1 learning materials, not complete curriculum-indicator coverage. SHS 2 and SHS 3 content remains to be developed and checked against current NaCCA curriculum documents.
+
+
+## Chemistry textbook expansion
+- Added four illustrated SHS 1 foundation-extension topics: electron arrangement and ions; periodic-table structure and element families; ionic and covalent bonding; and acids, bases, indicators, pH and neutralisation.
+- Added an interactive balancing activity directly inside the chemical-equations topic. Learners adjust coefficients in H₂ + O₂ → H₂O and receive live atom counts for both sides.
+- Expanded the Chemistry revision quiz from 10 to 18 questions.
+- The new material extends the introductory foundation and should be mapped against the current NaCCA scheme of learning by teachers; it does not claim complete SHS 1 Chemistry curriculum coverage.
