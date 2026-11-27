@@ -119,3 +119,6 @@ Plain HTML, CSS and JavaScript. No external dependencies.
 ### Biology textbook expansion
 
 The Biology textbook now includes additional lessons on plant transport (xylem, phloem and transpiration), human nutrition and digestion, human circulation, and genetics (DNA, genes, inheritance, mitosis and meiosis). Labelled SVG diagrams are embedded in the relevant lessons, and the genetics lesson includes an interactive allele-combination activity. These are growing SHS starter materials, not a claim of complete SHS 1–3 curriculum coverage.
+
+
+The Biology textbook has also been extended with lessons on cellular respiration and human gas exchange, excretion and the urinary system, homeostasis, and human reproduction. New labelled diagrams are embedded in relevant lessons, alongside an interactive minute-ventilation calculation activity and six revision questions. Coverage remains in progress across SHS 1–3.
