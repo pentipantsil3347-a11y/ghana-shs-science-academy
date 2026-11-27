@@ -7,7 +7,9 @@ A browser-based digital textbook project for learners in Ghana's SHS Science lea
 - Core subjects: English Language, Mathematics, Social Studies and Core Physical Education and Health (PEH)
 - Electives: Additional Mathematics, ICT, Biology, Chemistry and Physics
 - Expanded SHS 1 Biology lesson and ten-question practice quiz
-- Introductory SHS 1 Chemistry lesson (Physical Chemistry: Matter and Its Properties) with a ten-question practice quiz
+- Expanded SHS 1 Chemistry foundation lesson covering matter, particle theory, atoms, symbols and formulae, chemical equations, the mole, solution concentration and laboratory safety, with a ten-question practice quiz
+- Chemistry diagrams: particle arrangements in solids, liquids and gases; a labelled simplified atom
+- Chemistry interactive simulations: particle-state model, mole calculator and balanced-equation explorer
 - Local-device progress marker for the Biology starter lesson
 - Search and responsive layout for desktop and mobile browsers
 - Interactive simulations for microscope magnification, particle states, motion and speed, straight-line graphs, quadratic roots, binary conversion, sentence structure, population growth and exercise heart-rate estimates
@@ -23,10 +25,10 @@ Official references:
 - [NaCCA Secondary Education Curriculum documents](https://nacca.gov.gh/secondary-education-curriculum/)
 
 ## Content status
-Biology has an expanded SHS 1 lesson for Strand 1, Sub-strand 1 (Biology as the Science of Life), aligned to the curriculum learning outcomes on Biology's importance and branches, the scientific method, symmetry/orientation/sectioning, and safe microscope use. Its practice quiz includes ten questions. Chemistry now has an opening SHS 1 lesson for Strand 1 (Physical Chemistry), Sub-strand 1 (Matter and Its Properties), introducing Chemistry, everyday chemical processes, laboratory safety, states of matter and atomic structure, with a ten-question quiz. The remaining seven subjects are catalogued but their full SHS 1–3 topic sequences, lessons, practical work and assessments have not yet been written. Interactive simulations are available as introductory learning models; they do not replace the complete subject lessons or supervised practical work. These will be developed from the matching official NaCCA curriculum documents, not guessed from older syllabuses.
+Biology has an expanded SHS 1 lesson for Strand 1, Sub-strand 1 (Biology as the Science of Life), aligned to the curriculum learning outcomes on Biology's importance and branches, the scientific method, symmetry/orientation/sectioning, and safe microscope use. Its practice quiz includes ten questions. Chemistry now has an expanded SHS 1 foundation lesson for Strand 1 (Physical Chemistry), Sub-strand 1 (Matter and Its Properties). It covers everyday chemical processes, laboratory safety, states of matter, atomic structure, symbols and formulae, chemical equations, the mole and solution concentration, with diagrams and a ten-question quiz. The added quantitative sections are taught as foundation extensions and should be checked against the current school scheme of learning. The remaining seven subjects are catalogued but their full SHS 1–3 topic sequences, lessons, practical work and assessments have not yet been written. Interactive simulations are available as introductory learning models; they do not replace the complete subject lessons or supervised practical work. These will be developed from the matching official NaCCA curriculum documents, not guessed from older syllabuses.
 
 ## Planned next steps
-1. Complete the SHS 1 Chemistry sequence, including the mole concept, equations and quantitative chemistry.
+1. Continue expanding SHS 1 Chemistry with worked examples, practical activities, quantitative chemistry and further topic coverage.
 2. Add curriculum maps and learning indicators for the remaining subjects.
 3. Build each subject's SHS 1, SHS 2 and SHS 3 textbook lessons.
 3. Add diagrams, worked examples, practical activities and Ghana-based examples.
