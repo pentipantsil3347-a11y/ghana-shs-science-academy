@@ -114,3 +114,8 @@ Plain HTML, CSS and JavaScript. No external dependencies.
 - Added labelled schematic diagrams for an electrolytic cell and particle-collision comparison directly in the relevant textbook lessons.
 - Added four Chemistry revision questions covering redox, electrode attraction, reaction-rate factors and catalysts.
 - Practical safety reminder: electrolysis and chemical demonstrations must use teacher-approved materials, low-voltage equipment where applicable, and direct teacher supervision.
+
+
+### Biology textbook expansion
+
+The Biology textbook now includes additional lessons on plant transport (xylem, phloem and transpiration), human nutrition and digestion, human circulation, and genetics (DNA, genes, inheritance, mitosis and meiosis). Labelled SVG diagrams are embedded in the relevant lessons, and the genetics lesson includes an interactive allele-combination activity. These are growing SHS starter materials, not a claim of complete SHS 1–3 curriculum coverage.
