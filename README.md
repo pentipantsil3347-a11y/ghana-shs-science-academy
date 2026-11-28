@@ -202,3 +202,8 @@ The opening unit now includes seven sequential lessons for NaCCA Year One, Stran
 ### Additional Mathematics — Year One, Strand 2: Spatial Sense
 
 Added eight SHS 1 lessons under **Geometric Reasoning and Measurement → Spatial Sense**, covering straight and parallel/perpendicular lines, coordinate distance, midpoints, internal and external ratio division, gradients and line equations, perpendicular bisectors, point-to-line and parallel-line distances, acute angles between lines, and two-dimensional vectors. The lessons are mapped to the four NaCCA learning outcomes and the 11 learning indicators across content standards 1.2.1.CS.1 and 1.2.1.CS.2. Three topic-specific SVG diagrams and embedded vector-resultant, perpendicular-distance, and angle-between-lines calculators are included. Curriculum alignment and mathematical examples should still be checked by an Additional Mathematics teacher before being marked verified.
+
+
+### Additional Mathematics — Year One, Strand 2, Sub-strand 2: Measurement of Triangles
+
+Seven original SHS 1 lessons cover right-triangle trigonometric ratios; angles of elevation and depression; exact special-angle values; radian measure and arc length; the unit circle; quadrantal angles; and mixed applications. Topic-specific labelled SVG diagrams and embedded height/arc-length calculators are included in the relevant lessons. Curriculum references use NaCCA Year One learning outcomes 1.2.2.LO.1–LO.2, content standard 1.2.2.CS.1 and learning indicators 1.2.2.LI.1–LI.4. This is a developing resource and requires subject-teacher review.
