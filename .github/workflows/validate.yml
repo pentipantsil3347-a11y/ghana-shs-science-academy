@@ -52,7 +52,7 @@ jobs:
                 const pending = [...document.querySelectorAll('.pending-topic')].map(x => x.innerText.trim());
                 const rows = [...document.querySelectorAll('button.topic-open')];
                 const targets = rows.map(button => {
-                  const match = (button.getAttribute('onclick') || '').match(/openTextbookTopic\\('([^']+)'\\)/);
+                  const match = (button.getAttribute('onclick') || '').match(/openTextbookTopic\('([^']+)'\)/);
                   return match ? match[1] : null;
                 });
                 const missing = targets.filter(id => !id || !document.getElementById(id));
