@@ -38,6 +38,23 @@ A browser-based digital textbook project for learners in Ghana's SHS Science lea
 
 If the page is not available immediately, wait a few minutes and refresh the Pages settings screen to check the deployment status.
 
+
+## Professional learning tools added
+
+- **Curriculum map:** browse SHS 1, SHS 2 and SHS 3 and see the mapping status for all nine subjects. Items remain labelled draft/in progress until their official NaCCA strands, sub-strands, content standards and learning indicators are checked. Do not treat a draft label as curriculum verification.
+- **Topic completion:** mark individual textbook topics complete; completion is counted on the progress page.
+- **Bookmarks and personal notes:** save a lesson for revision and write topic-specific notes. These are stored locally in the current browser.
+- **Subject glossary:** searchable starter definitions across the nine subjects.
+- **Reading accessibility:** increase or decrease text size and switch between light and dark reading themes.
+- **Installable/offline shell:** the web app manifest and service worker allow supported browsers to install the app and cache its core shell after the first successful online visit. The current offline cache is an app shell, not a guarantee that every external image or resource is available offline.
+- **Mobile navigation:** the subject navigation and learning tools adapt to narrow screens.
+
+## Content quality and coverage status
+
+This is an actively developing learning platform, not yet a complete, teacher-verified SHS 1–3 textbook library. The first Biology sub-strand has the most detailed curriculum-led treatment. Chemistry and the other subjects have starter lessons and subject-specific learning visuals, but their full official strand/sub-strand/indicator maps, all year-level chapters, expanded practical work, and teacher review are still outstanding. All nine subjects must be completed and checked individually before the platform can claim full curriculum coverage.
+
+The content is original and uses established Ghanaian textbook series as pedagogical inspiration only; it does not reproduce their copyrighted chapters, diagrams or question banks. Before classroom use, teachers should review scientific accuracy, curriculum alignment, worked solutions, diagrams, practical safety and assessment quality.
+
 ## Run locally
 Open `index.html` in a modern browser. No build step or package installation is required.
 
