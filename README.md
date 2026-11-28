@@ -138,3 +138,7 @@ Biology lessons 31–34 add nervous coordination and reflex arcs, endocrine coor
 
 ### Latest Biology expansion
 The Biology textbook now includes lessons 35–37 on nutrient cycles and ecological succession, population growth and carrying capacity, and pollution, biodiversity and conservation. The new material includes a labelled nitrogen-cycle diagram, a population-growth diagram, interactive population/carrying-capacity and nutrient-runoff explorers, and four additional quiz questions. These are ongoing curriculum expansions, not a claim of complete SHS1–SHS3 coverage.
+
+
+### Biology lessons 38–40
+Added human support and movement, bones and joints, and plant responses including tropisms and plant hormones. The lessons include labelled arm-muscle and phototropism diagrams, an interactive light-direction explorer, and four additional Biology quiz questions. Curriculum development remains ongoing.
