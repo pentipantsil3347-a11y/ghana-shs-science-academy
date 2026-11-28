@@ -232,3 +232,5 @@ Added six sequential lessons aligned to the six Year One NaCCA learning indicato
 ### Additional Mathematics — SHS 2, Strand 1, Sub-strand 1: Applications of Algebra (opening unit)
 
 Added the first three sequential lessons from the Year Two NaCCA curriculum: De Morgan's laws of sets; applying set theory to real-life problems; and binomial expansion for approximation. Each lesson includes worked examples, practice questions, curriculum-alignment metadata and an original topic-specific SVG diagram. The SHS 2 lesson page is connected to the existing SHS 1–3 year selector. This is an opening unit, not complete SHS 2 coverage; remaining learning outcomes and indicators are still in progress. Teacher review pending.
+
+The SHS 2 set-law and binomial lessons also include embedded interactive tools: a De Morgan's law set checker and a binomial partial-expansion approximator.
