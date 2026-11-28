@@ -14,7 +14,7 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
           if (scripts.length !== 1) throw new Error('Expected exactly one inline application script; found ' + scripts.length);
           fs.writeFileSync('/tmp/app.js', scripts[0][1]);
           NODE
@@ -49,7 +49,7 @@ jobs:
               if (id === 'english') {
                 const group = page.locator('details.topic-group').first();
                 if (await group.count()) {
-                  await group.locator('summary').click();
+                  if (!await group.evaluate(el => el.open)) await group.locator('summary').click();
                   if (!await group.evaluate(el => el.open)) throw new Error('English strand did not expand');
                   const read = page.locator('button.topic-open').first();
                   if (await read.count()) {
