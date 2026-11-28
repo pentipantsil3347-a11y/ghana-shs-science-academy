@@ -207,3 +207,8 @@ Added eight SHS 1 lessons under **Geometric Reasoning and Measurement → Spatia
 ### Additional Mathematics — Year One, Strand 2, Sub-strand 2: Measurement of Triangles
 
 Seven original SHS 1 lessons cover right-triangle trigonometric ratios; angles of elevation and depression; exact special-angle values; radian measure and arc length; the unit circle; quadrantal angles; and mixed applications. Topic-specific labelled SVG diagrams and embedded height/arc-length calculators are included in the relevant lessons. Curriculum references use NaCCA Year One learning outcomes 1.2.2.LO.1–LO.2, content standard 1.2.2.CS.1 and learning indicators 1.2.2.LI.1–LI.4. This is a developing resource and requires subject-teacher review.
+
+
+### Additional Mathematics — Year One, Strand 3, Sub-strand 1: Principles of Calculus
+
+Six original SHS 1 lessons introduce limits, one-sided limits and limits at infinity, continuity, derivatives from first principles, basic differentiation rules and trigonometric derivatives, and rates of change/increasing and decreasing behaviour. Topic-specific labelled diagrams and two embedded interactive explorers (a limit table input and a secant-gradient approximation) support the lessons. The lessons are aligned to the Year One content standard I.3.I.CS.I and learning indicators I.3.I.LI.I–I.3.I.LI.6 in the NaCCA Additional Mathematics curriculum. The curriculum's six indicators are covered across the six lessons; LI.4 is developed in two lessons to connect the limit definition with differentiation rules. Teacher review remains pending.
