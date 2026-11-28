@@ -263,3 +263,13 @@ Recent curriculum-aligned development in `index.html`:
 - **Physics:** seven additional chapters expand density/pressure, motion graphs, Newton's laws and momentum, heat capacity/latent heat, waves, magnetism/electromagnetic induction and analogue electronics.
 
 The curriculum outline is intended to make missing chapters visible rather than hide them. Chapter counts alone do not establish full coverage: learning indicators, diagrams, worked examples, practical investigations, embedded simulations and assessment questions still need a systematic audit and teacher review. Additional Mathematics and Biology also remain subject to that audit. Do not mark SHS 1 complete or unlock later years until this review is finished.
+
+
+## Navigation and update reliability — 28 November 2026
+
+- Reworked SHS strand topic entries into full-width, touch-friendly buttons so the complete topic row opens the corresponding textbook chapter on mobile.
+- Improved topic opening: the textbook chapter panel is expanded before scrolling, and an explicit message is shown if a chapter target is missing.
+- Updated the service-worker cache version to invalidate the previous app shell and request a service-worker update when the app loads.
+- The page remains network-first for HTML, with the cached page retained as an offline fallback.
+
+These changes improve navigation and release visibility. They do **not** certify that every SHS 1 curriculum indicator, explanation, diagram, practical activity, quiz or simulation has passed a complete subject-teacher audit. SHS 1 remains the required completion priority across all nine subjects; SHS 2 and SHS 3 stay locked.
