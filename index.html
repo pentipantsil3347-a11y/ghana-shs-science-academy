@@ -411,11 +411,12 @@ const extra=[
 {id:"ict-security",title:"12. Data and information security",body:`<p><b>Data security</b> protects digital information from unauthorised access, alteration, loss or destruction. The confidentiality, integrity and availability (CIA) model is a useful way to describe security goals: only authorised people should see data; data should remain accurate; and authorised users should be able to access it when needed.</p><h3>Threats and protection</h3><p>Threats include malware, phishing, weak passwords, stolen devices, accidental deletion, unsafe downloads and social engineering. Use long, unique passwords or passphrases, enable multi-factor authentication where available, update software, use reputable security tools and avoid unknown links or attachments.</p><h3>Backups and access control</h3><p>Backups allow information to be restored after loss or ransomware. Keep more than one copy and, where possible, keep one copy separate from the device. Give users only the access they need. Log out of shared computers and lock devices when unattended.</p><h3>Privacy and responsible data handling</h3><p>Collect only information needed for a legitimate purpose. Explain how it will be used, keep it secure and do not share another person's data without permission or lawful authority. If an account may be compromised, change credentials using the official service, notify the responsible adult or administrator and follow the organisation's incident procedure.</p><div class="book-task"><b>Scenario:</b> A classmate receives an email claiming their school account will be closed unless they click a link and enter a password. Identify warning signs and describe safe steps to take without clicking the link.</div>`}
 ];
 const groups=[
-{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 1: Organising, Managing and Presenting Information Using Essential Productivity Tools",items:extra.slice(0,2)},
-{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 2: Emerging Technologies and Applications",items:[extra[2]]},
-{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 3: Connecting and Communicating Online",items:[extra[3]]},
-{strand:"Strand 2: Network Systems for Transmitting Information",sub:"Sub-strand 1: Guided and Unguided Network Systems",items:[extra[4]]},
-{strand:"Strand 2: Network Systems for Transmitting Information",sub:"Sub-strand 2: Data and Information Security",items:[extra[5]]}
+{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 1: Organising, Managing and Presenting Information Using Essential Productivity Tools",items:[ictSections[2],...extra.slice(0,2)]},
+{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 2: Emerging Technologies and Applications",items:[extra[2],ictSections[0]]},
+{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 3: Connecting and Communicating Online",items:[extra[3],ictSections[3]]},
+{strand:"Strand 2: Network Systems for Transmitting Information",sub:"Sub-strand 1: Guided and Unguided Network Systems",items:[extra[4],ictSections[3]]},
+{strand:"Strand 2: Network Systems for Transmitting Information",sub:"Sub-strand 2: Data and Information Security",items:[extra[5],ictSections[4]]}
+ ,{strand:"Supplementary foundation chapters",sub:"Computer systems, binary representation and computational thinking",items:[ictSections[1],ictSections[5]]}
 ];
 return curriculumTopicListPage("ict","ICT",[...ictSections,...extra],groups,"Build practical digital skills across all five official SHS 1 ICT sub-strands: productivity tools, emerging technologies, online communication, networks and information security. Complete the computer-based activities using school-approved devices and accounts.");
 }
@@ -443,6 +444,7 @@ const groups=[
 {strand:"Strand 6: Production, Exchange and Creativity",sub:"Sub-strand 2: Entrepreneurship, Workplace Culture and Productivity",items:[extra[7]]},
 {strand:"Strand 6: Production, Exchange and Creativity",sub:"Sub-strand 3: Consumer Rights, Protection and Responsibilities",items:[extra[8]]},
 {strand:"Strand 6: Production, Exchange and Creativity",sub:"Sub-strand 4: Financial Literacy",items:[extra[9]]}
+ ,{strand:"Supplementary foundation chapters",sub:"Additional society, culture, environment and governance topics",items:socialSections}
 ];
 return curriculumTopicListPage("social","Social Studies",[...socialSections,...extra],groups,"Study Africa's geography and history, civic responsibility, ethics, civilisations, economic activity, enterprise, consumer protection and financial literacy. Use historical sources critically and connect concepts to Ghanaian communities and everyday decisions.");
 }
@@ -460,6 +462,7 @@ const groups=[
 {strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 3: Gymnastics",items:[extra[2]]},
 {strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 4: Organised Sports Participation",items:[extra[3]]},
 {strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 5: Health and Wellness",items:[extra[4]]}
+ ,{strand:"Supplementary foundation chapters",sub:"Fitness foundations, exercise, body systems, nutrition and safety",items:pehSections}
 ];
 return curriculumTopicListPage("pehcore","Core Physical Education and Health",[...pehSections,...extra],groups,"Explore all five SHS 1 Physical Activity and Health sub-strands. Practical work must be adapted to learner ability, equipment, school facilities and teacher supervision.");
 }
