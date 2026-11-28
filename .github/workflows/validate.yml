@@ -41,7 +41,7 @@ jobs:
               const card = page.locator('button.subject[data-id="'+id+'"]');
               await card.scrollIntoViewIfNeeded();
               await card.click();
-              console.log('DEBUG',id,'onclick=',await card.getAttribute('onclick'),'app=',(await page.locator('#app').innerText()).slice(0,700),'errors=',errors);
+              console.log('DEBUG',id,'app=',(await page.locator('#app').innerText()).slice(0,900),'levelCount=',await page.locator('.level-card[data-year="SHS 1"]').count(),'errors=',errors);
               if (!await page.locator('.level-card[data-year="SHS 1"]').isVisible()) throw new Error(id+' did not open the SHS class selection');
               await page.locator('.level-card[data-year="SHS 1"]').click();
               if (!await page.locator('#app').innerText().then(t => t.toLowerCase().includes(id==='pehcore'?'physical education':id.replace('-',' ')))) {
