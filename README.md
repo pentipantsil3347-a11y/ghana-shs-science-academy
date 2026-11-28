@@ -222,3 +222,8 @@ Added four textbook lessons aligned to the Year One NaCCA curriculum: tangent eq
 ### Additional Mathematics — SHS 1 Strand 4, Sub-strand 1: Organising, Representing and Interpreting Data
 
 Added eight sequential lessons aligned with the eight Year One NaCCA learning indicators: data collection and sampling; data types and measurement scales; frequency tables; bar, pie and line graphs; histograms and cumulative frequency curves; selecting and interpreting statistical displays; mean, median and mode; and measures of dispersion including range, quartiles, interquartile range, variance and standard deviation. Includes original labelled diagrams and embedded frequency-table and descriptive-statistics calculators. Curriculum alignment references I.4.1.LO.1–LO.2, I.4.1.CS.1 and I.4.1.LI.1–LI.8. Teacher review remains pending.
+
+
+### Additional Mathematics — SHS 1, Strand 4, Sub-strand 2: Making Predictions with Data
+
+Added six sequential lessons aligned to the six Year One NaCCA learning indicators: the fundamental counting principle; permutations; combinations; simplifying permutation and combination expressions; probability terminology, experiments and sample spaces; and relative frequency/experimental probability. The lessons include original topic-specific labelled SVG diagrams, a permutation/combination calculator, and an embedded coin-toss experiment. Curriculum references: learning outcomes I.4.2.LO.1–LO.2, content standard I.4.2.CS.I and learning indicators I.4.2.LI.I–LI.6. Teacher review remains pending; this does not mean the full SHS 1–3 curriculum is complete.
