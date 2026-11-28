@@ -376,8 +376,57 @@ const additionalMathsApplicationsAlignment={
 };
 function renderBookSections(subject,items){return items.map((x,i)=>{let a=subject==="biology"?biologyAlignment[x.id]:subject==="chemistry"?chemistryAlignment[x.id]:subject==="physics"?physicsAlignment[x.id]:subject==="mathematics"?mathematicsAlignment[x.id]:subject==="additional-maths"?(additionalMathsSpatialAlignment[x.id]||additionalMathsCalculusAlignment[x.id]||additionalMathsDataAlignment[x.id]||additionalMathsYear2SetAlignment[x.id]||additionalMathsYear2SequenceAlignment[x.id]||additionalMathsYear2LogAlignment[x.id]||additionalMathsPredictionAlignment[x.id]||additionalMathsTriangleAlignment[x.id]||additionalMathsApplicationsAlignment[x.id]||additionalMathsAlignment[x.id]):null;return '<section id="'+x.id+'"><h2>'+x.title+'</h2>'+(a?'<div class="alignment-panel"><b>NaCCA curriculum alignment</b><p><b>Learning outcome:</b> '+a.outcome+' · <b>Content standard:</b> '+a.standard+' · <b>Learning outcome / reference:</b> '+a.indicator+'</p><p>'+a.text+'</p><small>Source: NaCCA subject curriculum for Secondary Education (SHS 1–3), September 2023, '+(subject==="additional-maths"&&x.id.startsWith("am2-")?"Year Two":"Year One")+', '+(subject==="additional-maths"?(x.id.startsWith("am2-")?"Strand 1 · Sub-strand 1 · Applications of Algebra":x.id.startsWith("am-space-")?"Strand 2 · Sub-strand 1 · Spatial Sense":x.id.startsWith("am-data-")?"Strand 4 · Sub-strand 1 · Organising, Representing and Interpreting Data":x.id.startsWith("am-appcalc-")?"Strand 3 · Sub-strand 2 · Applications of Calculus":x.id.startsWith("am-calc-")?"Strand 3 · Sub-strand 1 · Principles of Calculus":x.id.startsWith("am-tri-")?"Strand 2 · Sub-strand 2 · Measurement of Triangles":x.id.startsWith("am-app-")?"Strand 1 · Sub-strand 2 · Applications of Algebra":"Strand 1 · Sub-strand 1 · Number and Algebraic Patterns"):"relevant subject strand and sub-strand")+'.</small></div>':'')+topicTools(subject,x.id,x.title)+bookVisual(subject,x.id,x.title,i)+subjectLessonVisual(subject,x.id,x.title,i)+x.body+expandedLessonNotes(subject,x)+bookSimulation(subject,x.id)+'<div class="book-task"><b>Pause and check:</b> Explain the main idea in your own words, give one example from your home, school or community, and write one question you would ask your teacher.</div></section>'}).join("")}
 function subjectTextbook(id,ss,name,lead){
+let groups=[];
+if(id==="english"){
+groups=[
+{strand:"Strand 1: Oral Language",sub:"Sub-strand 1: English Speech Sounds",items:[]},
+{strand:"Strand 1: Oral Language",sub:"Sub-strand 2: Listening Comprehension",items:[]},
+{strand:"Strand 1: Oral Language",sub:"Sub-strand 3: Conversation / Communication in Context",items:[ss[5]]},
+{strand:"Strand 2: Reading",sub:"Sub-strand 1: Reading Comprehension",items:[ss[0]]},
+{strand:"Strand 2: Reading",sub:"Sub-strand 2: Summarising",items:[ss[1]]},
+{strand:"Strand 3: Grammar Usage",sub:"Sub-strand 1: Grammar",items:[ss[2]]},
+{strand:"Strand 3: Grammar Usage",sub:"Sub-strand 2: Vocabulary",items:[ss[3]]},
+{strand:"Strand 3: Grammar Usage",sub:"Sub-strand 3: Punctuation and Capitalisation",items:[ss[3]]},
+{strand:"Strand 4: Writing",sub:"Sub-strand 1: Production and Distribution of Text",items:[ss[4]]},
+{strand:"Strand 4: Writing",sub:"Sub-strand 2: Text Types and Purposes",items:[ss[4]]},
+{strand:"Strand 4: Writing",sub:"Sub-strand 3: Building and Presenting Knowledge",items:[]},
+{strand:"Strand 5: Literature",sub:"Sub-strand 1: Narrative, Drama and Poetry",items:[]}
+];
+}else if(id==="ict"){
+groups=[
+{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 1: Organising, Managing and Presenting Information Using Essential Productivity Tools",items:[ss[2]]},
+{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 2: Emerging Technologies and Applications",items:[ss[0],ss[5]]},
+{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 3: Connecting and Communicating Online",items:[ss[3]]},
+{strand:"Strand 2: Network Systems for Transmitting Information",sub:"Sub-strand 1: Guided and Unguided Network Systems",items:[]},
+{strand:"Strand 2: Network Systems for Transmitting Information",sub:"Sub-strand 2: Data and Information Security",items:[ss[4]]},
+{strand:"Starter chapter requiring curriculum mapping",sub:"Data representation and binary foundations",items:[ss[1]]}
+];
+}else if(id==="social"){
+groups=[
+{strand:"Strand 1: Identity, Significance and Purpose",sub:"Sub-strand 1: A Geographical and Historical Sketch of Africa",items:[]},
+{strand:"Strand 3: Law and Order in the Society",sub:"Sub-strand 4: Civic Ideals and Practices",items:[]},
+{strand:"Strand 5: Ethics and Human Development",sub:"Sub-strand 1: Indigenous Knowledge Systems",items:[]},
+{strand:"Strand 5: Ethics and Human Development",sub:"Sub-strand 2: Ethics and Human Values",items:[]},
+{strand:"Strand 5: Ethics and Human Development",sub:"Sub-strand 3: Civilisations of Africa",items:[]},
+{strand:"Strand 5: Ethics and Human Development",sub:"Sub-strand 5: Revolutions That Changed the World",items:[]},
+{strand:"Strand 6: Production, Exchange and Creativity",sub:"Sub-strand 1: Economic Activities in Africa",items:[]},
+{strand:"Strand 6: Production, Exchange and Creativity",sub:"Sub-strand 2: Entrepreneurship, Workplace Culture and Productivity",items:[]},
+{strand:"Strand 6: Production, Exchange and Creativity",sub:"Sub-strand 3: Consumer Rights, Protection and Responsibilities",items:[]},
+{strand:"Strand 6: Production, Exchange and Creativity",sub:"Sub-strand 4: Financial Literacy",items:[]},
+{strand:"Starter chapters requiring curriculum mapping",sub:"General society, culture, environment, population, governance and development",items:ss}
+];
+}else if(id==="pehcore"){
+groups=[
+{strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 1: Career Pathways in Physical Activity and Sports",items:[]},
+{strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 2: Traditional Dances",items:[]},
+{strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 3: Gymnastics",items:[]},
+{strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 4: Organised Sports Participation",items:[]},
+{strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 5: Health and Wellness",items:[]},
+{strand:"Starter chapters requiring curriculum mapping",sub:"General fitness, exercise, nutrition, safety and fair play",items:ss}
+];
+}
 const meta=(shs1Curriculum||[]).find(x=>x.id===id)||{strand:"Curriculum strand",sub:"Opening sub-strand"};
-const groups=[{strand:"Strand 1: "+meta.strand,sub:"Sub-strand 1: "+meta.sub+" · topic-to-indicator mapping in progress",items:ss}];
+if(!groups.length)groups=[{strand:"Strand 1: "+meta.strand,sub:"Sub-strand 1: "+meta.sub+" · topic-to-indicator mapping in progress",items:ss}];
 return curriculumTopicListPage(id,name,ss,groups,lead);
 }
 
@@ -392,8 +441,8 @@ window.setTimeout(()=>target.classList.remove('topic-highlight'),1800);
 }
 }
 function curriculumTopicListPage(id,name,sections,groups,lead){
-const safeGroups=groups.filter(g=>g.items&&g.items.length);
-const markup=safeGroups.map((g,gi)=>'<details class="topic-group" '+(gi===0?'open':'')+'><summary class="topic-group-heading"><span class="tag">'+g.strand+'</span><h2>'+g.sub+'</h2><span class="strand-toggle">Tap to expand</span></summary><div class="topic-list">'+g.items.map(x=>'<div class="topic-row"><div class="topic-row-copy"><span class="topic-number">'+(sections.indexOf(x)+1)+'</span><div><h3>'+x.title.replace(/^[0-9]+[.] /,'')+'</h3><p>'+name+' · '+year+'</p></div></div><button class="btn topic-open" onclick="openTextbookTopic(\''+x.id+'\')">Read topic</button></div>').join('')+'</div></details>').join('');
+const safeGroups=groups;
+const markup=safeGroups.map((g,gi)=>'<details class="topic-group" '+(gi===0?'open':'')+'><summary class="topic-group-heading"><span class="tag">'+g.strand+'</span><h2>'+g.sub+'</h2><span class="strand-toggle">Tap to expand</span></summary><div class="topic-list">'+(g.items&&g.items.length?g.items.map(x=>'<div class="topic-row"><div class="topic-row-copy"><span class="topic-number">'+(sections.indexOf(x)+1)+'</span><div><h3>'+x.title.replace(/^[0-9]+[.] /,'')+'</h3><p>'+name+' · '+year+'</p></div></div><button class="btn topic-open" onclick="openTextbookTopic(\\''+x.id+'\\')">Read topic</button></div>').join(''):'<p class="pending-topic">This curriculum sub-strand is listed in the official Year One sequence. Its full lesson chapters are still being developed and will be added before SHS 1 is marked complete.</p>')+'</div></details>').join('');
 const completed=sections.filter(x=>getVal('done:'+id+':'+x.id,'')==='yes').length;
 const pct=sections.length?Math.round(completed/sections.length*100):0;
 return '<button class="back-link" onclick="setPage(\'levels\')">← Back to SHS classes</button><div class="textbook-heading"><div><span class="tag">'+name.toUpperCase()+' · '+year+'</span><h1>'+name+', '+year+'</h1><p>Choose a strand or sub-strand to reveal its topics. Select Read topic to jump to the matching textbook chapter.</p></div></div><div class="reading-progress"><div class="progress-label"><b>Topic completion</b><span>'+completed+' of '+sections.length+' topics · '+pct+'%</span></div><div class="progress-track"><span style="width:'+pct+'%"></span></div></div><div class="curriculum-outline"><div class="callout"><b>How to use this textbook:</b> Expand a strand/sub-strand, choose a topic, study its explanation and examples, then mark it complete when you are confident. Curriculum mapping is shown within lessons where available.</div>'+markup+'</div><details class="all-lessons" open><summary>Textbook chapters · '+sections.length+' topics</summary><article class="article"><span class="tag">'+name.toUpperCase()+' · '+year+'</span><h1>'+name+'</h1><p class="lead">'+lead+'</p>'+renderBookSections(id,sections)+'<section><h2>Revision checklist</h2><p>Review each key term, explain worked examples without looking, complete activities and note any question to ask your teacher.</p></section></article></details>';
