@@ -1,0 +1,11 @@
+{
+  "name": "Ghana SHS Science Academy",
+  "short_name": "SHS Academy",
+  "description": "Curriculum-first digital textbook and revision platform for Ghana SHS students.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f3",
+  "theme_color": "#102c27",
+  "lang": "en-GH"
+}
