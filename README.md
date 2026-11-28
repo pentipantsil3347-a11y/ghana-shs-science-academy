@@ -248,3 +248,18 @@ The SHS 2 Additional Mathematics opening unit has been extended with four Year T
 
 
 The SHS 2 Additional Mathematics unit now continues with three lessons for NaCCA learning outcome 2.1.1.LO.3: laws of indices and exponential equations; logarithm laws and change of base; and exponential/logarithmic functions and their graphs. Lessons include worked examples, practice, original graph diagrams and an embedded logarithm calculator that supports different valid bases. The official curriculum outcome includes real-life applications and sketching/interpreting logarithmic functions. Teacher review remains pending.
+
+## SHS 1 development update — 28 November 2026
+
+The SHS 1-first policy remains active: SHS 2 and SHS 3 lesson access stays closed until all nine SHS 1 subjects have been fully developed and checked. This is a developing textbook library, not yet a teacher-approved or fully completed curriculum package.
+
+Recent curriculum-aligned development in `index.html`:
+- **English Language:** dedicated lesson chapters for speech sounds, listening comprehension, communication in context, knowledge-building writing and literature, alongside existing reading, grammar and writing foundation lessons.
+- **ICT:** chapters across all five Year One sub-strands: productivity tools, emerging technologies, online communication, network systems and data/information security. Earlier computer systems, binary and computational-thinking chapters remain available as supplementary foundations.
+- **Social Studies:** dedicated chapters across all ten Year One sub-strands, including Africa's geography, civic ideals and road safety, indigenous knowledge, ethics, African civilisations, revolutions, economic activities, entrepreneurship, consumer rights and financial literacy. Earlier broad foundation chapters remain separately identified as supplementary material.
+- **Core PEH:** dedicated chapters for all five Year One sub-strands: sports career pathways, traditional dances, gymnastics, organised sports and health/wellness. Earlier general fitness, exercise, nutrition and safety chapters remain supplementary foundations.
+- **Chemistry:** eight additional chapters expand Equilibria, Periodicity, Bonding, organic characterisation and functional groups, complementing the existing Matter and Its Properties chapters.
+- **Mathematics:** eight additional chapters expand algebraic expressions/equations, patterns, spatial sense, measurement, statistics, probability and proportional reasoning.
+- **Physics:** seven additional chapters expand density/pressure, motion graphs, Newton's laws and momentum, heat capacity/latent heat, waves, magnetism/electromagnetic induction and analogue electronics.
+
+The curriculum outline is intended to make missing chapters visible rather than hide them. Chapter counts alone do not establish full coverage: learning indicators, diagrams, worked examples, practical investigations, embedded simulations and assessment questions still need a systematic audit and teacher review. Additional Mathematics and Biology also remain subject to that audit. Do not mark SHS 1 complete or unlock later years until this review is finished.
