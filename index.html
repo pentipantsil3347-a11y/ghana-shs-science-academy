@@ -431,9 +431,9 @@ const groups=[
 ];
 return curriculumTopicListPage("biology","Biology",ss,groups,"A complete first-year learning sequence across the four NaCCA Biology strands: biological inquiry, entrepreneurship, cells, biodiversity, ecology, disease, mammalian systems and plant systems. Each chapter uses Ghanaian contexts and includes activities and revision prompts.");
 }
-function yearComingSoonPage(){return '<button class="back-link" onclick="setPage(\'levels\')">← Back to SHS classes</button><div class="sectionhead"><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h2>'+subjectDisplayName()+' — '+year+'</h2><p>The class textbook is being developed in the correct NaCCA strand and sub-strand sequence.</p></div><div class="callout"><b>Content status:</b> This class has not yet been populated with verified topics and learning indicators. The existing lessons for another class are not being shown as a substitute.</div>'}
+function yearComingSoonPage(){return '<button class="back-link" onclick="setPage(\'levels\')">← Back to SHS classes</button><div class="sectionhead"><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h2>'+subjectDisplayName()+' — '+year+'</h2><p>SHS 2 and SHS 3 content will be opened only after the complete SHS 1 library for all nine subjects has been finished and reviewed.</p></div><div class="callout"><b>SHS 1 first policy:</b> This class is intentionally locked while we complete and quality-check every SHS 1 subject. No SHS 1 lesson is being substituted for this class.</div>'}
 function lessonPage(){
-if(year!=="SHS 1"&&!(currentSubject==="additional-maths"&&year==="SHS 2"))return yearComingSoonPage();
+if(year!=="SHS 1")return yearComingSoonPage();
 if(currentSubject==='social')return subjectTextbook('social',socialSections,'Social Studies','Understand society, citizenship, culture, governance and sustainable development.');
 if(currentSubject==='pehcore')return subjectTextbook('pehcore',pehSections,'Core Physical Education and Health','Develop movement skills, fitness knowledge, safety and healthy active-living habits.');
 if(currentSubject==='english')return subjectTextbook('english',englishSections,'English Language','Read, interpret, communicate and write with accuracy and confidence.');
