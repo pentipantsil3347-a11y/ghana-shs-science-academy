@@ -67,6 +67,14 @@ Official source documents:
 - [Social Studies](https://nacca.gov.gh/wp-content/uploads/2025/04/Social-Studies-Curriculum.pdf)
 - [Physical Education and Health (Core)](https://nacca.gov.gh/wp-content/uploads/2025/04/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf)
 
+## SHS 1-first development policy
+
+Development is being completed across SHS 1 before SHS 2 or SHS 3 is opened. The app now keeps SHS 2 and SHS 3 lesson pages locked until all nine SHS 1 subjects have been completed and reviewed. This is a sequencing safeguard; it does not mean that SHS 1 is already complete.
+
+Biology has been expanded from its opening sub-strand to 18 lesson chapters distributed across the eight Year One sub-strands in the NaCCA Biology scope and sequence. The chapters cover Biology as the science of life, biological enterprise and production, cell structure and movement, identification and lower organisms, ecology, diseases and infections, mammalian morphology, and flowering-plant systems. This is an expanded working textbook, not yet a teacher-approved complete resource.
+
+The remaining eight SHS 1 subjects are being audited against their official Year One curriculum documents. Existing starter chapters are not automatically counted as full curriculum coverage. Missing strands, sub-strands, indicators, practical activities and assessment coverage must be added before a subject can be marked complete.
+
 ## Content quality and coverage status
 
 This is an actively developing learning platform, not yet a complete, teacher-verified SHS 1–3 textbook library. The first Biology sub-strand has the most detailed curriculum-led treatment. Chemistry and the other subjects have starter lessons and subject-specific learning visuals, but their full official strand/sub-strand/indicator maps, all year-level chapters, expanded practical work, and teacher review are still outstanding. All nine subjects must be completed and checked individually before the platform can claim full curriculum coverage.
