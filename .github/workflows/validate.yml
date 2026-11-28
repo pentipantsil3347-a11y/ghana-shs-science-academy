@@ -72,7 +72,7 @@ jobs:
                   const read = page.locator('button.topic-row').first();
                   if (await read.count()) {
                     await read.click();
-                    if (!await page.locator('.topic-highlight').count()) throw new Error('English Read topic did not find its chapter');
+                    await page.locator('.topic-highlight').waitFor({state:'attached', timeout:3000});
                   }
                 }
               }
