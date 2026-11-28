@@ -217,3 +217,8 @@ Six original SHS 1 lessons introduce limits, one-sided limits and limits at infi
 ### Additional Mathematics — SHS 1 Calculus, Sub-strand 2: Applications of Calculus
 
 Added four textbook lessons aligned to the Year One NaCCA curriculum: tangent equations, normal equations, combined tangent/normal problems, and instantaneous rate of change in motion. The lessons include worked examples, checks for understanding, labelled topic-specific diagrams, and embedded tangent/normal and motion-rate explorers. Curriculum references: content standard I.3.2.CS.I; learning indicators I.3.2.LI.I and I.3.2.LI.2. Teacher review remains pending.
+
+
+### Additional Mathematics — SHS 1 Strand 4, Sub-strand 1: Organising, Representing and Interpreting Data
+
+Added eight sequential lessons aligned with the eight Year One NaCCA learning indicators: data collection and sampling; data types and measurement scales; frequency tables; bar, pie and line graphs; histograms and cumulative frequency curves; selecting and interpreting statistical displays; mean, median and mode; and measures of dispersion including range, quartiles, interquartile range, variance and standard deviation. Includes original labelled diagrams and embedded frequency-table and descriptive-statistics calculators. Curriculum alignment references I.4.1.LO.1–LO.2, I.4.1.CS.1 and I.4.1.LI.1–LI.8. Teacher review remains pending.
