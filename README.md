@@ -237,3 +237,6 @@ The SHS 2 set-law and binomial lessons also include embedded interactive tools: 
 
 
 The SHS 2 Additional Mathematics opening unit has been extended with four Year Two sequence-and-series lessons: recursive versus explicit rules; arithmetic sequences, sums and means; geometric sequences, sums and means; and convergent infinite geometric series with modelling. These lessons map to NaCCA outcome 2.1.1.LO.2 and content standard 2.1.1.CS.2. Each contains worked examples and practice, topic-specific diagrams, and an embedded sequence explorer that generates arithmetic or geometric terms and partial sums. Teacher review remains pending; the remainder of the SHS 2 curriculum is still in development.
+
+
+The SHS 2 Additional Mathematics unit now continues with three lessons for NaCCA learning outcome 2.1.1.LO.3: laws of indices and exponential equations; logarithm laws and change of base; and exponential/logarithmic functions and their graphs. Lessons include worked examples, practice, original graph diagrams and an embedded logarithm calculator that supports different valid bases. The official curriculum outcome includes real-life applications and sketching/interpreting logarithmic functions. Teacher review remains pending.
