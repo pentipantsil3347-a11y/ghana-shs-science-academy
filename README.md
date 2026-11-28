@@ -142,3 +142,7 @@ The Biology textbook now includes lessons 35–37 on nutrient cycles and ecologi
 
 ### Biology lessons 38–40
 Added human support and movement, bones and joints, and plant responses including tropisms and plant hormones. The lessons include labelled arm-muscle and phototropism diagrams, an interactive light-direction explorer, and four additional Biology quiz questions. Curriculum development remains ongoing.
+
+### Biology textbook completion update
+
+The Biology lesson sequence now includes lessons 1–43 in the textbook data, with lessons 25–40 covering variation, natural selection, enzymes, cell division, ecology fieldwork, mineral nutrition, nervous and endocrine coordination, inheritance, biotechnology, nutrient cycles, population growth, conservation, support and movement, plant responses, and the skeleton. Lessons 41–43 cover sex-linked inheritance, codominance/multiple alleles, and genetic counselling. Interactive activities and diagrams are embedded in relevant lessons where available. This is an ongoing curriculum build; the other subjects and full SHS 1–3 indicator coverage are still being expanded.
