@@ -134,3 +134,7 @@ The Biology textbook now includes lessons 25–28 on continuous and discontinuou
 Biology lessons 29–30 now cover ecology fieldwork (quadrat and transect sampling, representative samples, mean estimates and fieldwork ethics) and plant mineral nutrition (nitrate, magnesium, phosphate and potassium ions, soil care and sustainable fertiliser use). The ecology lesson includes an embedded quadrat estimator and labelled sampling diagram; four revision questions have been added.
 
 Biology lessons 31–34 add nervous coordination and reflex arcs, endocrine coordination and hormones, inheritance probability and pedigree charts, and biotechnology (fermentation, tissue culture, genetic engineering and bioremediation). The reflex pathway has a labelled diagram, and the inheritance lesson includes an interactive monohybrid cross explorer. Six revision questions have been added. Full SHS1–SHS3 curriculum mapping remains ongoing.
+
+
+### Latest Biology expansion
+The Biology textbook now includes lessons 35–37 on nutrient cycles and ecological succession, population growth and carrying capacity, and pollution, biodiversity and conservation. The new material includes a labelled nitrogen-cycle diagram, a population-growth diagram, interactive population/carrying-capacity and nutrient-runoff explorers, and four additional quiz questions. These are ongoing curriculum expansions, not a claim of complete SHS1–SHS3 coverage.
