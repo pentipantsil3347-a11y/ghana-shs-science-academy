@@ -1,4 +1,4 @@
-name: Validate app JavaScript
+name: Validate app and navigation
 on:
   push:
     branches: [main]
@@ -14,8 +14,56 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
           if (scripts.length !== 1) throw new Error('Expected exactly one inline application script; found ' + scripts.length);
           fs.writeFileSync('/tmp/app.js', scripts[0][1]);
           NODE
           node --check /tmp/app.js
+      - name: Install browser test tools
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test subject and class navigation in a real browser
+        run: |
+          python3 -m http.server 4173 >/tmp/academy-server.log 2>&1 &
+          cat > /tmp/navigation-test.cjs <<'NODE'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage();
+            const errors = [];
+            page.on('pageerror', e => errors.push(e.message));
+            await page.goto('http://127.0.0.1:4173/', {waitUntil:'networkidle'});
+            await page.locator('.nav button[data-page="subjects"]').click();
+            const subjects = ['english','mathematics','social','pehcore','additional-maths','ict','biology','chemistry','physics'];
+            for (const id of subjects) {
+              const card = page.locator('button.subject[data-id="'+id+'"]');
+              await card.scrollIntoViewIfNeeded();
+              await card.click();
+              if (!await page.locator('.level-card[data-year="SHS 1"]').isVisible()) throw new Error(id+' did not open the SHS class selection');
+              await page.locator('.level-card[data-year="SHS 1"]').click();
+              if (!await page.locator('#app').innerText().then(t => t.toLowerCase().includes(id==='pehcore'?'physical education':id.replace('-',' ')))) {
+                if (!await page.locator('#app').innerText().then(t => t.toLowerCase().includes(id==='additional-maths'?'additional mathematics':id==='social'?'social studies':id==='pehcore'?'physical education':id))) throw new Error(id+' SHS 1 textbook did not render');
+              }
+              if (id === 'english') {
+                const group = page.locator('details.topic-group').first();
+                if (await group.count()) {
+                  await group.locator('summary').click();
+                  if (!await group.evaluate(el => el.open)) throw new Error('English strand did not expand');
+                  const read = page.locator('button.topic-open').first();
+                  if (await read.count()) {
+                    await read.click();
+                    if (!await page.locator('.topic-highlight').count()) throw new Error('English Read topic did not find its chapter');
+                  }
+                }
+              }
+              await page.locator('#app button.back-link').first().click();
+              await page.locator('#app button.back-link').first().click();
+            }
+            if (errors.length) throw new Error('Browser errors: '+errors.join(' | '));
+            console.log('Passed navigation checks for all nine subjects and SHS 1.');
+            await browser.close();
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
+          node /tmp/navigation-test.cjs
