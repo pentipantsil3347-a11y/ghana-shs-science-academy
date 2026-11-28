@@ -72,7 +72,7 @@ jobs:
                 if (await group.count()) {
                   if (!await group.evaluate(el => el.open)) await group.locator('summary').click();
                   if (!await group.evaluate(el => el.open)) throw new Error('English strand did not expand');
-                  const read = page.locator('button.topic-open').first();
+                  const read = page.locator('button.topic-row').first();
                   if (await read.count()) {
                     await read.click();
                     if (!await page.locator('.topic-highlight').count()) throw new Error('English Read topic did not find its chapter');
