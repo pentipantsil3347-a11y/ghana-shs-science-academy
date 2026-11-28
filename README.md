@@ -185,3 +185,7 @@ The Biology lesson sequence now includes lessons 1–43 in the textbook data, wi
 
 ## Latest Chemistry expansion (SHS 1)
 The opening NaCCA Chemistry sub-strand, **Physical Chemistry → Matter and Its Properties**, now has ten sequential textbook lessons covering the four learning outcomes and three content standards across 22 learning indicators. Interactive activities are embedded in relevant lessons. Teacher review and detailed indicator-level audit remain pending; no official approval or certification is claimed.
+
+
+### Latest Physics expansion (SHS 1)
+The opening NaCCA Physics sub-strand, **Mechanics and Matter → Introduction to Physics**, now has six focused lesson sections covering both content standards and all eight learning indicators: physics-related careers; mathematical tools including trigonometry; SI base and derived units; dimensions and dimensional analysis; measuring instruments and systematic, random and parallax errors; scientific notation, unit multipliers, scalars and vectors. Two interactive activities are embedded in the relevant lessons: a right-triangle/ladder trigonometry calculator and a perpendicular-vector resultant calculator. The content is mapped to NaCCA codes `1.1.1.LO.1–LO.2`, `1.1.1.CS.1–CS.2` and `1.1.1.LI.1–LI.6` (the indicator numbering restarts under each content standard). Teacher review remains pending; the app does not claim NaCCA approval or certification.
