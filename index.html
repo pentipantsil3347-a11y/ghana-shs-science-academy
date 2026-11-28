@@ -494,12 +494,18 @@ if(currentSubject==="additional-maths")return additionalMathematicsLessonPage();
 return biologyLessonPage();
 }
 function additionalMathsYear2LessonPage(){const ss=[...additionalMathsYear2SetLessons,...additionalMathsYear2SequenceLessons,...additionalMathsYear2LogLessons].map(x=>({...x,title:"Strand 1 · Sub-strand 1 · Applications of Algebra · "+x.title}));return '<button class="back-link" onclick="setPage(\'levels\')">← Back to SHS classes</button><div class="sectionhead"><h2>Additional Mathematics · SHS 2</h2><p>NaCCA Year Two · Strand 1: Modelling with Algebra · Sub-strand 1: Applications of Algebra.</p></div><div class="callout"><b>Learning goals:</b> Use set laws, binomial approximations, recursive and explicit sequences, arithmetic and geometric series, indices, logarithms and logarithmic functions. This is the continuing unit of the growing SHS 2 textbook; further learning outcomes and indicators will be added in sequence.</div><div class="lessonlayout"><aside class="panel toc"><h3>In this lesson</h3>'+ss.map(x=>'<button onclick="document.getElementById(\''+x.id+'\').scrollIntoView({behavior:\'smooth\'})">'+x.title+'</button>').join('')+'<button onclick="setPage(\'practice\')">Take the quiz</button></aside><article class="article"><span class="tag">ADDITIONAL MATHEMATICS · SHS 2</span><h1>Applications of Algebra</h1><p class="lead">Explore set laws, mathematical modelling, binomial approximation, sequences, series, indices and logarithms.</p>'+renderBookSections("additional-maths",ss)+'</article></div>'}function mathematicsLessonPage(){
-if(year!=="SHS 1")return '<button class="back-link" onclick="setPage(\'levels\')">← Back to SHS classes</button><div class="sectionhead"><h2>Mathematics · '+year+'</h2><p>Later-year chapters are being developed in NaCCA order.</p></div>';
+if(year!=="SHS 1")return yearComingSoonPage();
 const groups=[
 {strand:"Strand 1: Numbers for Everyday Life",sub:"Sub-strand 1: Real Number System",items:mathematicsSections.slice(0,7)},
-{strand:"Strand 1: Numbers for Everyday Life",sub:"Sub-strand 2: Proportional Reasoning",items:mathematicsSections.slice(7,11)}
+{strand:"Strand 1: Numbers for Everyday Life",sub:"Sub-strand 2: Proportional Reasoning",items:mathematicsSections.slice(7,11)},
+{strand:"Strand 2: Algebraic Reasoning",sub:"Sub-strand 1: Applications of Expressions, Equations and Inequalities",items:[]},
+{strand:"Strand 2: Algebraic Reasoning",sub:"Sub-strand 2: Patterns and Relationships",items:[]},
+{strand:"Strand 3: Geometry Around Us",sub:"Sub-strand 1: Spatial Sense",items:[]},
+{strand:"Strand 3: Geometry Around Us",sub:"Sub-strand 2: Measurement",items:[]},
+{strand:"Strand 4: Making Sense of and Using Data",sub:"Sub-strand 1: Statistical Reasoning and Its Application in Real Life",items:[]},
+{strand:"Strand 4: Making Sense of and Using Data",sub:"Sub-strand 2: Probability / Chance",items:[]}
 ];
-return curriculumTopicListPage("mathematics","Mathematics",mathematicsSections,groups,"Understand number systems, sets, fractions, decimals, percentages and everyday financial mathematics.");
+return curriculumTopicListPage("mathematics","Mathematics",mathematicsSections,groups,"Build number sense and proportional reasoning, then progress through algebra, geometry, measurement, statistics and probability in the official SHS 1 NaCCA sequence. The later sub-strands remain visibly listed while their full chapters are developed.");
 }
 function additionalMathematicsLessonPage(){
 if(year==="SHS 2")return additionalMathsYear2LessonPage();
@@ -534,8 +540,15 @@ const groups=[
 return curriculumTopicListPage("physics","Physics",physicsSections,groups,"Study measurement, matter, motion, forces, energy, waves, electricity, electronics and atomic physics through explanations, worked examples and practical applications.");
 }
 function chemistryLessonPage(){
-const groups=[{strand:"Strand 1: Physical Chemistry",sub:"Sub-strand 1: Matter and Its Properties",items:chemistrySections}];
-return curriculumTopicListPage("chemistry","Chemistry",chemistrySections,groups,"Study matter, its properties, chemical formulae, quantitative chemistry and safe laboratory practice.");
+const groups=[
+{strand:"Strand 1: Physical Chemistry",sub:"Sub-strand 1: Matter and Its Properties",items:chemistrySections},
+{strand:"Strand 1: Physical Chemistry",sub:"Sub-strand 2: Equilibria",items:[]},
+{strand:"Strand 2: Systematic Chemistry of the Elements",sub:"Sub-strand 1: Periodicity",items:[]},
+{strand:"Strand 2: Systematic Chemistry of the Elements",sub:"Sub-strand 2: Bonding",items:[]},
+{strand:"Strand 3: Chemistry of Carbon Compounds",sub:"Sub-strand 1: Characterisation of Organic Compounds",items:[]},
+{strand:"Strand 3: Chemistry of Carbon Compounds",sub:"Sub-strand 2: Organic Functional Groups",items:[]}
+];
+return curriculumTopicListPage("chemistry","Chemistry",chemistrySections,groups,"Study the official SHS 1 sequence across Physical Chemistry, Systematic Chemistry of the Elements and Chemistry of Carbon Compounds. Existing foundation chapters are available; the empty sub-strands identify curriculum chapters still to be developed.");
 }
 function practice(){let activeQuiz=currentSubject==="social"?socialQuiz:currentSubject==="pehcore"?pehQuiz:currentSubject==="physics"?physicsQuiz:currentSubject==="chemistry"?chemistryQuiz:currentSubject==="mathematics"?mathematicsQuiz:currentSubject==="additional-maths"?additionalMathematicsQuiz:currentSubject==="english"?englishQuiz:currentSubject==="ict"?ictQuiz:quiz;return '<div class="sectionhead"><h2>'+ (currentSubject==="social"?"Social Studies":currentSubject==="pehcore"?"Core PEH":currentSubject==="physics"?"Physics":currentSubject==="chemistry"?"Chemistry":currentSubject==="mathematics"?"Mathematics":currentSubject==="additional-maths"?"Additional Mathematics":currentSubject==="english"?"English Language":currentSubject==="ict"?"ICT":"Biology") +' practice quiz</h2><p>Choose one answer for each question, then mark your work.</p></div><article class="article">'+activeQuiz.map((q,i)=>'<div class="quiz"><b>'+(i+1)+'. '+q.q+'</b>'+q.o.map((o,j)=>'<button class="option '+(answers[i]===j?'selected':'')+'" onclick="answers['+i+']='+j+';marked=false;render()">'+String.fromCharCode(65+j)+'. '+o+'</button>').join("")+(marked?'<div class="feedback">'+(answers[i]===q.a?'Correct. ':'Not quite. Correct answer: '+q.o[q.a]+'. ')+q.w+'</div>':'')+'</div>').join("")+'<button class="btn" onclick="if(Object.keys(answers).length<activeQuiz.length){alert(\'Please answer every question first.\')}else{marked=true;storeVal("academy:quiz:last",JSON.stringify({subject:currentSubject,score:activeQuiz.filter((q,i)=>answers[i]===q.a).length,total:activeQuiz.length,year:year,at:new Date().toISOString()}));render()}">Mark my answers</button> <button class="yearbtn" onclick="answers={};marked=false;render()">Try again</button>'+(marked?'<h2>Score: '+activeQuiz.filter((q,i)=>answers[i]===q.a).length+' / '+activeQuiz.length+'</h2>':'')+'</article>'}
 function progress(){let done=localStorage.getItem("biologyDone")==="yes";return '<div class="sectionhead"><h2>My progress</h2><p>Progress is stored on this device in this prototype.</p></div><div class="panel"><h3>Biology · '+year+'</h3><p class="muted">Biology as the Science of Life</p><p>'+(done?'Introductory lesson marked complete':'No completed lessons yet')+'</p><button class="btn" onclick="localStorage.setItem(\'biologyDone\',\'yes\');render()">Mark lesson complete</button></div><p class="muted">Student accounts and cloud progress are not included in this first version.</p>'}
