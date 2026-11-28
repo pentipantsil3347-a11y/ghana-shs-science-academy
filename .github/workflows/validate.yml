@@ -47,6 +47,25 @@ jobs:
               if (!await page.locator('#app').innerText().then(t => t.toLowerCase().includes(id==='pehcore'?'physical education':id.replace('-',' ')))) {
                 if (!await page.locator('#app').innerText().then(t => t.toLowerCase().includes(id==='additional-maths'?'additional mathematics':id==='social'?'social studies':id==='pehcore'?'physical education':id))) throw new Error(id+' SHS 1 textbook did not render');
               }
+              const audit = await page.evaluate(() => {
+                const groups = [...document.querySelectorAll('details.topic-group')];
+                const pending = [...document.querySelectorAll('.pending-topic')].map(x => x.innerText.trim());
+                const rows = [...document.querySelectorAll('button.topic-open')];
+                const targets = rows.map(button => {
+                  const match = (button.getAttribute('onclick') || '').match(/openTextbookTopic\\('([^']+)'\\)/);
+                  return match ? match[1] : null;
+                });
+                const missing = targets.filter(id => !id || !document.getElementById(id));
+                const emptyOfficial = groups.filter(group => !group.innerText.includes('Supplementary') && !group.querySelector('.topic-row'));
+                const duplicateIds = [...new Set(targets.filter((id, i) => id && targets.indexOf(id) !== i))];
+                return {groups:groups.length, rows:rows.length, pending, missing, emptyOfficial:emptyOfficial.map(x => x.innerText.slice(0,100)), duplicateIds};
+              });
+              if (audit.pending.length) throw new Error(id+' has unfinished curriculum sub-strands: '+audit.pending.join(' | '));
+              if (audit.missing.length) throw new Error(id+' has Read topic links without matching textbook chapters: '+audit.missing.join(', '));
+              if (audit.emptyOfficial.length) throw new Error(id+' has official sub-strands without lessons: '+audit.emptyOfficial.join(' | '));
+              if (audit.duplicateIds.length) throw new Error(id+' has duplicate topic IDs: '+audit.duplicateIds.join(', '));
+              if (!audit.rows) throw new Error(id+' has no textbook topics');
+              console.log('CONTENT MAP',id,JSON.stringify({subStrands:audit.groups,topics:audit.rows}));
               if (id === 'english') {
                 const group = page.locator('details.topic-group').first();
                 if (await group.count()) {
