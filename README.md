@@ -227,3 +227,8 @@ Added eight sequential lessons aligned with the eight Year One NaCCA learning in
 ### Additional Mathematics — SHS 1, Strand 4, Sub-strand 2: Making Predictions with Data
 
 Added six sequential lessons aligned to the six Year One NaCCA learning indicators: the fundamental counting principle; permutations; combinations; simplifying permutation and combination expressions; probability terminology, experiments and sample spaces; and relative frequency/experimental probability. The lessons include original topic-specific labelled SVG diagrams, a permutation/combination calculator, and an embedded coin-toss experiment. Curriculum references: learning outcomes I.4.2.LO.1–LO.2, content standard I.4.2.CS.I and learning indicators I.4.2.LI.I–LI.6. Teacher review remains pending; this does not mean the full SHS 1–3 curriculum is complete.
+
+
+### Additional Mathematics — SHS 2, Strand 1, Sub-strand 1: Applications of Algebra (opening unit)
+
+Added the first three sequential lessons from the Year Two NaCCA curriculum: De Morgan's laws of sets; applying set theory to real-life problems; and binomial expansion for approximation. Each lesson includes worked examples, practice questions, curriculum-alignment metadata and an original topic-specific SVG diagram. The SHS 2 lesson page is connected to the existing SHS 1–3 year selector. This is an opening unit, not complete SHS 2 coverage; remaining learning outcomes and indicators are still in progress. Teacher review pending.
