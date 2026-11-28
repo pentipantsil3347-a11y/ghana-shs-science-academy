@@ -193,3 +193,8 @@ The opening NaCCA Physics sub-strand, **Mechanics and Matter → Introduction to
 
 ### Latest Mathematics expansion (SHS 1)
 The opening NaCCA Mathematics sub-strand, **Numbers for Everyday Life → Real Number System**, now has six sequential lesson sections aligned with both content standards and all six learning indicators: real-number subsets and closure; properties of operations; rational and irrational decimal representations; two-set Venn diagrams; three-set survey problems; and set relationships, equations and De Morgan's laws. Two activities are embedded in the lessons: a two-set survey calculator and an interactive number-classification prompt. The alignment follows NaCCA codes `1.1.1.LO.1–LO.2`, `1.1.1.CS.1–CS.2`, and `1.1.1.LI.1–LI.3` under each respective standard. Teacher review remains pending; no official approval or certification is claimed.
+
+
+## Latest Additional Mathematics expansion (SHS 1)
+
+The opening unit now includes seven sequential lessons for NaCCA Year One, Strand 1 (Modelling with Algebra), Sub-strand 1 (Number and Algebraic Patterns): binary operations; operation properties; identity and inverse elements; set operations and identities; binomial expansion; surds and rationalisation; and indices, exponential equations and logarithms. The lessons include worked examples, school-context applications, interactive binary-operation and set-survey activities, and curriculum-alignment panels for the opening sub-strand's learning indicators. Content remains pending subject-teacher review; this is not a claim that the full SHS 1–3 Additional Mathematics curriculum is complete.
