@@ -212,3 +212,8 @@ Seven original SHS 1 lessons cover right-triangle trigonometric ratios; angles o
 ### Additional Mathematics — Year One, Strand 3, Sub-strand 1: Principles of Calculus
 
 Six original SHS 1 lessons introduce limits, one-sided limits and limits at infinity, continuity, derivatives from first principles, basic differentiation rules and trigonometric derivatives, and rates of change/increasing and decreasing behaviour. Topic-specific labelled diagrams and two embedded interactive explorers (a limit table input and a secant-gradient approximation) support the lessons. The lessons are aligned to the Year One content standard I.3.I.CS.I and learning indicators I.3.I.LI.I–I.3.I.LI.6 in the NaCCA Additional Mathematics curriculum. The curriculum's six indicators are covered across the six lessons; LI.4 is developed in two lessons to connect the limit definition with differentiation rules. Teacher review remains pending.
+
+
+### Additional Mathematics — SHS 1 Calculus, Sub-strand 2: Applications of Calculus
+
+Added four textbook lessons aligned to the Year One NaCCA curriculum: tangent equations, normal equations, combined tangent/normal problems, and instantaneous rate of change in motion. The lessons include worked examples, checks for understanding, labelled topic-specific diagrams, and embedded tangent/normal and motion-rate explorers. Curriculum references: content standard I.3.2.CS.I; learning indicators I.3.2.LI.I and I.3.2.LI.2. Teacher review remains pending.
