@@ -33,7 +33,7 @@ jobs:
             const browser = await chromium.launch({headless:true});
             const page = await browser.newPage();
             const errors = [];
-            page.on('pageerror', e => errors.push(e.message));
+            page.on('pageerror', e => errors.push(e.stack || e.message));
             await page.goto('http://127.0.0.1:4173/', {waitUntil:'networkidle'});
             console.log('AFTER LOAD', (await page.locator('#app').innerText()).slice(0,700), 'errors=', errors);
             await page.locator('.nav button[data-page="subjects"]').click();
