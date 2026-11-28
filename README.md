@@ -49,6 +49,24 @@ If the page is not available immediately, wait a few minutes and refresh the Pag
 - **Installable/offline shell:** the web app manifest and service worker allow supported browsers to install the app and cache its core shell after the first successful online visit. The current offline cache is an app shell, not a guarantee that every external image or resource is available offline.
 - **Mobile navigation:** the subject navigation and learning tools adapt to narrow screens.
 
+
+### NaCCA SHS 1 opening strand map
+
+The in-app Curriculum Map now lists the first SHS 1 strand and sub-strand for each of the nine selected subjects, with links to the corresponding NaCCA curriculum PDF. These are scope-and-sequence references, not claims that all lesson indicators or all three SHS years have been completed.
+
+The Biology opening unit additionally displays lesson-by-lesson NaCCA learning outcome, content standard and learning indicator references for the four lessons in Year One, Strand 1, Sub-strand 1. An embedded specimen activity lets learners practise identifying symmetry and section planes.
+
+Official source documents:
+- [Biology](https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf)
+- [Chemistry](https://nacca.gov.gh/wp-content/uploads/2025/04/Chemistry-Curriculum.pdf)
+- [Physics](https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf)
+- [Mathematics](https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf)
+- [Additional Mathematics](https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf)
+- [English Language](https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf)
+- [ICT](https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf)
+- [Social Studies](https://nacca.gov.gh/wp-content/uploads/2025/04/Social-Studies-Curriculum.pdf)
+- [Physical Education and Health (Core)](https://nacca.gov.gh/wp-content/uploads/2025/04/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf)
+
 ## Content quality and coverage status
 
 This is an actively developing learning platform, not yet a complete, teacher-verified SHS 1–3 textbook library. The first Biology sub-strand has the most detailed curriculum-led treatment. Chemistry and the other subjects have starter lessons and subject-specific learning visuals, but their full official strand/sub-strand/indicator maps, all year-level chapters, expanded practical work, and teacher review are still outstanding. All nine subjects must be completed and checked individually before the platform can claim full curriculum coverage.
