@@ -35,7 +35,10 @@ jobs:
             const errors = [];
             page.on('pageerror', e => errors.push(e.message));
             await page.goto('http://127.0.0.1:4173/', {waitUntil:'networkidle'});
+            console.log('AFTER LOAD', (await page.locator('#app').innerText()).slice(0,700), 'errors=', errors);
             await page.locator('.nav button[data-page="subjects"]').click();
+            await page.waitForTimeout(100);
+            console.log('AFTER SUBJECT NAV', (await page.locator('#app').innerText()).slice(0,1000), 'errors=', errors);
             const subjects = ['english','mathematics','social','pehcore','additional-maths','ict','biology','chemistry','physics'];
             for (const id of subjects) {
               const card = page.locator('button.subject[data-id="'+id+'"]');
