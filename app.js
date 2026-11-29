@@ -523,6 +523,48 @@ storeVal('academy:lastSubject',currentSubject);storeVal('academy:lastTopic',sele
 selectedTopicTab='notes';setPage('topic');window.scrollTo({top:0,behavior:'smooth'});
 }
 function topicQuizQuestions(){
+if(currentSubject==='additional-maths'){
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const additionalMathsObjectives=[
+[/^binary operations and operation tables$/ ,[
+{q:"A binary operation on a set S must assign to every ordered pair of elements:",o:["Exactly one element of S","Two elements outside S","A value only when the inputs are equal","A value that may be undefined"],a:0,w:"Closure and a well-defined single output are required for every ordered pair in S."},
+{q:"If a*b=a+b−2ab, what is 3*2?",o:["−7","1","5","12"],a:0,w:"3+2−2(3)(2)=5−12=−7."},
+{q:"For a binary operation on S={1,2,3}, which result shows failure of closure?",o:["An output of 4","An output of 1","An output of 2","An output of 3"],a:0,w:"Closure fails if even one pair of inputs produces an output outside S."}
+]],
+[/^closure commutative associative and distributive properties$/ ,[
+{q:"Which statement defines commutativity?",o:["a*b=b*a","(a*b)*c=a*(b*c)","a*b belongs to S","a*(b+c)=a*b+a*c"],a:0,w:"Commutativity means changing the order of the two inputs does not change the result."},
+{q:"Which operation is not associative over the integers?",o:["Subtraction","Addition","Multiplication","Maximum"],a:0,w:"(10−4)−2=4, whereas 10−(4−2)=8."},
+{q:"Integers are closed under which operation?",o:["Subtraction","Division","Taking reciprocals","Square roots"],a:0,w:"Subtracting two integers always gives an integer; division may produce a non-integer."}
+]],
+[/^identity and inverse elements$/ ,[
+{q:"The identity element e for * satisfies:",o:["a*e=e*a=a for every a","a*e=0 for every a","e*a=e for every a","a*e=a only when a=e"],a:0,w:"A two-sided identity leaves every element unchanged on either side."},
+{q:"The additive inverse of −8 in the integers is:",o:["8","−8","0","1/8"],a:0,w:"−8+8=0, the additive identity."},
+{q:"For a*b=a+b+5 on real numbers, the identity is:",o:["−5","0","5","1"],a:0,w:"Set a*e=a: a+e+5=a, giving e=−5; the other side also works."}
+]],
+[/^set operations set identities and real life modelling$/ ,[
+{q:"A∩B represents elements that are:",o:["In both A and B","In A or B or both","Outside A and B","In A but not B"],a:0,w:"Intersection contains only the common elements."},
+{q:"If n(A)=23, n(B)=18 and n(A∩B)=7, then n(A∪B) is:",o:["34","48","41","16"],a:0,w:"n(A∪B)=23+18−7=34."},
+{q:"Which is De Morgan’s law?",o:["(A∪B)'=A'∩B'","A∪B=A∩B","(A∩B)'=A'∩B'","A−B=B−A"],a:0,w:"The complement of a union is the intersection of the complements."}
+]],
+[/^binomial expansion and pascal s triangle$/ ,[
+{q:"The coefficients in the expansion of (a+b)^4 are:",o:["1, 4, 6, 4, 1","1, 3, 3, 1","1, 5, 10, 10, 5, 1","1, 2, 1"],a:0,w:"They form row 4 of Pascal’s triangle."},
+{q:"What is the coefficient of x² in (2x+3)^4?",o:["216","96","54","36"],a:0,w:"Choose the term ⁴C₂(2x)²(3)²; coefficient=6×4×9=216."},
+{q:"How many terms are in the expansion of (x+1)^5 after collecting like terms?",o:["6","5","10","4"],a:0,w:"For a positive integer n, (a+b)^n has n+1 terms."}
+]],
+[/^surds operations and rationalisation$/ ,[
+{q:"Simplify √72.",o:["6√2","8√2","3√8","12√2"],a:0,w:"√72=√(36×2)=6√2."},
+{q:"Simplify 3√2+5√2.",o:["8√2","8√4","15√2","2√2"],a:0,w:"Like surds are combined by adding their coefficients: (3+5)√2."},
+{q:"Rationalising 1/(3−√5) gives:",o:["(3+√5)/4","(3−√5)/4","3+√5","1/4"],a:0,w:"Multiply by the conjugate: (3+√5)/(9−5)=(3+√5)/4."}
+]],
+[/^indices exponential equations and logarithms$/ ,[
+{q:"Simplify x^5×x^−2, for x≠0.",o:["x^3","x^7","x^−10","x^10"],a:0,w:"When multiplying powers with the same base, add indices: 5+(−2)=3."},
+{q:"Solve 3^(2x−1)=27.",o:["2","1","3","4"],a:0,w:"27=3³, so 2x−1=3 and x=2."},
+{q:"log₂32 equals:",o:["5","4","6","8"],a:0,w:"log₂32 asks for the power of 2 that gives 32; 2⁵=32."}
+]]
+];
+const match=additionalMathsObjectives.find(entry=>entry[0].test(title));
+if(match)return match[1];
+}
 if(currentSubject==='biology'){
 const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
 const biologyTopicQuestions=[
