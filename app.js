@@ -480,22 +480,21 @@ return curriculumTopicListPage(id,name,ss,groups,lead);
 }
 
 function openTextbookTopic(id){
-const lessonSections=[...document.querySelectorAll('.strand-chapters section[id]')];
-let target=lessonSections.find(section=>section.id===id)||null;
-if(!target){
-const row=[...document.querySelectorAll('.topic-row')].find(button=>button.dataset.topicId===id);
-const label=row?.querySelector('.topic-row-text strong')?.textContent?.trim().replace(/^[0-9]+[.]\\s*/,'');
-if(label){
+const chapterNodes=[...document.querySelectorAll('.strand-chapters [id]')];
+const rows=[...document.querySelectorAll('.topic-row')];
+const row=rows.find(button=>button.dataset.topicId===id);
+const rowIndex=rows.indexOf(row);
+const label=row?.querySelector('.topic-row-text strong')?.textContent?.trim()||'';
 const normalise=value=>String(value||'').trim().replace(/^[0-9]+[.]\\s*/,'').toLowerCase().replace(/[^a-z0-9]+/g,' ');
-target=lessonSections.find(section=>normalise(section.querySelector('h2')?.textContent)===normalise(label));
-}
-}
+let target=chapterNodes.find(node=>node.id===id)||null;
+if(!target&&label)target=chapterNodes.find(node=>normalise(node.querySelector('h2')?.textContent)===normalise(label))||null;
+if(!target&&rowIndex>=0)target=chapterNodes[rowIndex]||null;
 if(!target){const notice=document.querySelector('.curriculum-outline');if(notice)notice.insertAdjacentHTML('beforeend','<p class="callout" role="status">This topic chapter is being prepared. Please choose another available topic.</p>');return;}
 const group=target.closest('.strand-group'),sub=target.closest('.strand-topic-group');
-selectedTopicTitle=target.querySelector('h2')?.textContent||id;
+selectedTopicTitle=target.querySelector('h2')?.textContent||label||id;
 selectedTopicMarkup=target.innerHTML;
 selectedTopicStrand=group?.querySelector('.strand-heading')?.textContent||'Curriculum strand';
-selectedTopicSub=sub?.querySelector('.subtopic-label')?.textContent||'Topic';
+selectedTopicSub=sub?.querySelector('.subtopic-label')?.textContent||row?.querySelector('.topic-row-text small')?.textContent||'Topic';
 selectedTopicTab='notes';setPage('topic');window.scrollTo({top:0,behavior:'smooth'});
 }
 function topicQuizQuestions(){
