@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ghana-shs-science-academy-v18';
+const CACHE_NAME = 'ghana-shs-science-academy-v19';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', event => {
