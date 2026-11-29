@@ -617,6 +617,23 @@ return [];
 if(currentSubject==='chemistry'){
 const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
 const chemistryTopicQuestions=[
+{match:/^chemistry in everyday life what does chemistry study$/,questions:[
+{q:"Chemistry is the study of ____.",o:["Matter, its properties and changes","Living organisms only","Forces and motion only","Weather patterns"],a:0,w:"Chemistry studies matter, its composition, properties, interactions and changes."},
+{q:"Which is a physical change?",o:["Melting ice","Rusting iron","Burning charcoal","Cooking an egg"],a:0,w:"Melting changes the state of water but does not change its chemical identity."},
+{q:"Which is evidence that a chemical change may have occurred?",o:["Formation of a new substance","Cutting paper","Breaking glass","Melting wax only"],a:0,w:"Chemical changes produce new substances; observations such as gas, precipitate or temperature change may provide evidence."}]},
+{match:/^chemistry laboratory safety and hazard symbols$/,questions:[
+{q:"What should you do if a chemical splashes into your eyes?",o:["Use the eyewash immediately and inform the teacher","Rub the eyes","Wait until the lesson ends","Wipe with a dry cloth only"],a:0,w:"Use the eyewash promptly and seek the teacher's help, following the laboratory emergency procedure."},
+{q:"A corrosive hazard symbol warns that a substance may ____.",o:["Cause severe skin or eye burns and corrode materials","Be safe to drink","Always be radioactive","Be harmless when heated"],a:0,w:"Corrosive substances can damage skin, eyes and materials."},
+{q:"Which action is appropriate in a chemistry laboratory?",o:["Wear eye protection and follow instructions","Taste chemicals to identify them","Pipette by mouth","Mix unknown chemicals"],a:0,w:"Use appropriate PPE and follow the teacher's risk assessment and instructions."}]},
+{match:/^why chemicals are stored by compatibility$/,questions:[
+{q:"Why are incompatible chemicals stored separately?",o:["To prevent dangerous reactions if containers leak or spill","To make labels unnecessary","To increase evaporation","To save all containers in one place"],a:0,w:"Segregation reduces the risk of fire, toxic gas release, heat or other hazardous reactions."},
+{q:"Which pair should generally be kept apart in chemical storage?",o:["Strong acids and strong bases","Two sealed bottles of distilled water","Clean glassware and paper","Identical dilute salt solutions"],a:0,w:"Strong acids and bases can react vigorously; chemical compatibility guidance determines storage."},
+{q:"What information is essential on a chemical container label?",o:["Chemical identity and hazard information","Only the owner's nickname","Only the purchase price","A decorative colour"],a:0,w:"Clear labels identify contents and communicate hazards and precautions."}]},
+{match:/^scientific method investigating a problem$/,questions:[
+{q:"What makes a scientific hypothesis useful?",o:["It is testable and makes a prediction","It cannot be investigated","It is always correct","It is based only on opinion"],a:0,w:"A hypothesis should be testable against observations or experimental evidence."},
+{q:"In an experiment, the independent variable is the factor that is ____.",o:["Deliberately changed","Measured as the outcome","Kept constant","Ignored"],a:0,w:"The independent variable is the factor deliberately manipulated."},
+{q:"Why should an experiment be repeated?",o:["To improve reliability and identify unusual results","To guarantee a preferred answer","To avoid recording data","To change the hypothesis after each reading"],a:0,w:"Repeats help assess consistency and reduce the influence of random error."}]},
+
 {match:/^solubility solutions and dynamic equilibrium$/,questions:[
 {q:"A saturated solution at a fixed temperature contains ____.",o:["The maximum amount of dissolved solute at that temperature","No dissolved solute","Only solvent","More solute than can ever dissolve"],a:0,w:"A saturated solution is at the solubility limit under the stated conditions."},
 {q:"At dynamic equilibrium in a saturated solution, the rates of dissolving and crystallisation are ____.",o:["Equal","Both zero","Always increasing","Unrelated"],a:0,w:"Both processes continue at equal rates, so macroscopic amounts remain constant."},
@@ -731,6 +748,19 @@ if(currentSubject==='biology'){
 if(currentSubject==='chemistry'){
  const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
  const chemistryTheoryBank=[
+ [/^chemistry in everyday life what does chemistry study$/,[
+ ["Define Chemistry and distinguish physical properties from chemical properties.","Chemistry is the study of matter, its composition, properties, interactions and changes. Physical properties can be observed without changing a substance's chemical identity, e.g. density or melting point. Chemical properties describe how a substance reacts to form new substances, e.g. iron's tendency to rust."],
+ ["Distinguish physical and chemical changes using two examples of each.","A physical change alters state, shape or size without changing chemical identity, e.g. melting ice or dissolving salt (recoverable by evaporation). A chemical change forms new substances, e.g. burning charcoal or rusting iron."]]],
+ [/^chemistry laboratory safety and hazard symbols$/,[
+ ["State five essential rules for safe work in a school chemistry laboratory.","Wear suitable eye protection and protective clothing; follow teacher instructions and risk assessments; never taste chemicals or pipette by mouth; keep chemicals labelled and containers closed; tie back long hair and keep benches tidy; report spills, breakages and injuries immediately; dispose of waste as instructed."],
+ ["Explain the meaning of corrosive, flammable and toxic hazard warnings and give one precaution for each.","Corrosive substances can burn skin/eyes, so use suitable gloves and eye protection. Flammable substances ignite easily, so keep them away from flames and heat. Toxic substances can cause harm if inhaled, swallowed or absorbed, so avoid exposure, use required ventilation and follow handling instructions."]]],
+ [/^why chemicals are stored by compatibility$/,[
+ ["Explain why chemical storage must be based on compatibility rather than alphabetical order alone.","Some chemicals react dangerously if they contact each other after a leak or spill. Incompatible groups must be segregated to prevent heat, fire, explosion or toxic gas release. Alphabetical storage alone may place reactive substances together."],
+ ["Describe four good practices for storing chemicals in a school laboratory.","Keep containers labelled and tightly closed; use designated compatible storage groups; store flammables in approved cabinets away from ignition; keep corrosives in suitable trays and segregate acids from bases; store heavy containers low and restrict access; check stock and expiry regularly."]]],
+ [/^scientific method investigating a problem$/,[
+ ["Describe the stages of a scientific investigation and explain the importance of a fair test.","Identify a problem and question, research, form a testable hypothesis, plan a method, identify variables, collect data, analyse results, conclude and communicate. A fair test changes the independent variable while controlling other relevant factors, helping identify the cause of an observed effect."],
+ ["A learner investigates how temperature affects the rate at which sugar dissolves. Identify the variables and state three controls.","Independent variable: water temperature. Dependent variable: time taken for a fixed mass of sugar to dissolve (or rate of dissolving). Controls include water volume, sugar mass and grain size, stirring rate and same type of container. Repeat trials and compare results."]]],
+
  [/^solubility solutions and dynamic equilibrium$/,[
  ["Define solubility and distinguish unsaturated, saturated and supersaturated solutions.","Solubility is the maximum amount of solute that dissolves in a specified amount of solvent at a stated temperature to form a saturated solution. An unsaturated solution can dissolve more solute; a saturated solution is at its solubility limit; a supersaturated solution contains more dissolved solute than is normally stable and may crystallise."],
  ["Explain dynamic equilibrium in a saturated solution and describe two factors affecting solubility.","At dynamic equilibrium, dissolving and crystallisation continue at equal rates, so concentrations remain constant although particles keep moving. Solubility depends on the solute–solvent pair and temperature. For gases, higher pressure generally increases solubility while higher temperature generally decreases it."]]],
