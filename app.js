@@ -1394,6 +1394,89 @@ if(currentSubject==='english'){
  };
  theoryItems=englishTheoryBank[number]||[];
 }
+if(currentSubject==='mathematics'){
+ const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'');
+ const mathematicsTheoryBank=[
+ [/^real number system: rational and irrational numbers$/,[
+ ["Classify −5, 0, 3/4, √2 and π into the appropriate real-number sets. Explain your classification.","−5 and 0 are integers and rational numbers; 3/4 is rational; √2 and π are irrational. All are real numbers. A rational number can be written as a ratio of integers with non-zero denominator; an irrational number cannot."],
+ ["Explain the difference between rational and irrational numbers. Give two examples of each.","Rational numbers can be expressed as p/q where p and q are integers and q ≠ 0; their decimal expansions terminate or recur. Examples: 2/3 and 0.25. Irrational numbers cannot be expressed as such a fraction; their decimals are non-terminating and non-recurring. Examples: √2 and π."]
+ ]],
+ [/^closure property of real number subsets$/,[
+ ["What does it mean for a set to be closed under an operation? Use integers to illustrate.","A set is closed under an operation if applying that operation to any two members always produces a member of the same set. Integers are closed under addition, subtraction and multiplication, e.g. 4−9=−5. They are not closed under division because 1÷2 is not an integer."],
+ ["Test whether whole numbers are closed under subtraction and division. Justify each answer with a counterexample where necessary.","Whole numbers are not closed under subtraction: 3−5=−2, which is not a whole number. They are not closed under division: 1÷2=0.5, which is not a whole number. A single valid counterexample disproves closure."]
+ ]],
+ [/^rational and irrational numbers: fractions and decimals$/,[
+ ["Convert 7/20 to a decimal and percentage. Explain the method.","7÷20=0.35. To convert a decimal to a percentage, multiply by 100: 0.35×100=35%. Therefore 7/20=0.35=35%."],
+ ["A learner says 0.272727… is irrational because it does not terminate. Explain why the learner is incorrect and express the decimal as a fraction.","The decimal repeats, so it is rational. Let x=0.272727…; then 100x=27.272727…; subtracting gives 99x=27, so x=27/99=3/11."]
+ ]],
+ [/^properties of real number operations$/,[
+ ["State and illustrate the commutative, associative and distributive properties of real numbers.","Commutative: a+b=b+a and ab=ba. Associative: (a+b)+c=a+(b+c) and (ab)c=a(bc). Distributive: a(b+c)=ab+ac. These identities hold for real numbers; subtraction and division are not generally commutative or associative."],
+ ["Explain the identity and inverse elements for addition and multiplication over the real numbers.","The additive identity is 0 because a+0=a; the additive inverse of a is −a. The multiplicative identity is 1 because a×1=a; for a≠0, the multiplicative inverse is 1/a because a×(1/a)=1."]
+ ]],
+ [/^sets, subsets and two set venn diagrams$/,[
+ ["In a class of 40 learners, 22 study French, 18 study ICT and 8 study both. Find the number studying at least one subject and neither subject.","Using n(F∪I)=n(F)+n(I)−n(F∩I), at least one =22+18−8=32. Neither =40−32=8 learners."],
+ ["Define a universal set, subset, intersection and complement. Illustrate two of the terms using a school survey.","The universal set contains all items under consideration. A subset contains only elements of another set. The intersection contains elements common to both sets. The complement contains elements in the universal set but not in the stated set. In a class survey, the universal set is all learners and the intersection can be learners who study both subjects."]
+ ]],
+ [/^three set venn diagrams and school community surveys$/,[
+ ["State the inclusion–exclusion formula for three sets and explain why pairwise intersections are added back once.","n(A∪B∪C)=n(A)+n(B)+n(C)−n(A∩B)−n(A∩C)−n(B∩C)+n(A∩B∩C). Elements in all three sets are subtracted too many times when pairwise intersections are removed, so the triple intersection is added once to restore the correct count."],
+ ["Describe how a school can use a three-set survey to investigate learners' participation in sports, music and science club.","Define the universal set as all learners surveyed; record membership in each of the three sets; use a Venn diagram to place learners in the correct regions; check that each learner is counted once; use the totals to identify overlaps and learners in none of the activities."]
+ ]],
+ [/^relationships between sets, set equations and de morgan s laws$/,[
+ ["State De Morgan's two laws and explain how complements are interpreted in a Venn diagram.","(A∪B)'=A'∩B' and (A∩B)'=A'∪B'. The complement of a union is the region outside both sets; the complement of an intersection is everything except the region common to both sets."],
+ ["A survey has universal set U={1,2,3,4,5,6}, A={1,2,3} and B={3,4}. Find A∪B, A∩B, A' and B'.","A∪B={1,2,3,4}; A∩B={3}; A'={4,5,6}; B'={1,2,5,6}, with complements taken relative to U."]
+ ]],
+ [/^fractions, decimals and percentages$/,[
+ ["Convert 5/8 to a decimal and percentage, showing each step.","5÷8=0.625. Multiply by 100 to convert to a percentage: 0.625×100=62.5%. Thus 5/8=0.625=62.5%."],
+ ["A water tank is 3/5 full. Express the amount as a percentage and explain what fraction remains empty.","3/5×100%=60%. The empty fraction is 1−3/5=2/5, which is 40%."]
+ ]],
+ [/^additive and multiplicative inverses of fractions$/,[
+ ["Find the additive inverse and multiplicative inverse of −3/5. Explain the difference.","The additive inverse is 3/5 because −3/5+3/5=0. The multiplicative inverse is −5/3 because (−3/5)(−5/3)=1. The first produces zero when added; the second produces one when multiplied."],
+ ["A learner claims that zero has a multiplicative inverse. Explain why this is impossible.","No number x satisfies 0×x=1 because zero multiplied by any number is zero. Therefore zero has no multiplicative inverse; division by zero is undefined."]
+ ]],
+ [/^percentages, percentage change and household finance$/,[
+ ["A household's monthly electricity bill rises from GH₵250 to GH₵290. Calculate the percentage increase.","Increase=290−250=GH₵40. Percentage increase=(40/250)×100=16%. The bill increased by 16%."],
+ ["Explain the difference between percentage increase and percentage decrease and state the base used in each calculation.","Percentage change is the change divided by the original value, multiplied by 100. Increase is positive when the new value is greater; decrease is negative when it is lower. The original value is the base in both calculations."]
+ ]],
+ [/^financial mathematics: discount, profit, loss, commission and interest$/,[
+ ["A shop buys a school bag for GH₵120 and sells it for GH₵150. Calculate the profit and profit percentage.","Profit=150−120=GH₵30. Profit percentage=(30/120)×100=25%. Profit percentage is calculated on cost price."],
+ ["Calculate the simple interest on GH₵2,500 invested at 6% per annum for 3 years. Find the total amount.","I=PRT/100=(2500×6×3)/100=GH₵450. Total amount=P+I=GH₵2,950."],
+ ["An item marked GH₵400 is sold at a 15% discount. Calculate the discount and sale price.","Discount=15/100×400=GH₵60. Sale price=400−60=GH₵340."]
+ ]]
+ ];
+ const matched=mathematicsTheoryBank.find(entry=>entry[0].test(title));
+ if(matched)theoryItems=matched[1];
+}
+if(currentSubject==='physics'){
+ const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'');
+ const physicsTheoryBank=[
+ [/^introduction to physics and measurement$/,[
+ ["Define Physics and explain four ways it contributes to everyday life and Ghana's development.","Physics studies matter, energy, motion, forces and their interactions. It supports electricity generation and distribution, safe building and transport, medical imaging and treatment, telecommunications, refrigeration, and solar-energy systems."],
+ ["Distinguish a physical quantity from a unit and give four examples with their SI units.","A physical quantity is a measurable property expressed as a numerical value and unit. Examples: length—metre (m); mass—kilogram (kg); time—second (s); electric current—ampere (A)."]
+ ]],
+ [/^careers in physics and its role in ghana s economy$/,[
+ ["Describe four careers that apply Physics and explain the contribution of each to Ghana.","Electrical engineers design and maintain power systems; medical physicists support safe and effective use of radiation in healthcare; civil engineers apply mechanics to buildings and bridges; renewable-energy technicians install and maintain solar systems. These careers support infrastructure, health, energy access and employment."],
+ ["Explain why measurement, safety and problem-solving are important in Physics-related careers.","Accurate measurement supports reliable design and diagnosis. Safety prevents injury and equipment damage. Problem-solving helps professionals analyse evidence, compare options and make systems efficient and dependable."]
+ ]],
+ [/^mathematical tools for physics: ratios, indices and trigonometry$/,[
+ ["A right-angled triangle has opposite side 3 cm and hypotenuse 5 cm. Find sin θ and cos θ if θ is opposite the 3 cm side.","By Pythagoras, adjacent side=√(5²−3²)=4 cm. Therefore sin θ=opposite/hypotenuse=3/5 and cos θ=adjacent/hypotenuse=4/5."],
+ ["Explain how ratios and standard form help in solving Physics problems. Give one example of each.","Ratios compare quantities in the same or related units, such as speed=distance/time. Standard form expresses very large or small values as a×10ⁿ, where 1≤a<10, making calculations and unit conversions clearer; for example 0.00032 m=3.2×10⁻⁴ m."]
+ ]],
+ [/^physical quantities, si base units and dimensional analysis$/,[
+ ["State five SI base quantities with their units and symbols.","Length—metre (m); mass—kilogram (kg); time—second (s); electric current—ampere (A); thermodynamic temperature—kelvin (K). Other SI base quantities are amount of substance—mole (mol) and luminous intensity—candela (cd)."],
+ ["Derive the dimensions of speed and force using base quantities.","Speed=distance/time, so [v]=LT⁻¹. Force=mass×acceleration and acceleration has dimensions LT⁻², so [F]=MLT⁻²."]
+ ]],
+ [/^measuring instruments, readings and experimental errors$/,[
+ ["Distinguish systematic error, random error and parallax error, giving one way to reduce each.","Systematic error shifts readings consistently due to calibration or method; check and calibrate the instrument. Random error causes unpredictable variation; repeat readings and calculate a mean. Parallax occurs when a scale is viewed from an angle; read at eye level with the pointer or meniscus."],
+ ["A learner records lengths of 12.1 cm, 12.3 cm and 12.2 cm. Calculate the mean and state why repeated readings are useful.","Mean=(12.1+12.3+12.2)/3=36.6/3=12.2 cm. Repeated readings help reduce the influence of random variation and reveal inconsistent measurements."]
+ ]],
+ [/^scientific notation, unit multipliers, scalars and vectors$/,[
+ ["Express 0.000056 m in scientific notation and convert 3.5 km to metres.","0.000056 m=5.6×10⁻⁵ m. Since 1 km=1000 m, 3.5 km=3500 m=3.5×10³ m."],
+ ["Distinguish scalar and vector quantities and give three examples of each.","A scalar has magnitude only, e.g. mass, time and temperature. A vector has magnitude and direction, e.g. displacement, velocity and force. Direction is essential when combining vectors."]
+ ]]
+ ];
+ const matched=physicsTheoryBank.find(entry=>entry[0].test(title));
+ if(matched)theoryItems=matched[1];
+}
 if(currentSubject==='ict'){
  const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
  const sets=[
