@@ -980,9 +980,9 @@ if(currentSubject==='chemistry'){
  const matched=chemistryTheoryBank.find(entry=>entry[0].test(title));
  if(matched)theoryItems=matched[1];
 }
-const cleanLessonText=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/\\s+/g,' ').trim();
-const lessonTheorySections=selectedTopicMarkup.split(/<h3[^>]*>/i).slice(1).map(chunk=>{const parts=chunk.split(/<\\/h3>/i);const heading=cleanLessonText(parts[0]);const body=cleanLessonText((parts[1]||'').split(/<(?:div class="book-task"|div class="callout"|\\/section)/i)[0]);return {heading,body};}).filter(x=>x.heading&&x.body.length>35);
-const lessonParagraphAnswers=[...selectedTopicMarkup.matchAll(/<p[^>]*>([\\s\\S]*?)<\\/p>/gi)].map(m=>cleanLessonText(m[1])).filter(x=>x.length>45&&!/NaCCA curriculum alignment|Learning outcome|Content standard/.test(x));
+const cleanLessonText=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/\s+/g,' ').trim();
+const lessonTheorySections=selectedTopicMarkup.split(/<h3[^>]*>/i).slice(1).map(chunk=>{const parts=chunk.split(/<\/h3>/i);const heading=cleanLessonText(parts[0]);const body=cleanLessonText((parts[1]||'').split(/<(?:div class="book-task"|div class="callout"|\/section)/i)[0]);return {heading,body};}).filter(x=>x.heading&&x.body.length>35);
+const lessonParagraphAnswers=[...selectedTopicMarkup.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>cleanLessonText(m[1])).filter(x=>x.length>45&&!/NaCCA curriculum alignment|Learning outcome|Content standard/.test(x));
 const fallbackSources=lessonTheorySections.length?lessonTheorySections.slice(0,2).map(x=>({heading:x.heading,answer:x.body})):lessonParagraphAnswers.slice(0,2).map((x,i)=>({heading:'Key lesson idea '+(i+1),answer:x}));
 const fallbackTheoryItems=fallbackSources.map((x,i)=>[i===0?'Explain '+x.heading+' and describe its main ideas.':'Discuss how '+x.heading+' applies to '+selectedTopicTitle+', using relevant details from the lesson.',x.answer.slice(0,1400)]);
 const effectiveTheoryItems=theoryItems.length?theoryItems:fallbackTheoryItems;
