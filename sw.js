@@ -1,5 +1,5 @@
-const CACHE_NAME = 'ghana-shs-academy-v4';
-const APP_SHELL = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'ghana-shs-academy-v5';
+const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
