@@ -309,3 +309,10 @@ These changes improve navigation and release visibility. They do **not** certify
 - Each question has four answer options, a keyed answer and an explanatory feedback note. The question set is selected directly from the chapter number so unrelated Biology questions are not substituted.
 - Questions appear in the existing Objectives tab. Notes and Theory remain separate textbook sections; no separate practice/quiz mode was added.
 - JavaScript syntax validation passed after the update. Curriculum-indicator review, browser/device interaction testing and subject-teacher review remain outstanding.
+
+## SHS 1 Mathematics alignment audit — 29 November 2026
+
+- The opening Mathematics lesson array contains 11 topic chapters.
+- The audit found that the fourth chapter, Properties of real-number operations (`math-real-properties`), had no curriculum alignment panel even though its content and assessment existed.
+- Added its learning-outcome/content-standard/indicator mapping and explanatory scope text to the existing Mathematics alignment map.
+- The service-worker cache was advanced to ghana-shs-science-academy-v29 so clients can retrieve the updated application bundle.
