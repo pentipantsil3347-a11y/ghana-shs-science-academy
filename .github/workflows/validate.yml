@@ -159,6 +159,11 @@ jobs:
                 const topicId = await row.getAttribute('data-topic-id');
                 await row.click();
                 await page.locator('.topic-reader').waitFor({state:'visible',timeout:3000});
+                const noteText = await page.locator('.topic-tab-panel').innerText().catch(()=> '');
+                if (noteText.trim().length < 180) console.log('NOTE CONTENT GAP',subjectId,topicId,'short notes:',noteText.trim().length);
+                await page.locator('.topic-tabs button[data-tab="objectives"]').click();
+                const objectiveCount = await page.locator('.topic-tab-panel .quiz').count();
+                if (objectiveCount < 3) console.log('OBJECTIVE CONTENT GAP',subjectId,topicId,'MCQs:',objectiveCount);
                 await page.locator('.topic-tabs button[data-tab="theory"]').click();
                 const theoryQuestions = await page.locator('.topic-tab-panel .theory-question-set > ol > li').count();
                 const modelAnswers = await page.locator('.topic-tab-panel details.marking-guide').count();
