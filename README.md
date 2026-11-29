@@ -1,3 +1,5 @@
+- Assessment navigation cleanup — removed the legacy standalone Practice & Quizzes page, its renderer and the remaining “Take the quiz” link. Topic assessments remain inside each lesson as Objectives (MCQs) and Theory. JavaScript syntax passed; service-worker cache bumped to v31.
+
 - SHS 1 Physics navigation audit — corrected the displayed topic numbering so the 19 authored Physics units now run consecutively from 1 to 19. The change only updates display titles; lesson content and title-based assessment matching are preserved. JavaScript syntax passed. Full NaCCA strand/sub-strand alignment and browser/device testing remain in progress.
 
 # Ghana SHS Science Academy
