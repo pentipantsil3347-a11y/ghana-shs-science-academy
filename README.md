@@ -4,6 +4,8 @@ A browser-based digital textbook project for learners in Ghana's SHS Science lea
 
 ## Current application
 
+- SHS 1 English Notes expanded across all six current units with additional instruction on critical reading, paraphrasing, sentence and clause analysis, word formation, punctuation, writing process, listening, speaking and Ghana-context learning activities. Syntax checked; full curriculum mapping and live-device validation remain in progress.
+
 - SHS 1 Social Studies and ICT objective assessments expanded: added three topic-matched MCQs for each of six authored units in each subject (36 questions total). Each item includes four answer options and an explanation. Questions are served in the existing Objectives tab; no separate quiz/practice mode was introduced. Curriculum-indicator and live-device review remain outstanding.
 
 - SHS 1 assessment expansion: added two topic-specific structured theory questions with model answers for each of the six currently authored Social Studies units and six ICT units. These appear in the existing Theory tab; no separate practice or quiz mode was introduced. The questions are authored for the current lesson titles and still require curriculum-indicator review.
