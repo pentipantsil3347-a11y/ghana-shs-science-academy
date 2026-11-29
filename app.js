@@ -615,7 +615,7 @@ if(authored)return authored.questions;
 return [];
 }
 if(currentSubject==='english'){
- const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
  const sets=[
  [/^reading comprehension and critical reading$/ ,[
  ["Read a passage and explain its main idea, purpose and tone. Support each point with evidence.","The answer should state the central message, identify the writer's purpose (for example, to inform or persuade), describe the attitude conveyed by word choice, and quote or accurately refer to relevant details."],
@@ -722,7 +722,7 @@ const match=chemistryTopicQuestions.find(x=>x.match.test(title));
 if(match)return match.questions;
 }
 if(currentSubject==='english'){
-const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
 const sets=[
 [/^reading comprehension and critical reading$/ ,[
 ["What is the main idea of a passage?",["The central point the passage communicates","The longest sentence","A list of difficult words","The writer's name"],0,"The main idea is the central message; supporting details develop it."],
