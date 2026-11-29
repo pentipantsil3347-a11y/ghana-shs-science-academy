@@ -1270,6 +1270,112 @@ if(currentSubject==='english'){
  };
  theoryItems=englishTheoryBank[number]||[];
 }
+if(currentSubject==='ict'){
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const sets=[
+ [/^computer systems hardware software and users$/ ,[
+ ["Explain the functions of the CPU, memory, storage and input/output devices.","The CPU processes instructions and controls operations. Primary memory holds data and instructions currently in use. Secondary storage keeps files when power is off. Input devices send data to the computer; output devices present processed information to users."],
+ ["Distinguish system software from application software and give two examples of each.","System software manages the computer and its resources, e.g. an operating system and device drivers. Application software helps users perform tasks, e.g. a word processor and spreadsheet. Applications depend on system software to run."]
+ ]],
+ [/^data representation bits bytes and binary$/ ,[
+ ["Explain the terms bit, byte, binary digit and data representation.","A bit is a binary digit with value 0 or 1. A byte contains eight bits. Computers represent text, numbers, images and sound using binary patterns that electronic circuits can store and process."],
+ ["Convert decimal 13 to binary and explain the place values.","13 = 8 + 4 + 1, so its binary form is 1101₂. The place values from right to left are 1, 2, 4 and 8; 1×8 + 1×4 + 0×2 + 1×1 = 13."]
+ ]],
+ [/^productivity software and information handling$/ ,[
+ ["Compare word-processing, spreadsheet and presentation software by their uses.","Word processors create and format text documents; spreadsheets organise data in cells, calculate and analyse information; presentation software arranges ideas into slides for an audience. Choose the application that suits the task."],
+ ["State four ways to organise and protect a school project file.","Use meaningful file names, create folders by subject or project, save regularly and keep a secure backup. Use suitable file formats and avoid sharing private information or passwords."]
+ ]],
+ [/^computer networks and the internet$/ ,[
+ ["Explain the purpose of a computer network and distinguish LAN from WAN.","A network connects devices so they can communicate and share data or resources. A LAN covers a limited area such as a school; a WAN spans large geographical areas and can connect many LANs."],
+ ["Describe the functions of a router, switch and network interface card.","A router forwards packets between networks. A switch connects devices within a LAN and forwards frames to the correct port. A network interface card enables a device to connect to a network."]
+ ]],
+ [/^cyber safety privacy and responsible use$/ ,[
+ ["Describe four common online threats and one prevention measure for each.","Phishing uses deceptive messages—check senders and links. Malware harms or controls devices—update software and use reputable protection. Identity theft misuses personal information—limit sharing and protect credentials. Cyberbullying harms people online—do not retaliate, keep evidence and report it to trusted adults or platform moderators."],
+ ["Explain why privacy, consent and a responsible digital footprint matter.","Online information can be copied and shared beyond its intended audience. Protect personal data, use privacy settings, obtain consent before sharing another person's information or image, communicate respectfully and consider long-term consequences before posting."]
+ ]],
+ [/^algorithms problem solving and computational thinking$/ ,[
+ ["Explain decomposition, pattern recognition, abstraction and algorithm design.","Decomposition breaks a large problem into smaller parts. Pattern recognition identifies similarities. Abstraction focuses on important details and ignores irrelevant information. Algorithm design creates ordered steps to solve the problem."],
+ ["Write an algorithm in words for finding the larger of two numbers and explain how a flowchart represents it.","Start; input A and B; compare A with B; if A is greater, display A; otherwise display B (or both if equal); stop. A flowchart uses input/output parallelograms, a decision diamond, process rectangles and arrows to show sequence."]
+ ]],
+ [/^creating and formatting documents with word processors$/ ,[
+ ["Describe the steps for creating a well-formatted school report using a word processor.","Create a new document, set page layout and margins, type a clear title, organise content with headings and paragraphs, apply consistent fonts and spacing, insert tables or images with captions where needed, proofread, save with a meaningful name and export or print in the required format."],
+ ["Explain the difference between headers, footers, page numbers and styles.","Headers appear in the top margin and footers in the bottom margin. Page numbers identify page order. Styles apply consistent formatting to headings and body text and can support automatic contents pages."]
+ ]],
+ [/^spreadsheets charts and presentations for information$/ ,[
+ ["Explain how a spreadsheet formula differs from a value and give examples of cell references.","A value is data entered into a cell; a formula is an expression beginning with = that calculates a result. For example, =SUM(B2:B6) adds a range and =A2*B2 multiplies two cell values. Cell references identify cells by column and row."],
+ ["Describe how to choose a suitable chart and prepare an effective presentation.","Use bar or column charts to compare categories, line charts to show change over time and pie charts for simple parts of a whole. Label axes and units, choose readable scales, avoid misleading displays and explain the main message. Presentation slides should be concise and legible."]
+ ]],
+ [/^emerging technologies and their applications$/ ,[
+ ["Explain artificial intelligence, the Internet of Things and cloud computing, giving one application of each.","AI systems perform tasks such as recognising patterns or generating predictions. IoT connects sensors and devices to exchange data, e.g. smart monitoring. Cloud computing provides computing services and storage over a network, allowing access from different devices."],
+ ["Discuss two benefits and two risks of emerging technologies.","Benefits include improved access to information, efficiency, healthcare and communication. Risks include privacy loss, bias, cyberattacks, misinformation and unequal access. Responsible use requires security, transparency, critical evaluation and inclusion."]
+ ]],
+ [/^connecting and communicating online$/ ,[
+ ["Describe good practice when sending a formal email and participating in online communication.","Use an informative subject, correct recipient, polite greeting, concise message, appropriate tone and clear closing. Check attachments and recipients before sending. In online discussions, respect others, avoid harassment, protect privacy and do not forward unverified claims."],
+ ["Explain how to evaluate an online source before using its information.","Check the author's expertise, publication date, evidence, purpose and reputation. Compare important claims with independent reliable sources. Look for bias, sensational language, missing references and manipulated images."]
+ ]],
+ [/^computer networks topologies and transmission media$/ ,[
+ ["Compare star, bus, ring and mesh network topologies.","Star connects devices to a central switch and is easy to manage but depends on that central device. Bus uses one shared backbone cable. Ring connects devices in a loop. Mesh provides multiple paths and resilience but requires more connections and cost."],
+ ["Compare optical fibre, copper cable and wireless transmission media.","Optical fibre carries light, supports high bandwidth and resists electromagnetic interference. Copper cables carry electrical signals and are widely used for LANs. Wireless media use radio, microwave or infrared signals and allow mobility but may face interference and security challenges."]
+ ]],
+ [/^data and information security$/ ,[
+ ["Explain confidentiality, integrity and availability and give one way to support each.","Confidentiality means only authorised users can see data—use access controls. Integrity means data remains accurate and unaltered—use permissions and checks. Availability means authorised users can access data when needed—use backups, maintenance and reliable systems."],
+ ["Describe what a learner should do after suspecting an account has been compromised.","Stop responding to suspicious messages; use the official service to change the password; enable multi-factor authentication; sign out other sessions if possible; inform a trusted adult or school administrator; check recovery details and report suspicious transactions or activity."]
+ ]]
+ ];
+ const match=sets.find(x=>x[0].test(title));
+ if(match)theoryItems=match[1];
+}
+if(currentSubject==='pehcore'){
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const sets=[
+ [/^physical education health and total well being$/ ,[
+ ["Explain the meaning of physical education and describe its contribution to total well-being.","Physical education is planned learning through movement and physical activity. It develops physical fitness and motor skills, supports mental well-being and confidence, and encourages cooperation, respect and social interaction. It also teaches safe and lifelong active habits."],
+ ["Distinguish physical fitness from total wellness.","Physical fitness is the ability to perform physical activity effectively. Wellness is broader and includes physical, mental, emotional and social well-being. Fitness contributes to wellness but does not represent every aspect of health."]
+ ]],
+ [/^physical fitness and its components$/ ,[
+ ["Name and explain five health-related components of physical fitness.","Cardiorespiratory endurance is the ability of the heart and lungs to support prolonged activity; muscular strength is the force a muscle can exert; muscular endurance is the ability to repeat or sustain contractions; flexibility is range of motion at a joint; body composition describes the proportions of fat and other tissues."],
+ ["Explain how a learner can assess and improve fitness safely.","Use suitable age-appropriate tests such as a step test, sit-and-reach or muscular endurance task, record results and set realistic goals. Improve gradually with regular activity, correct technique, rest, hydration and supervision."]
+ ]],
+ [/^exercise principles warm up and cool down$/ ,[
+ ["Explain the principles of specificity, overload, progression, reversibility and recovery.","Specificity means training should match the desired activity. Overload means applying a greater demand than usual. Progression increases the demand gradually. Reversibility means gains may decline when training stops. Recovery allows the body to repair and adapt."],
+ ["Describe a safe warm-up and cool-down for a school exercise session.","Begin with light aerobic movement, then dynamic mobility and activity-specific practice, increasing intensity gradually. After exercise, reduce intensity with gentle movement and comfortable stretches. Adapt activities to learners' ability and stop if pain or dizziness occurs."]
+ ]],
+ [/^the body and its response to exercise$/ ,[
+ ["Describe how the respiratory and circulatory systems respond during exercise.","Breathing rate and depth increase to bring in more oxygen and remove more carbon dioxide. Heart rate and cardiac output increase to deliver oxygen and nutrients to working muscles and carry away waste products. Blood flow is redistributed towards active muscles and skin."],
+ ["Explain how sweating and increased skin blood flow help regulate body temperature.","Sweat evaporates from the skin and removes heat. Blood vessels near the skin widen, increasing heat transfer to the surroundings. Hydration supports sweating and circulation; high heat and humidity increase the risk of heat illness."]
+ ]],
+ [/^nutrition hydration rest and hygiene$/ ,[
+ ["Explain the roles of carbohydrates, proteins, fats, vitamins, minerals and water in an active person's diet.","Carbohydrates provide readily available energy; proteins support growth and tissue repair; fats provide energy and help absorb fat-soluble vitamins; vitamins and minerals support body processes; water supports circulation, digestion and temperature regulation. A balanced diet includes suitable amounts from varied foods."],
+ ["Describe how hydration, sleep and personal hygiene support physical activity.","Hydration replaces fluid lost through sweat and supports temperature regulation. Sleep and rest support recovery, learning and tissue repair. Washing, clean clothing and appropriate care of equipment reduce infection and support comfort."]
+ ]],
+ [/^safety first aid awareness inclusion and fair play$/ ,[
+ ["State the steps to take when a learner is injured during physical activity.","Stop the activity and make the area safe; assess the situation without putting yourself at risk; call the teacher or trained first aider; do not move a seriously injured person unless there is immediate danger; follow trained first-aid guidance and seek emergency help when needed."],
+ ["Explain fair play and inclusion in school sport.","Fair play means respecting rules, officials, opponents and teammates and accepting results honestly. Inclusion means adapting equipment, rules or roles where appropriate so learners with different abilities can participate safely and meaningfully."]
+ ]],
+ [/^career pathways in physical activity and sports$/ ,[
+ ["Describe four career pathways related to physical activity and sport.","A coach plans training and develops skills; a physical education teacher teaches movement and health; a physiotherapist supports rehabilitation; a sports official applies rules. Other roles include sports science, fitness instruction, sports management and event organisation."],
+ ["Explain the personal qualities and training needed for a career in sport or physical activity.","Useful qualities include communication, integrity, teamwork, discipline, safety awareness and commitment. Pathways may require education in physical education, sports science, coaching, health or rehabilitation and practical supervised experience."]
+ ]],
+ [/^traditional dances culture and movement$/ ,[
+ ["Explain how traditional dance contributes to cultural identity and community life.","Traditional dances preserve history, values, language, stories and identity. They may be performed at festivals, rites, celebrations and community gatherings. Music, costumes, instruments and movement patterns communicate cultural meaning."],
+ ["Describe how learners should approach learning a traditional dance from a community.","Learn its origin and purpose, listen to knowledgeable community members, respect cultural protocols and obtain permission where needed. Practise movements safely, acknowledge the source community and avoid misrepresenting sacred or restricted elements."]
+ ]],
+ [/^gymnastics balance movement and safe practice$/ ,[
+ ["Explain balance, coordination and body control in gymnastics.","Balance is maintaining body stability over a base of support. Coordination is organising body parts to perform movements smoothly. Body control involves posture, alignment, timing and controlled transitions. These skills are developed through progressive practice."],
+ ["State five safety measures for a school gymnastics lesson.","Use suitable mats and safe equipment; ensure clear floor space; warm up; learn skills progressively under teacher supervision; use correct landing techniques; avoid attempting advanced stunts without training; check equipment and stop when injured or unwell."]
+ ]],
+ [/^organised sports participation rules and fair play$/ ,[
+ ["Explain why rules, officials and teamwork are important in organised sports.","Rules provide consistent expectations and safe boundaries. Officials apply rules impartially and manage the game. Teamwork coordinates players, improves communication and helps the group work towards shared goals."],
+ ["Describe how a learner can demonstrate sportsmanship after winning or losing.","Respect opponents and officials, follow the result, congratulate others, avoid insults or blaming, acknowledge mistakes and learn from the experience. Good sportsmanship values effort, honesty and respect above winning at any cost."]
+ ]],
+ [/^health wellness fitness and healthy active living$/ ,[
+ ["Distinguish health, wellness and physical fitness.","Health includes physical, mental and social well-being. Wellness is the active process of making choices that support overall well-being. Physical fitness is the capacity to perform physical activity effectively. They are related but not identical."],
+ ["Develop a simple healthy active-living plan for an SHS learner.","Set realistic weekly activity goals; include aerobic, strength and flexibility activities suited to ability; eat varied balanced meals; drink safe water; sleep adequately; practise hygiene; limit prolonged sitting; and review progress. Increase activity gradually and seek guidance where needed."]
+ ]]
+ ];
+ const match=sets.find(x=>x[0].test(title));
+ if(match)theoryItems=match[1];
+}
 if(currentSubject==='physics'){
  const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
  const sets=[
