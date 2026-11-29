@@ -1342,6 +1342,38 @@ const sets=[
 const match=sets.find(x=>x[0].test(title));
 if(match)return match[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
 }
+if(currentSubject==='pehcore'){
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const pehCurriculumObjectives=[
+[/^career pathways in physical activity and sports$/ ,[
+{q:"Which professional is primarily responsible for planning and leading athletes' training sessions?",o:["Sports coach","Sports journalist","Event spectator","Stadium architect"],a:0,w:"A coach plans and leads training, develops skills and supports athlete development."},
+{q:"Which action best demonstrates professional safeguarding in sport?",o:["Reporting suspected abuse through the proper channel","Ignoring an injury to keep a player in the game","Sharing an athlete's private details publicly","Using punishment exercises to humiliate a learner"],a:0,w:"Safeguarding means protecting participants' welfare, dignity and safety and reporting concerns appropriately."},
+{q:"A learner interested in sports physiotherapy should prioritise which preparation?",o:["Accredited study in relevant health and rehabilitation sciences","Only memorising team scores","Avoiding science subjects","Buying expensive sports clothing"],a:0,w:"Physiotherapy requires recognised professional education and clinical training; entry requirements must be checked."}
+]],
+[/^traditional dances culture and movement$/ ,[
+{q:"Which combination best communicates meaning in a traditional dance?",o:["Movement, rhythm, space and cultural context","Only the colour of costumes","Only the speed of the music","The size of the performance area"],a:0,w:"Dance communicates through coordinated movement, rhythm, space, energy and culturally situated meaning."},
+{q:"Which is a locomotor movement?",o:["Travelling by stepping from one place to another","Bending the trunk while standing still","Rotating the wrist without changing position","Holding a stationary balance"],a:0,w:"Locomotor actions move the body through space, such as walking, hopping or running."},
+{q:"What should learners do before performing a dance associated with a community?",o:["Learn its context respectfully from knowledgeable sources","Assume every community performs it in the same way","Change its meaning without asking","Treat it only as a costume display"],a:0,w:"Respectful participation recognises the history, meaning and variation of cultural practices."}
+]],
+[/^gymnastics balance movement and safe practice$/ ,[
+{q:"What is the safest progression when learning a new gymnastics skill?",o:["Move from simple foundations to more complex skills under supervision","Attempt the most difficult version first","Practise on an uneven surface","Ignore equipment checks"],a:0,w:"Progressive learning builds control and confidence while reducing avoidable risk."},
+{q:"Which factor generally improves static balance?",o:["A stable base of support and controlled body alignment","Closing the eyes on an unstable surface","Making the support area as small as possible immediately","Moving without control"],a:0,w:"A stable base and aligned posture help keep the centre of mass over the base of support."},
+{q:"When should a learner attempt an advanced inversion or flip?",o:["Only with trained supervision and suitable equipment","Whenever classmates encourage it","On any hard floor","Without a warm-up"],a:0,w:"Advanced gymnastics skills carry significant risk and require appropriate coaching, mats and progression."}
+]],
+[/^organised sports participation rules and fair play$/ ,[
+{q:"Why are rules necessary in organised sport?",o:["To support safety, fairness and consistent play","To guarantee that one team always wins","To remove the need for officials","To prevent teamwork"],a:0,w:"Rules define permitted actions, scoring and penalties and help protect participants."},
+{q:"Which behaviour best demonstrates fair play?",o:["Respecting officials and opponents even when decisions are unfavourable","Deliberately injuring an opponent","Arguing abusively after every decision","Cheating when the referee cannot see"],a:0,w:"Fair play includes respect, honesty, self-control and acceptance of legitimate decisions."},
+{q:"A teacher adapts the playing area and equipment so every learner can participate. This demonstrates:",o:["Inclusive participation","Unfair advantage by definition","Poor organisation","A lack of rules"],a:0,w:"Inclusive practice adapts tasks and equipment to provide meaningful, safe participation for different abilities."}
+]],
+[/^health wellness fitness and healthy active living$/ ,[
+{q:"Which set contains only health-related fitness components?",o:["Cardiorespiratory endurance, muscular strength and flexibility","Typing speed, memory and handwriting","Reaction to music, spelling and drawing","Height, shoe size and eye colour"],a:0,w:"Health-related fitness includes cardiorespiratory endurance, muscular strength, muscular endurance, flexibility and body composition."},
+{q:"In the FITT principle, the letter I stands for:",o:["Intensity","Interval","Injury","Instruction"],a:0,w:"FITT means Frequency, Intensity, Time and Type."},
+{q:"Why should training load increase gradually?",o:["To allow the body to adapt and reduce injury risk","To make every session exhausting","To remove the need for rest","To guarantee immediate performance gains"],a:0,w:"Progressive overload allows adaptation when increases are appropriate and recovery is included."}
+]]
+];
+const matched=pehCurriculumObjectives.find(entry=>entry[0].test(title));
+if(matched)return matched[1];
+}
 const bank=currentSubject==='biology'?[]:currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
 const terms=(selectedTopicTitle+' '+selectedTopicSub).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
@@ -1987,6 +2019,33 @@ if(currentSubject==='chemistry'){
  ];
  const matched=chemistryTheoryBank.find(entry=>entry[0].test(title));
  if(matched)theoryItems=matched[1];
+}
+if(currentSubject==='pehcore'){
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const pehTheoryBank=[
+[/^career pathways in physical activity and sports$/ ,[
+["Describe four career pathways in physical activity and sports. For each, state one responsibility and one skill or qualification that may be required.","Examples include athlete (performance, discipline and sport-specific skill); coach (planning training, communication and coaching education); physical education teacher (teaching, assessment and learner safeguarding); physiotherapist (rehabilitation and recognised professional training); sports administrator (organising events and management); and sports journalist (accurate reporting and ethical communication). Any four well-explained examples earn credit."],
+["A learner wants to become a sports coach. Outline a realistic preparation pathway and explain two ethical responsibilities of a coach.","The learner should develop sport-specific knowledge and practical experience, complete recognised coaching education, gain supervised experience and continue professional development. Ethical responsibilities include protecting participants from abuse and avoidable harm, treating athletes fairly, respecting privacy, promoting inclusion, and avoiding discrimination or exploitation."]
+]],
+[/^traditional dances culture and movement$/ ,[
+["Explain how traditional dance can communicate cultural identity. Refer to at least four movement or performance elements.","Traditional dance can preserve and communicate community history, values, identity and shared experiences. Meaning is conveyed through body actions, rhythm, tempo, space, formations, energy, music, costume and storytelling. Responses should connect examples to the relevant community and performance context rather than generalising all Ghanaian traditions."],
+["Distinguish locomotor and non-locomotor movements and give two examples of each in a dance sequence.","Locomotor movements travel through space, for example walking, hopping, skipping or turning while travelling. Non-locomotor movements are performed mainly on the spot, for example bending, stretching, twisting or swaying. A dance sequence may combine both to create pathways, levels and patterns."]
+]],
+[/^gymnastics balance movement and safe practice$/ ,[
+["Explain four principles that help a learner maintain balance during a gymnastics activity.","A stable or appropriately widened base of support improves stability; keeping the centre of mass over the base helps prevent toppling; controlled body alignment and trunk engagement support posture; focusing the gaze can assist orientation; and moving slowly with control reduces unwanted momentum. Award credit for four explained principles."],
+["Describe a safe progression for teaching a basic gymnastics balance and explain why advanced skills require supervision.","Inspect the floor and equipment, clear the practice area, warm up and demonstrate the skill. Begin with a stable two-foot stance near support, progress to a simple one-foot balance, practise controlled entry and exit, and provide feedback. Use suitable mats, trained spotting and qualified supervision for advanced skills; learners should not attempt flips or inversions independently."]
+]],
+[/^organised sports participation rules and fair play$/ ,[
+["Explain the roles of players, coaches and officials in an organised sports activity.","Players apply skills and tactics, cooperate with teammates and follow rules. Coaches plan practice, develop skills, make tactical decisions and protect participant welfare. Officials interpret and apply rules impartially, manage the contest and support safe and fair participation."],
+["Define fair play and describe four actions that demonstrate it during a school competition.","Fair play is honest, respectful and responsible participation. Actions include respecting officials' decisions, treating opponents courteously, following rules, avoiding dangerous or dishonest conduct, encouraging teammates, accepting results with dignity and helping ensure inclusive participation."]
+]],
+[/^health wellness fitness and healthy active living$/ ,[
+["Identify and explain five components of health-related fitness, giving one suitable example of an activity that develops each.","Cardiorespiratory endurance supports sustained activity (for example brisk walking or running); muscular strength is the force muscles can exert (for example supervised resistance exercise); muscular endurance supports repeated contractions (for example repeated controlled body-weight movements); flexibility is range of movement at a joint (for example suitable stretching); and body composition describes the relative proportions of fat, muscle, bone and other tissues. Activities should be appropriate to the learner."],
+["Explain the FITT principle and describe how a learner can use it to plan a safe weekly activity programme.","FITT means Frequency (how often), Intensity (how hard), Time (duration) and Type (kind of activity). A safe plan selects suitable activities, begins at an appropriate level, increases demands gradually, includes warm-up, cool-down and recovery, and considers facilities, hydration and individual ability. Learners should seek teacher or health-professional guidance when needed."]
+]]
+];
+const matched=pehTheoryBank.find(entry=>entry[0].test(title));
+if(matched)theoryItems=matched[1];
 }
 const cleanLessonText=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/\s+/g,' ').trim();
 const effectiveTheoryItems=theoryItems;
