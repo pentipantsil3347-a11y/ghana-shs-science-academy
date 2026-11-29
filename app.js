@@ -88,7 +88,7 @@ const chemistryQuiz=[
 {"q":"A wave has frequency 5 Hz and wavelength 2 m. Its speed is:","o":["2.5 m/s","7 m/s","10 m/s","25 m/s"],"a":2,"w":"Wave speed v = fλ = 5 × 2 = 10 m/s."}
 ,{"q":"Oxidation can be described as:","o":["Gain of electrons","Loss of electrons","Gain of neutrons","Loss of protons"],"a":1,"w":"Oxidation is loss of electrons; reduction is gain of electrons."},{"q":"In an electrolytic cell, positive ions move towards the:","o":["Anode","Cathode","Power switch","Salt bridge only"],"a":1,"w":"The negative cathode attracts positive ions."},{"q":"Which change usually increases reaction rate?","o":["Lowering temperature","Reducing surface area","Increasing concentration","Removing all reactants"],"a":2,"w":"Higher concentration usually increases collision frequency."},{"q":"A catalyst increases reaction rate mainly by:","o":["Increasing product mass","Lowering activation energy through an alternative pathway","Being used up as a reactant","Stopping particle collisions"],"a":1,"w":"A catalyst provides an alternative pathway with lower activation energy."}];
 let currentSubject="biology";
-let page="home",year="SHS 1",active="meaning",answers={},marked=false;let selectedTopicMarkup="",selectedTopicTitle="",selectedTopicStrand="",selectedTopicSub="",selectedTopicTab="notes";const app=document.getElementById("app");
+let page="home",year="SHS 1",active="meaning",answers={},marked=false;let selectedTopicMarkup="",selectedTopicTitle="",selectedTopicStrand="",selectedTopicSub="",selectedTopicTab="notes",topicSequence=[],selectedTopicIndex=-1;const app=document.getElementById("app");
 function setPage(p){page=p;document.querySelectorAll(".nav button").forEach(b=>{const on=b.dataset.page===p;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});render()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
 function years(){return '<div class="yearrow" aria-label="Class availability"><span class="yearbtn active" aria-current="true">SHS 1 · Current focus</span><span class="yearbtn year-locked" aria-disabled="true">SHS 2 · Locked</span><span class="yearbtn year-locked" aria-disabled="true">SHS 3 · Locked</span></div>'}
@@ -504,24 +504,41 @@ if(!groups.length)groups=[{strand:"Strand 1: "+meta.strand,sub:"Sub-strand 1: "+
 return curriculumTopicListPage(id,name,ss,groups,lead);
 }
 
-function openTextbookTopic(id){
-const chapterNodes=[...document.querySelectorAll('.strand-chapters [id]')];
-const rows=[...document.querySelectorAll('.topic-row')];
-const row=rows.find(button=>button.dataset.topicId===id);
-const rowIndex=rows.indexOf(row);
-const label=row?.querySelector('.topic-row-text strong')?.textContent?.trim()||'';
-const normalise=value=>String(value||'').trim().replace(/^[0-9]+[.]\\s*/,'').toLowerCase().replace(/[^a-z0-9]+/g,' ');
-let target=chapterNodes.find(node=>node.id===id)||null;
-if(!target&&label)target=chapterNodes.find(node=>normalise(node.querySelector('h2')?.textContent)===normalise(label))||null;
-if(!target&&rowIndex>=0)target=chapterNodes[rowIndex]||null;
-if(!target){const notice=document.querySelector('.curriculum-outline');if(notice)notice.insertAdjacentHTML('beforeend','<p class="callout" role="status">This topic chapter is being prepared. Please choose another available topic.</p>');return;}
-const group=target.closest('.strand-group'),sub=target.closest('.strand-topic-group');
-selectedTopicTitle=target.querySelector('h2')?.textContent||label||id;
-selectedTopicMarkup=target.innerHTML;
-selectedTopicStrand=group?.querySelector('.strand-heading')?.textContent||'Curriculum strand';
-selectedTopicSub=sub?.querySelector('.subtopic-label')?.textContent||row?.querySelector('.topic-row-text small')?.textContent||'Topic';
+function setCurrentTopic(index){
+const item=topicSequence[index];
+if(!item)return;
+selectedTopicIndex=index;
+selectedTopicTitle=item.title;
+selectedTopicMarkup=item.markup;
+selectedTopicStrand=item.strand;
+selectedTopicSub=item.sub;
+answers={};marked=false;selectedTopicTab='notes';
 storeVal('academy:lastSubject',currentSubject);storeVal('academy:lastTopic',selectedTopicTitle);
-selectedTopicTab='notes';setPage('topic');window.scrollTo({top:0,behavior:'smooth'});
+setPage('topic');window.scrollTo({top:0,behavior:'smooth'});
+}
+function navigateTopic(step){
+const next=selectedTopicIndex+step;
+if(next<0||next>=topicSequence.length)return;
+setCurrentTopic(next);
+}
+function openTextbookTopic(id){
+const rows=[...document.querySelectorAll('.topic-row')];
+const chapterNodes=[...document.querySelectorAll('.strand-chapters [id]')];
+const normalise=value=>String(value||'').trim().replace(/^[0-9]+[.]\\s*/,'').toLowerCase().replace(/[^a-z0-9]+/g,' ');
+topicSequence=rows.map(row=>{
+const topicId=row.dataset.topicId;
+const label=row.querySelector('.topic-row-text strong')?.textContent?.trim()||'';
+const target=chapterNodes.find(node=>node.id===topicId)||chapterNodes.find(node=>normalise(node.querySelector('h2')?.textContent)===normalise(label));
+if(!target)return null;
+return {id:topicId,title:target.querySelector('h2')?.textContent||label||topicId,markup:target.innerHTML,strand:target.closest('.strand-group')?.querySelector('.strand-heading')?.textContent||'Curriculum strand',sub:target.closest('.strand-topic-group')?.querySelector('.subtopic-label')?.textContent||row.querySelector('.topic-row-text small')?.textContent||'Topic'};
+}).filter(Boolean);
+const index=topicSequence.findIndex(item=>item.id===id);
+if(index<0){
+const notice=document.querySelector('.curriculum-outline');
+if(notice)notice.insertAdjacentHTML('beforeend','<p class="callout" role="status">This topic chapter is not available yet. Its lesson content is being prepared; choose another available topic.</p>');
+return;
+}
+setCurrentTopic(index);
 }
 function topicQuizQuestions(){
 if(currentSubject==='biology'){
@@ -2303,7 +2320,10 @@ const theory=effectiveTheoryItems.length
 ?'<section class="theory-question-set"><h2>Theory questions</h2><p>Answer each authored structured question in your own words. Expand the model answer after attempting the question. The marking guide gives the key points expected for this topic.</p><ol>'+effectiveTheoryItems.map((item,i)=>'<li><b>Question '+(i+1)+':</b> '+item[0]+'<textarea class="theory-response" rows="5" aria-label="Your answer to theory question '+(i+1)+'" placeholder="Write your answer here..."></textarea><details class="marking-guide"><summary>Show model answer and marking guidance</summary><p>'+item[1]+'</p><p><b>Self-check:</b> Award credit for accurate facts, clear explanation, relevant examples and correct use of subject terms.</p></details></li>').join('')+'</ol></section>'
 :'<section class="theory-question-set"><h2>Theory questions</h2><p>Topic-specific written-response questions and marking guides have not yet been authored for this topic. They will appear here when prepared and checked. No questions have been generated from the Notes automatically.</p></section>';
 const panels={notes:'<div class="topic-tab-panel"><article class="article topic-notes">'+selectedTopicMarkup+'</article></div>',objectives:'<div class="topic-tab-panel">'+mcq+'</div>',theory:'<div class="topic-tab-panel">'+theory+'</div>'};
-return '<div class="topic-reader"><button class="back-link" onclick="setPage(&#39;lessons&#39;)">← Back to topics</button><div class="textbook-heading"><div><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h1>'+selectedTopicTitle+'</h1><p>'+selectedTopicStrand+' · '+selectedTopicSub+'</p></div></div><nav class="topic-tabs" role="tablist" aria-label="Lesson sections">'+topicTabButton('notes','Notes')+topicTabButton('objectives','Objectives')+topicTabButton('theory','Theory')+'</nav>'+panels[selectedTopicTab]+'<button class="back-link" onclick="setPage(&#39;lessons&#39;)">← Return to topic list</button></div>';
+const previousDisabled=selectedTopicIndex<=0?'disabled aria-disabled="true"':'';
+const nextDisabled=selectedTopicIndex<0||selectedTopicIndex>=topicSequence.length-1?'disabled aria-disabled="true"':'';
+const topicNavigation='<nav class="topic-sequence" aria-label="Move between topics"><button type="button" class="topic-sequence-button" onclick="navigateTopic(-1)" '+previousDisabled+'>← Previous topic</button><span class="topic-sequence-count">Topic '+(selectedTopicIndex+1)+' of '+topicSequence.length+'</span><button type="button" class="topic-sequence-button topic-sequence-next" onclick="navigateTopic(1)" '+nextDisabled+'>Next topic →</button></nav>';
+return '<div class="topic-reader"><button class="back-link" onclick="setPage(&#39;lessons&#39;)">← Back to topics</button><div class="textbook-heading"><div><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h1>'+selectedTopicTitle+'</h1><p>'+selectedTopicStrand+' · '+selectedTopicSub+'</p></div></div>'+topicNavigation+'<nav class="topic-tabs" role="tablist" aria-label="Lesson sections">'+topicTabButton('notes','Notes')+topicTabButton('objectives','Objectives')+topicTabButton('theory','Theory')+'</nav>'+panels[selectedTopicTab]+topicNavigation+'</div>';
 }
 function curriculumTopicListPage(id,name,sections,groups,lead){
 const byStrand=new Map();
@@ -2319,10 +2339,11 @@ valid.forEach(x=>assigned.add(x.id));
 });
 const unmapped=sections.filter(x=>!assigned.has(x.id));
 if(unmapped.length)byStrand.set("Additional topics awaiting official strand mapping",{strand:"Additional topics awaiting official strand mapping",subgroups:[{sub:"Topic-to-strand alignment is being checked against the NaCCA curriculum",items:unmapped}]});
+const globallyRenderedTopicIds=new Set();
 const strandMarkup=[...byStrand.values()].map((g,gi)=>{
 const topicIds=new Set();
 const content=g.subgroups.map(sg=>{
-const unique=sg.items.filter(x=>{if(topicIds.has(x.id))return false;topicIds.add(x.id);return true;});
+const unique=sg.items.filter(x=>{if(topicIds.has(x.id)||globallyRenderedTopicIds.has(x.id))return false;topicIds.add(x.id);globallyRenderedTopicIds.add(x.id);return true;});
 const rows=unique.map(x=>'<button type="button" class="topic-row" data-topic-id="'+x.id+'" onclick="openTextbookTopic(this.dataset.topicId)" aria-label="Open '+x.title.replace(/^[0-9]+[.] /,'')+'"><span class="topic-row-copy"><span class="topic-number">'+(sections.findIndex(s=>s.id===x.id)+1)+'</span><span class="topic-row-text"><strong>'+x.title.replace(/^[0-9]+[.] /,'')+'</strong><small>'+sg.sub+'</small></span></span><span class="btn topic-open">Open lesson →</span></button>').join('');
 return '<div class="strand-topic-group"><h3 class="subtopic-label">'+sg.sub+'</h3>'+(rows?'<div class="topic-list">'+rows+'</div>':'<p class="pending-topic">Topics for this sub-strand are being prepared and will be added here.</p>')+'</div>';
 }).join('');
