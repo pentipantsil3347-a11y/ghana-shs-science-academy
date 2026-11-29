@@ -80,10 +80,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:480px){.topic-row{padding:.9rem;gap:.55rem}.topic-row-text strong{font-size:1rem}.topic-open{font-size:.88rem}}
 
 /* Topic reader tabs modelled on the supplied lesson interface */
-.topic-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 -2px 1.25rem;border-bottom:1px solid var(--academy-line,#dce4dc);background:#fff;position:sticky;top:0;z-index:5}
+.topic-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 -2px 1.25rem;border-bottom:1px solid var(--academy-line,#dce4dc);background:#fff;position:sticky;top:0;z-index:5}
 .topic-tab{min-height:58px;padding:.8rem .35rem;border:0;border-bottom:4px solid transparent;background:transparent;color:#5b6474;font-weight:750;font-size:.96rem}
 .topic-tab.active{color:#176f5b;border-bottom-color:#176f5b}
 .topic-tab-panel{min-height:45vh}
 .topic-mcq-intro{margin:1rem 0;padding:1rem 1.1rem;border-left:5px solid #176f5b;border-radius:0 12px 12px 0;background:#e4f3f0}
 .topic-theory{padding:0}
 @media(max-width:480px){.topic-tab{font-size:.82rem;min-height:54px;padding:.7rem .2rem}.topic-tabs{margin-left:-14px;margin-right:-14px}}
+
+.theory-question-set{max-width:900px;margin:1rem auto;padding:1.2rem;background:#fff;border:1px solid #dce5df;border-radius:14px}
+.theory-question-set li{margin:0 0 1.1rem;padding-left:.25rem;line-height:1.65}
+.marking-guide{margin-top:1.25rem;padding:1rem;border-left:5px solid #176f5b;background:#e4f3f0;border-radius:0 10px 10px 0}
+.topic-notes section[hidden]{display:block}
