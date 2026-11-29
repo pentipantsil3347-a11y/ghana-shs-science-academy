@@ -119,3 +119,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* Supporting foundation chapters are not NaCCA strand headings. */
 .supporting-topic-group{margin-top:22px;padding-top:14px;border-top:2px dashed var(--line)}
 .supporting-heading{margin:0 0 12px;padding:10px 13px;border-radius:10px;background:#f3f6f8;color:var(--ink);font-size:1rem;font-weight:800}
+
+/* Illustrated Biology notes */
+.bio-diagram{margin:1.5rem 0;padding:1.1rem;border:1px solid var(--line);border-radius:16px;background:var(--panel,#f7faf8)}
+.bio-diagram h3{margin:0 0 .85rem;font-size:1rem}
+.bio-diagram-flow{display:flex;align-items:stretch;justify-content:center;gap:.45rem;flex-wrap:wrap}
+.bio-diagram-node{display:flex;align-items:center;justify-content:center;min-height:58px;max-width:190px;flex:1 1 130px;padding:.8rem;border:1.5px solid #8eae9c;border-radius:12px;background:#fff;color:#183b32;text-align:center;font-size:.9rem;font-weight:700;line-height:1.35;box-shadow:0 2px 8px rgba(18,50,39,.06)}
+.bio-diagram-arrow{align-self:center;color:var(--green,#176b55);font-size:1.35rem;font-weight:900}
+.bio-diagram figcaption{margin-top:.8rem;color:var(--muted);font-size:.85rem;line-height:1.5}
+@media(max-width:620px){.bio-diagram{padding:.85rem}.bio-diagram-flow{display:grid;grid-template-columns:1fr;gap:.35rem}.bio-diagram-node{max-width:none;min-height:46px}.bio-diagram-arrow{transform:rotate(90deg);justify-self:center;line-height:1}}
