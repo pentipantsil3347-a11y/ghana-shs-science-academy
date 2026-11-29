@@ -499,7 +499,7 @@ selectedTopicTab='notes';setPage('topic');window.scrollTo({top:0,behavior:'smoot
 }
 function topicQuizQuestions(){
 if(currentSubject==='biology'){
-const title=selectedTopicTitle.toLowerCase().replace(/^[0-9]+[.]\\s*/,'');
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'');
 const biologyTopicQuestions=[
 {match:/^biology and its importance in everyday life$/,questions:[
 {q:"What is Biology?",o:["The scientific study of living things","The study of rocks and minerals","The study of weather only","The study of numbers"],a:0,w:"Biology is the scientific study of life and living organisms."},
@@ -537,12 +537,86 @@ const biologyTopicQuestions=[
 {q:"A scientific conclusion should be based mainly on ____.",o:["Personal preference","Evidence collected during the investigation","A guess made before testing","The most popular opinion"],a:1,w:"A sound conclusion interprets the evidence gathered and analysed."}
 ]}
 ];
+
+biologyTopicQuestions.push(
+{match:/^biology and entrepreneurship fish farming$/,questions:[
+{q:"Which water-quality factor is especially important for fish survival?",o:["Dissolved oxygen","Soil texture","Wind direction","Leaf colour"],a:0,w:"Fish need sufficient dissolved oxygen for respiration."},
+{q:"Why should fish ponds be stocked at an appropriate density?",o:["To reduce competition and stress","To stop fish feeding","To remove all microorganisms","To prevent water movement"],a:0,w:"Overstocking increases competition, stress, poor growth and disease risk."},
+{q:"Which record helps a fish farmer assess business performance?",o:["Feed use, growth, mortality and sales","Only the pond colour","Only the weather on opening day","Names of visitors"],a:0,w:"Good farm records support decisions about production, costs and profit."}
+]},
+{match:/^biology and entrepreneurship improving crop and animal production$/,questions:[
+{q:"Which practice helps maintain soil fertility?",o:["Applying suitable compost or manure","Burning all crop residues every season","Removing all organic matter","Planting continuously without soil care"],a:0,w:"Organic amendments can improve soil structure and return nutrients."},
+{q:"Why are improved crop varieties selected by farmers?",o:["For useful traits such as yield or disease resistance","To ensure every plant is identical in every way","To eliminate the need for water","To stop pollination"],a:0,w:"Selection aims to improve useful inherited traits while matching local conditions."},
+{q:"Which practice supports animal health on a farm?",o:["Clean housing, suitable feed and veterinary care","Overcrowding animals","Ignoring signs of disease","Providing unsafe water"],a:0,w:"Good husbandry reduces disease and supports animal welfare and productivity."}
+]},
+{match:/^cell theory and the diversity of cells$/,questions:[
+{q:"Which statement is part of the cell theory?",o:["All living organisms are made of one or more cells","All cells have a cell wall","Cells arise spontaneously from non-living matter","All organisms are multicellular"],a:0,w:"Cell theory states that organisms consist of cells, the basic unit of life."},
+{q:"A bacterium is generally described as prokaryotic because it ____.",o:["Lacks a membrane-bound nucleus","Has many membrane-bound organelles","Is always multicellular","Has no genetic material"],a:0,w:"Prokaryotic cells lack a membrane-bound nucleus; their DNA is in a nucleoid region."},
+{q:"Which feature is typical of a plant cell but not an animal cell?",o:["Cellulose cell wall","Cell membrane","Cytoplasm","Ribosomes"],a:0,w:"Plant cells typically have a cellulose cell wall; both cell types have membranes, cytoplasm and ribosomes."}
+]},
+{match:/^cell structures and their functions$/,questions:[
+{q:"Which organelle is the main site of aerobic respiration?",o:["Mitochondrion","Ribosome","Vacuole","Golgi apparatus"],a:0,w:"Mitochondria are major sites of aerobic respiration and ATP production."},
+{q:"Which structure controls movement of substances into and out of a cell?",o:["Cell membrane","Nucleus only","Cell wall only","Chloroplast"],a:0,w:"The selectively permeable cell membrane regulates exchange with the surroundings."},
+{q:"What is the main function of ribosomes?",o:["Protein synthesis","Photosynthesis","Storage of cell sap","Breaking down light"],a:0,w:"Ribosomes assemble amino acids into proteins."}
+]},
+{match:/^movement of substances across cell membranes$/,questions:[
+{q:"Water movement across a selectively permeable membrane from higher water potential to lower water potential is ____.",o:["Osmosis","Diffusion of solute","Active transport","Transpiration"],a:0,w:"Osmosis is the net movement of water across a selectively permeable membrane down a water-potential gradient."},
+{q:"Which process requires energy from the cell?",o:["Active transport","Simple diffusion","Osmosis","Movement down a concentration gradient"],a:0,w:"Active transport moves substances against a concentration or electrochemical gradient using energy."},
+{q:"A plant cell placed in a very concentrated salt solution may become ____.",o:["Plasmolysed","Turgid","Dividing rapidly","Unchanged in all cases"],a:0,w:"Water leaves the cell by osmosis; the protoplast shrinks away from the cell wall."}
+]},
+{match:/^identifying organisms with biological keys and classification$/,questions:[
+{q:"A dichotomous key identifies organisms by using ____.",o:["A series of paired contrasting statements","Random guesses","Only the organism's habitat","A list of scientific names without features"],a:0,w:"Each step offers two contrasting choices that guide identification."},
+{q:"What is the main purpose of biological classification?",o:["To organise organisms into groups based on shared features and relationships","To give every organism several unrelated names","To arrange organisms by body size only","To separate all organisms into plants and animals only"],a:0,w:"Classification organises biodiversity and helps show similarities and relationships."},
+{q:"In binomial nomenclature, a scientific name consists of ____.",o:["Genus and species","Family and order","Kingdom and phylum","Common name and habitat"],a:0,w:"A binomial name has two parts: the genus name followed by the specific epithet."}
+]},
+{match:/^lower organisms rhizopus mosses and ferns$/,questions:[
+{q:"Rhizopus commonly reproduces asexually by producing ____.",o:["Spores in sporangia","Seeds in fruits","Flowers","Cones"],a:0,w:"Rhizopus forms spores in structures called sporangia."},
+{q:"Which feature distinguishes ferns from mosses?",o:["Ferns have vascular tissues","Ferns produce flowers","Mosses have true roots and seeds","Mosses produce fruits"],a:0,w:"Ferns have xylem and phloem; mosses are non-vascular plants."},
+{q:"Mosses and ferns generally reproduce by ____.",o:["Spores","Seeds enclosed in fruits","Flowers","Cones"],a:0,w:"Both groups reproduce by spores rather than flowers and seeds."}
+]},
+{match:/^ecology habitats ecosystems and environmental interactions$/,questions:[
+{q:"A habitat is ____.",o:["The place where an organism lives","All organisms of one species worldwide","Only the non-living part of an ecosystem","A feeding relationship"],a:0,w:"A habitat is the natural place or environment in which an organism lives."},
+{q:"Which is a biotic factor in a pond ecosystem?",o:["Algae","Water temperature","Dissolved oxygen","Light intensity"],a:0,w:"Algae are living organisms; the other options are abiotic factors."},
+{q:"An ecosystem consists of ____.",o:["A community of organisms and their physical environment","Only animals in a habitat","Only soil and water","One organism in isolation"],a:0,w:"An ecosystem includes interacting living communities and abiotic surroundings."}
+]},
+{match:/^ecology sampling populations with quadrats traps and capture recapture$/,questions:[
+{q:"A quadrat is most suitable for sampling ____.",o:["Plants or slow-moving organisms in a defined area","Fast-flying birds over a whole continent","Fish in deep oceans only","Microscopic viruses in blood"],a:0,w:"Quadrats estimate abundance or frequency of organisms that can be counted within sample plots."},
+{q:"In capture–mark–release–recapture, why are animals marked harmlessly?",o:["To recognise previously captured individuals","To make them grow faster","To prevent them feeding","To change their habitat"],a:0,w:"Marks help distinguish recaptured animals from those not previously sampled."},
+{q:"Why should sampling locations be selected randomly where appropriate?",o:["To reduce selection bias","To guarantee the largest possible count","To avoid repeating measurements","To remove all environmental variation"],a:0,w:"Random sampling reduces the risk of choosing sites that favour a particular result."}
+]},
+{match:/^ecology food chains food webs and energy flow$/,questions:[
+{q:"In a food chain, a green plant is usually a ____.",o:["Producer","Primary consumer","Decomposer","Top predator"],a:0,w:"Green plants capture light energy and make organic food by photosynthesis."},
+{q:"Energy transfer between trophic levels is generally ____.",o:["Inefficient, with energy lost as heat and through life processes","One hundred percent efficient","A recycling of all energy","Independent of respiration"],a:0,w:"Organisms use energy for life processes, and much is dissipated as heat."},
+{q:"A food web is ____.",o:["A network of interconnected food chains","A single straight feeding sequence","A diagram of only producers","A list of abiotic factors"],a:0,w:"Food webs show multiple feeding relationships in a community."}
+]},
+{match:/^diseases and infections pathogens transmission and prevention$/,questions:[
+{q:"A pathogen is an organism or agent that ____.",o:["Causes disease","Always improves health","Produces food for plants","Prevents infection"],a:0,w:"Pathogens include disease-causing bacteria, viruses, fungi and parasites."},
+{q:"Which action helps reduce transmission of many infectious diseases?",o:["Regular handwashing with soap","Sharing unwashed eating utensils","Drinking untreated water","Ignoring safe food handling"],a:0,w:"Handwashing interrupts transmission by removing pathogens from hands."},
+{q:"Malaria is transmitted to humans mainly through the bite of an infected ____.",o:["Female Anopheles mosquito","Housefly","Tsetse fly","Cockroach"],a:0,w:"Female Anopheles mosquitoes transmit Plasmodium parasites that cause malaria."}
+]},
+{match:/^mammalian systems external and internal morphology$/,questions:[
+{q:"Which feature is characteristic of mammals?",o:["Mammary glands that produce milk","Feathers covering the body","Gills throughout adult life","A hard external skeleton"],a:0,w:"Mammary glands produce milk to nourish young; hair is another defining mammalian feature."},
+{q:"Which organ pumps blood around a mammal's body?",o:["Heart","Lung","Kidney","Stomach"],a:0,w:"The heart is a muscular pump in the circulatory system."},
+{q:"The main function of the small intestine is ____.",o:["Digestion and absorption of nutrients","Pumping blood","Filtering air","Producing urine"],a:0,w:"The small intestine completes much digestion and absorbs most nutrients."}
+]},
+{match:/^plant systems flowering plant structure and monocot dicot differences$/,questions:[
+{q:"A typical monocot seed has ____ cotyledon(s).",o:["One","Two","Three","None"],a:0,w:"Monocotyledonous plants have one seed leaf or cotyledon."},
+{q:"Which leaf venation pattern is common in many dicot plants?",o:["Net-like (reticulate)","Parallel only","No veins","Circular rings"],a:0,w:"Many dicots have net-like venation, although classification uses several features."},
+{q:"Which flower part receives pollen?",o:["Stigma","Anther","Filament","Sepal"],a:0,w:"The stigma is the receptive surface of the female reproductive organ."}
+]},
+{match:/^plant systems tissues of roots stems and leaves$/,questions:[
+{q:"Which tissue transports water and mineral ions from roots?",o:["Xylem","Phloem","Epidermis","Palisade mesophyll"],a:0,w:"Xylem conducts water and dissolved mineral ions, mainly upwards."},
+{q:"Which leaf tissue usually contains many chloroplasts for photosynthesis?",o:["Palisade mesophyll","Upper cuticle","Xylem vessel only","Root hair"],a:0,w:"Palisade mesophyll cells are typically rich in chloroplasts."},
+{q:"Root hair cells are adapted for absorption because they ____.",o:["Have a large surface area","Contain no cell membrane","Have thick waxy walls","Are exposed to sunlight"],a:0,w:"Their long projections increase surface area for water and mineral uptake."}
+]}
+);
 const authored=biologyTopicQuestions.find(x=>x.match.test(title));
 if(authored)return authored.questions;
+return [];
 }
-const bank=currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
+const bank=currentSubject==='biology'?[]:currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
-const terms=(selectedTopicTitle+' '+selectedTopicSub).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\\s+/).filter(w=>w.length>2&&!stop.has(w));
+const terms=(selectedTopicTitle+' '+selectedTopicSub).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
 const ranked=bank.map((q,index)=>{const text=(q.q+' '+q.o.join(' ')+' '+(q.w||'')).toLowerCase();const score=terms.reduce((n,t)=>n+(text.includes(t)?1:0),0);return {q,index,score};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.index-b.index);
 return ranked.length>=3?ranked.map(x=>x.q):bank;
 }
