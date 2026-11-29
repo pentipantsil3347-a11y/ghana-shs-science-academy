@@ -286,3 +286,11 @@ The curriculum outline is intended to make missing chapters visible rather than 
 - The page remains network-first for HTML, with the cached page retained as an offline fallback.
 
 These changes improve navigation and release visibility. They do **not** certify that every SHS 1 curriculum indicator, explanation, diagram, practical activity, quiz or simulation has passed a complete subject-teacher audit. SHS 1 remains the required completion priority across all nine subjects; SHS 2 and SHS 3 stay locked.
+
+
+## SHS 1 assessment development — 29 November 2026
+
+- Added topic-specific **Objectives (MCQ)** sets for all five dedicated Core PEH Year One sub-strands: sports career pathways, traditional dances, gymnastics, organised sports participation, and health and wellness.
+- Added two structured **Theory** questions with model answers and self-check guidance for each of those five Core PEH chapters.
+- The assessments remain inside each topic's Objectives and Theory tabs; no separate practice or quiz destination is required.
+- This is a targeted improvement to Core PEH assessment coverage, not a declaration that all nine SHS 1 textbooks are complete. The remaining subjects still require a topic-by-topic audit of NaCCA learning indicators, notes, diagrams, practical work, MCQs and written-response questions, followed by subject-teacher review.
