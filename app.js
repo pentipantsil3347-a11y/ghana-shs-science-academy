@@ -2420,7 +2420,7 @@ const extra=[
 const all=[...mathematicsSections,...extra];
 const groups=[
 {strand:"Strand 1: Numbers for Everyday Life",sub:"Sub-strand 1: Real Number System",items:mathematicsSections.slice(0,7)},
-{strand:"Strand 1: Numbers for Everyday Life",sub:"Sub-strand 2: Proportional Reasoning",items:mathematicsSections.slice(7,11).concat([extra[7]])},
+{strand:"Strand 1: Numbers for Everyday Life",sub:"Sub-strand 2: Proportional Reasoning",items:mathematicsSections.slice(7,11)},
 {strand:"Strand 2: Algebraic Reasoning",sub:"Sub-strand 1: Applications of Expressions, Equations and Inequalities",items:extra.slice(0,2)},
 {strand:"Strand 2: Algebraic Reasoning",sub:"Sub-strand 2: Patterns and Relationships",items:extra.slice(2,3)},
 {strand:"Strand 3: Geometry Around Us",sub:"Sub-strand 1: Spatial Sense",items:extra.slice(3,4)},
