@@ -92,3 +92,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .theory-question-set li{margin:0 0 1.1rem;padding-left:.25rem;line-height:1.65}
 .marking-guide{margin-top:1.25rem;padding:1rem;border-left:5px solid #176f5b;background:#e4f3f0;border-radius:0 10px 10px 0}
 .topic-notes section[hidden]{display:block}
+
+/* Written-response answer areas */
+.theory-response{display:block;width:100%;min-height:112px;margin:.8rem 0 1.2rem;padding:.85rem;border:1px solid #cbd7cf;border-radius:10px;background:#fbfdfb;color:#202735;font:inherit;line-height:1.6;resize:vertical}.theory-response:focus{outline:3px solid #8dbb54;outline-offset:2px}.theory-question-set ol>li{margin-bottom:1.4rem}.theory-question-set .marking-guide ul{padding-left:1.2rem}
