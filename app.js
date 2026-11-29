@@ -1571,6 +1571,89 @@ if(currentSubject==='social'){
  const match=sets.find(x=>x[0].test(title));
  if(match)theoryItems=match[1];
 }
+if(currentSubject==='mathematics'){
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const sets=[
+ [/^real number system rational and irrational numbers$/ ,[
+ ["Classify natural numbers, integers, rational numbers and irrational numbers, giving examples.","Natural numbers are counting numbers (definitions may include zero); integers include negative whole numbers, zero and positive whole numbers; rational numbers can be written as a/b with integers a,b and b≠0, e.g. 3/4; irrational numbers cannot be written as such a fraction, e.g. √2 and π. All rational and irrational numbers together form the real numbers."],
+ ["Explain why 0.333... is rational but √2 is irrational.","0.333... is a repeating decimal equal to 1/3, so it is a ratio of integers. √2 has a non-terminating, non-repeating decimal expansion and cannot be expressed as a ratio of two integers."]
+ ]],
+ [/^closure property of real number subsets$/ ,[
+ ["Define closure and explain whether the integers are closed under addition, multiplication and subtraction.","A set is closed under an operation if applying it to any two members always gives a result in the same set. Integers are closed under addition, multiplication and subtraction because the result is always an integer."],
+ ["Explain why the natural numbers are not closed under subtraction, using an example.","Subtracting a larger natural number from a smaller one can produce a negative integer, e.g. 3−5=−2, which is not a natural number. Therefore the natural numbers are not closed under subtraction."]
+ ]],
+ [/^rational and irrational numbers fractions and decimals$/ ,[
+ ["Convert 0.375 to a fraction in simplest form and explain your method.","0.375 = 375/1000. Divide numerator and denominator by 125 to obtain 3/8. A terminating decimal is rational because it can be written over a power of ten."],
+ ["Explain how a non-terminating decimal can still be rational.","A decimal that repeats a fixed block of digits is rational. For example, 0.272727... = 27/99 = 3/11. A non-terminating decimal that does not repeat is irrational."]
+ ]],
+ [/^properties of real number operations$/ ,[
+ ["State the commutative, associative, distributive and identity properties of real numbers with examples.","Commutative: a+b=b+a and ab=ba. Associative: (a+b)+c=a+(b+c). Distributive: a(b+c)=ab+ac. Additive identity: a+0=a; multiplicative identity: a×1=a."],
+ ["Explain the difference between an additive inverse and a multiplicative inverse.","The additive inverse of a is −a because a+(−a)=0. For non-zero a, the multiplicative inverse is 1/a because a×(1/a)=1. Zero has no multiplicative inverse."]
+ ]],
+ [/^sets subsets and two set venn diagrams$/ ,[
+ ["Define a set, subset, universal set, intersection and union.","A set is a well-defined collection of distinct objects. A is a subset of B if every element of A belongs to B. The universal set contains all objects under consideration. Intersection contains elements common to sets; union contains elements in either set or both."],
+ ["In a class, 18 learners like football, 12 like volleyball and 5 like both. Find how many like at least one sport and explain the Venn-diagram method.","n(F∪V)=n(F)+n(V)−n(F∩V)=18+12−5=25. Place 5 in the overlap, 13 in football only and 7 in volleyball only; total in the union is 25."]
+ ]],
+ [/^three set venn diagrams and school community surveys$/ ,[
+ ["Explain how to complete a three-set Venn diagram when some learners belong to more than one group.","Begin with the central intersection of all three sets. Work out pairwise-only intersections by subtracting the central value, then fill the parts belonging to only one set. Use the total or universal-set number to find those outside all three sets."],
+ ["Why must the central intersection be considered before the other overlapping regions?","The central group belongs to all three sets and is included in each pairwise intersection. Placing it first prevents double counting when calculating the pairwise-only regions and the union."]
+ ]],
+ [/^relationships between sets set equations and de morgan s laws$/ ,[
+ ["State De Morgan's laws and explain them using set notation.","The complement of a union equals the intersection of complements: (A∪B)'=A'∩B'. The complement of an intersection equals the union of complements: (A∩B)'=A'∪B'. They describe how complement interacts with union and intersection."],
+ ["Explain the meaning of A⊆B and A'=U\\A.","A⊆B means every element of A is also in B. A'=U\\A means the complement of A contains all elements in the universal set U that are not in A."]
+ ]],
+ [/^fractions decimals and percentages$/ ,[
+ ["Convert 3/8 to a decimal and percentage, showing each step.","3÷8=0.375. Multiply by 100 to convert to a percentage: 0.375×100%=37.5%. Therefore 3/8=0.375=37.5%."],
+ ["A learner spends 2/5 of an allowance on transport. Express this as a decimal and percentage and find the fraction remaining.","2/5=0.4=40%. The remaining fraction is 1−2/5=3/5, which is 0.6 or 60%."]
+ ]],
+ [/^additive and multiplicative inverses of fractions$/ ,[
+ ["Find the additive and multiplicative inverses of −3/5 and explain the difference.","The additive inverse is 3/5 because −3/5+3/5=0. The multiplicative inverse is −5/3 because (−3/5)×(−5/3)=1. The additive inverse gives zero; the multiplicative inverse gives one."],
+ ["Evaluate 2/3 ÷ 4/5 and explain why division is performed by multiplying by the reciprocal.","2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6. Dividing by a non-zero fraction is equivalent to multiplying by its reciprocal."]
+ ]],
+ [/^percentages percentage change and household finance$/ ,[
+ ["Explain how to calculate percentage increase and percentage decrease.","Percentage change = (change/original value)×100%. For an increase, subtract the original from the new value; for a decrease, subtract the new value from the original. Always divide by the original value."],
+ ["A family's monthly food spending rises from GH₵600 to GH₵690. Calculate the percentage increase.","Increase = 690−600 = GH₵90. Percentage increase = 90/600×100% = 15%."]
+ ]],
+ [/^financial mathematics discount profit loss commission and interest$/ ,[
+ ["Define cost price, selling price, profit, loss and discount.","Cost price is the amount paid to obtain an item; selling price is the amount received. Profit = selling price−cost price when positive; loss = cost price−selling price when positive. Discount is a reduction from the marked or original price."],
+ ["Calculate simple interest on GH₵1,200 at 5% per annum for 2 years and find the total amount.","I=PRT=1,200×0.05×2=GH₵120. Total amount = principal + interest = GH₵1,320. The rate and time must use consistent units."]
+ ]],
+ [/^algebraic expressions and their applications$/ ,[
+ ["Explain how to collect like terms and expand brackets, giving examples.","Like terms have the same variables raised to the same powers; add or subtract their coefficients, e.g. 3x+2x−x=4x. To expand, multiply each term inside a bracket, e.g. 2(x+3)=2x+6."],
+ ["A taxi charges GH₵8 fixed fare plus GH₵3 per kilometre. Form an expression for k kilometres and calculate the fare for 7 km.","Fare = 8+3k. For k=7, fare=8+21=GH₵29. The expression represents the fixed charge plus the distance-dependent charge."]
+ ]],
+ [/^equations inequalities and problem solving$/ ,[
+ ["Describe the steps for solving a linear equation and explain why the same operation must be applied to both sides.","Simplify each side, collect variable terms on one side and constants on the other, then isolate the variable using inverse operations. Applying the same operation to both sides preserves equality and keeps the equation balanced."],
+ ["Solve 4x−7=17 and verify the answer.","4x=24, so x=6. Check: 4(6)−7=24−7=17, which matches the right-hand side."]
+ ]],
+ [/^patterns sequences and relationships$/ ,[
+ ["Distinguish arithmetic and geometric sequences and give a rule for each.","An arithmetic sequence has a constant difference d between consecutive terms, with nth term aₙ=a₁+(n−1)d. A geometric sequence has a constant ratio r, with nth term aₙ=a₁rⁿ⁻¹."],
+ ["Find the nth term of 5, 8, 11, 14, ... and calculate the 20th term.","The common difference is 3. aₙ=5+(n−1)3=3n+2. a₂₀=3(20)+2=62."]
+ ]],
+ [/^spatial sense angles shapes and transformations$/ ,[
+ ["State the angle sum of a triangle and quadrilateral and explain how to use these facts to find unknown angles.","Angles in a triangle sum to 180°; angles in a quadrilateral sum to 360°. Add the known interior angles and subtract their total from the relevant sum to find the missing angle."],
+ ["Describe translation, reflection, rotation and enlargement as transformations.","Translation slides a shape by a stated vector; reflection flips it across a mirror line; rotation turns it about a centre through an angle; enlargement changes size from a centre using a scale factor. Congruence is preserved by isometries such as translation, reflection and rotation."]
+ ]],
+ [/^measurement length area volume and units$/ ,[
+ ["Explain the difference between perimeter, area and volume and state suitable units.","Perimeter is the distance around a two-dimensional shape, measured in units such as cm. Area is the surface covered, measured in square units such as cm². Volume is the space occupied by a solid, measured in cubic units such as cm³ or m³."],
+ ["A rectangular tank is 2 m long, 1.5 m wide and 1 m deep. Calculate its volume in cubic metres and litres.","Volume=2×1.5×1=3 m³. Since 1 m³=1,000 litres, the capacity is 3,000 litres."]
+ ]],
+ [/^statistical reasoning and real life data$/ ,[
+ ["Distinguish mean, median, mode and range.","Mean is total divided by number of values; median is the middle value after ordering; mode is the most frequent value; range is maximum minus minimum. Different measures describe different aspects of a data set."],
+ ["For the data 2, 3, 3, 7, 10, calculate the mean, median, mode and range.","Mean=(2+3+3+7+10)/5=25/5=5. Median=3. Mode=3. Range=10−2=8."]
+ ]],
+ [/^probability and chance$/ ,[
+ ["Define probability and explain the difference between theoretical and experimental probability.","Probability measures how likely an event is, from 0 (impossible) to 1 (certain). Theoretical probability is based on equally likely outcomes; experimental probability is based on observed frequencies from trials."],
+ ["A bag contains 3 red and 5 blue counters. Find the probability of selecting a red counter and explain your answer.","There are 8 counters in total and 3 are red. P(red)=3/8 because favourable outcomes are divided by all equally likely outcomes."]
+ ]],
+ [/^applying ratio rate and proportion$/ ,[
+ ["Explain how to simplify a ratio and use it to divide an amount in a given proportion.","Divide all terms by their highest common factor to simplify. To share an amount, add the ratio parts, divide the total by that sum to find one part, then multiply by each person's ratio number."],
+ ["Share GH₵240 in the ratio 2:3. Show the amount each person receives.","Total parts=2+3=5. One part=240/5=GH₵48. Shares are 2×48=GH₵96 and 3×48=GH₵144."]
+ ]]
+ ];
+ const match=sets.find(x=>x[0].test(title));
+ if(match)theoryItems=match[1];
+}
 if(currentSubject==='physics'){
  const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
  const sets=[
