@@ -1398,6 +1398,77 @@ if(currentSubject==='pehcore'){
  const match=sets.find(x=>x[0].test(title));
  if(match)theoryItems=match[1];
 }
+if(currentSubject==='social'){
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const sets=[
+ [/^social studies society and citizenship$/ ,[
+ ["Explain the purpose of Social Studies and describe four qualities of a responsible citizen.","Social Studies helps learners understand society and develop knowledge, values and skills for responsible participation. A responsible citizen respects the law and rights of others, fulfils civic duties, protects public property and contributes to community improvement."],
+ ["Distinguish rights from responsibilities and give two examples of each.","Rights are entitlements protected by law or accepted principles, such as education and fair treatment. Responsibilities are duties, such as obeying lawful rules, respecting others and protecting shared resources. Rights and responsibilities support a stable society."]
+ ]],
+ [/^culture identity values and socialisation$/ ,[
+ ["Define culture, identity, values and socialisation and explain how they are related.","Culture is a society's shared way of life, including beliefs and customs. Identity is how people understand who they are and their group affiliations. Values are principles considered important. Socialisation is how people learn norms and roles through family, school, peers, media and community."],
+ ["Explain two positive and two negative effects of socialisation agents on young people.","Positive influences include learning cooperation, respect and responsibility. Negative influences may include peer pressure, discrimination or harmful online behaviour. Young people should evaluate messages critically and seek guidance from trusted adults."]
+ ]],
+ [/^the environment sanitation and sustainability$/ ,[
+ ["Explain the relationship between sanitation, public health and environmental sustainability.","Good sanitation safely manages human waste, refuse and wastewater, reducing disease and pollution. Sustainable practices protect water, soil and ecosystems while meeting current needs without damaging the ability of future generations to meet theirs."],
+ ["Describe four practical ways a school community can improve environmental sanitation.","Provide covered bins and regular collection; separate and recycle suitable waste; maintain clean toilets and handwashing facilities; prevent littering and blocked drains; organise safe clean-up activities; and educate learners about responsible disposal."]
+ ]],
+ [/^population migration and urbanisation$/ ,[
+ ["Define population density, migration and urbanisation.","Population density is the number of people per unit area. Migration is movement from one place to another to live temporarily or permanently. Urbanisation is the increasing proportion of people living in towns and cities, often accompanied by urban growth."],
+ ["Discuss two causes and two effects of rural-to-urban migration in Ghana.","Causes include seeking jobs, education, healthcare and other services, or leaving areas with limited opportunities. Effects may include labour supply and economic activity in cities, but also pressure on housing, transport, sanitation and employment. Rural areas may experience labour loss."]
+ ]],
+ [/^governance democracy rights and the rule of law$/ ,[
+ ["Explain democracy, good governance and the rule of law.","Democracy allows citizens to participate in choosing leaders and influencing decisions. Good governance involves accountability, transparency, participation, responsiveness and effective use of resources. The rule of law means laws apply fairly to everyone, including public officials."],
+ ["Describe the roles of the legislature, executive and judiciary in a constitutional democracy.","The legislature makes laws and scrutinises government; the executive implements laws and policies and manages public administration; the judiciary interprets laws and resolves disputes independently. Separation of powers helps prevent abuse."]
+ ]],
+ [/^national development and active community participation$/ ,[
+ ["Explain national development and identify four indicators of development.","National development is improvement in people's quality of life and the country's social, economic, political and environmental conditions. Indicators include literacy and education, life expectancy and health, employment and income, infrastructure, access to clean water and accountable institutions."],
+ ["Describe how community members can participate in local development decisions.","Attend community meetings, identify local needs, contribute ideas and voluntary effort, monitor projects, ask for transparent accounts and work with local authorities and organisations. Participation improves ownership and helps projects respond to real needs."]
+ ]],
+ [/^africa s physical features and their influence on settlement$/ ,[
+ ["Describe how relief, climate, water and soils influence settlement patterns in Africa.","People often settle where water, fertile soils, moderate climate and accessible routes support farming, trade and daily life. Steep mountains, deserts, dense forests or flood-prone areas may make settlement and transport more difficult, though people adapt in different ways."],
+ ["Explain two opportunities and two challenges associated with settlements near rivers.","Rivers provide water, fertile floodplains, fishing and transport. Challenges include flooding, water-borne diseases, erosion and competition for water. Planning, sanitation and flood management help reduce risks."]
+ ]],
+ [/^civic ideals road safety and responsible citizenship$/ ,[
+ ["Explain civic responsibility and give examples of responsible road use.","Civic responsibility means acting in ways that protect the common good, respect rights and follow lawful rules. Road users should obey signs, use crossings, wear seat belts or helmets where required, avoid speeding and distraction, and show consideration for pedestrians and other road users."],
+ ["Describe how learners can promote road safety in their school community.","Use safe routes and crossings, follow traffic instructions, avoid playing on roads, use reflective clothing where appropriate, report dangerous conditions and support school road-safety education. Adults and authorities should provide safe infrastructure and enforcement."]
+ ]],
+ [/^indigenous knowledge systems and african technology$/ ,[
+ ["Define indigenous knowledge and explain its value to African communities.","Indigenous knowledge is knowledge developed and passed on within communities through observation, practice and experience over generations. It can support agriculture, food preservation, medicine, construction, crafts and environmental management and contributes to cultural identity."],
+ ["Explain how indigenous knowledge can be combined responsibly with modern science and technology.","Document practices with community consent, test claims safely and ethically, respect intellectual and cultural ownership, and compare evidence. Useful practices can be improved through collaboration without dismissing community expertise or making unsupported claims."]
+ ]],
+ [/^ethics values and responsible behaviour$/ ,[
+ ["Distinguish values, ethics and responsible behaviour.","Values are beliefs about what is important; ethics concerns principles of right and wrong; responsible behaviour applies these principles through honest, respectful and accountable actions. Examples include fairness, integrity, empathy and keeping promises."],
+ ["Explain how integrity and empathy can reduce conflict in a school or community.","Integrity builds trust through honesty and consistency. Empathy helps people understand others' feelings and perspectives. Together they encourage respectful communication, fair decisions, apologies and peaceful resolution of disagreements."]
+ ]],
+ [/^ancient african civilisations and western sudan empires$/ ,[
+ ["Explain how trade contributed to the rise of Ghana, Mali and Songhai in the Western Sudan.","Trans-Saharan trade connected West Africa with North Africa and the Mediterranean. Gold, salt and other goods generated wealth and taxation; control of routes and markets strengthened rulers, towns and armies. Agriculture, scholarship and administration also supported these states."],
+ ["Describe the historical importance of Timbuktu and identify two factors that supported learning there.","Timbuktu became a centre of trade, Islamic scholarship, manuscript production and education. Its location on trade routes, support from rulers, religious institutions and scholars helped learning and exchange flourish."]
+ ]],
+ [/^revolutions that changed the world industrial change and africa$/ ,[
+ ["Describe three major changes associated with the Industrial Revolution.","Production shifted towards mechanised factories; new power sources such as steam transformed manufacturing and transport; urbanisation and wage labour expanded. These changes altered production, trade, social classes and living conditions."],
+ ["Explain two ways industrialisation affected Africa during the colonial period.","Industrial demand increased extraction of African minerals and agricultural raw materials and expanded trade links. Colonial rule often reorganised labour, land and infrastructure to serve external economies, while African communities also adapted, resisted and developed new forms of work and exchange."]
+ ]],
+ [/^economic activities in africa$/ ,[
+ ["Distinguish primary, secondary and tertiary economic activities with examples.","Primary activities obtain raw materials, such as farming, fishing and mining. Secondary activities process raw materials into goods, such as food processing and manufacturing. Tertiary activities provide services, such as transport, banking, teaching and retail."],
+ ["Explain how value addition and infrastructure can support economic development.","Processing, packaging and improving products can raise their market value and create jobs. Reliable roads, electricity, water, storage and communications reduce costs, connect producers to markets and support investment."]
+ ]],
+ [/^entrepreneurship workplace culture and productivity$/ ,[
+ ["Define entrepreneurship and describe the stages of developing a small business idea.","Entrepreneurship identifies an opportunity and organises resources to create value while managing calculated risks. Stages include identifying a need, researching customers and competitors, planning costs and pricing, sourcing resources, meeting legal and safety requirements, launching and reviewing performance."],
+ ["Explain how workplace culture affects productivity.","A positive workplace culture promotes punctuality, communication, teamwork, fairness, safety and accountability. These behaviours reduce mistakes and conflict, improve service and help workers use time and resources effectively."]
+ ]],
+ [/^consumer rights protection and responsibilities$/ ,[
+ ["State five consumer rights and explain why they matter.","Common rights include safety, information, choice, being heard, redress and consumer education. They protect people from unsafe products, misleading claims and unfair treatment and help buyers make informed decisions."],
+ ["Describe the steps a consumer should take when a product is faulty or misrepresented.","Stop using a product if it may be unsafe; keep the receipt, packaging and evidence; contact the seller with a clear explanation; request an appropriate remedy; and escalate to the relevant consumer-protection authority if the issue is not resolved. Avoid making unsupported accusations."]
+ ]],
+ [/^financial literacy budgeting saving credit and digital money$/ ,[
+ ["Explain budgeting, saving, borrowing and interest.","A budget plans income and expenditure. Saving sets aside money for future needs or emergencies. Borrowing provides money that must be repaid under agreed terms. Interest is the cost of borrowing or the return earned on savings, depending on the arrangement."],
+ ["A learner saves GH₵50 each week for 12 weeks. Calculate the total saved and state two safe digital-money habits.","Total = GH₵50 × 12 = GH₵600, excluding any interest or fees. Protect PINs and one-time codes, verify recipient details before sending, use official channels, keep transaction records and report suspicious activity promptly."]
+ ]]
+ ];
+ const match=sets.find(x=>x[0].test(title));
+ if(match)theoryItems=match[1];
+}
 if(currentSubject==='physics'){
  const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
  const sets=[
