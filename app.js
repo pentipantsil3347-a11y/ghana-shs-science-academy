@@ -523,6 +523,84 @@ storeVal('academy:lastSubject',currentSubject);storeVal('academy:lastTopic',sele
 selectedTopicTab='notes';setPage('topic');window.scrollTo({top:0,behavior:'smooth'});
 }
 function topicQuizQuestions(){
+if(currentSubject==='biology'){
+const number=Number((selectedTopicTitle.match(/^(\\d+)/)||[])[1]);
+const biologyObjectives={
+1:[
+{q:"Biology is the scientific study of:",o:["Living organisms and their interactions","Rocks and minerals only","The movement of planets","Machines and engines"],a:0,w:"Biology investigates living organisms, their life processes and their relationships with one another and the environment."},
+{q:"Which branch of Biology studies relationships between organisms and their environment?",o:["Botany","Ecology","Anatomy","Genetics"],a:1,w:"Ecology studies interactions among organisms and between organisms and their physical environment."}
+],
+2:[
+{q:"Which is the best example of a testable biological hypothesis?",o:["Plants are beautiful","Maize plants given more light will grow taller when other conditions are controlled","All plants are interesting","Fertiliser is always good"],a:1,w:"A testable hypothesis predicts a measurable outcome and can be investigated using observations or experiments."},
+{q:"In an experiment testing how fertiliser affects maize height, the dependent variable is:",o:["The amount of fertiliser applied","The maize variety","The height of the maize plants","The size of the pots"],a:2,w:"The dependent variable is the outcome measured—in this case, plant height."}
+],
+3:[
+{q:"An organism that can be divided into similar left and right halves along one plane has:",o:["Radial symmetry","Bilateral symmetry","No symmetry","Spherical symmetry only"],a:1,w:"Bilateral symmetry produces similar left and right halves along one plane."},
+{q:"A transverse section is made:",o:["Along the length of an organism","Across the length or main axis","Only through a leaf surface","At an angle to every axis"],a:1,w:"A transverse section is a cross-section made across the long axis of a structure."}
+],
+4:[
+{q:"Which microscope part holds the objective lenses and rotates to change magnification?",o:["Stage","Revolving nosepiece","Diaphragm","Eyepiece"],a:1,w:"The revolving nosepiece holds the objective lenses and allows the user to select a different objective."},
+{q:"A microscope has a 10× eyepiece and a 40× objective. What is the total magnification?",o:["50×","100×","400×","4,000×"],a:2,w:"Total magnification is eyepiece magnification multiplied by objective magnification: 10×40=400×."}
+],
+5:[
+{q:"Which condition is most important for maintaining healthy fish in a pond?",o:["Very low dissolved oxygen","Suitable water quality and adequate dissolved oxygen","Overcrowding at all times","Feeding without monitoring"],a:1,w:"Fish need suitable temperature, pH and dissolved oxygen, together with appropriate stocking and feeding."},
+{q:"Why should fish farmers keep records of feed use, growth and mortality?",o:["To monitor productivity, costs and fish health","To make water quality irrelevant","To replace pond maintenance","To avoid checking the fish"],a:0,w:"Accurate records help farmers evaluate growth, feed efficiency, losses and operating costs."}
+],
+6:[
+{q:"Which practice can improve soil fertility while recycling organic waste?",o:["Composting","Burning all crop residues","Removing all topsoil","Overgrazing"],a:0,w:"Composting converts suitable organic materials into nutrient-rich matter that can improve soil structure and fertility."},
+{q:"Which measure helps prevent the spread of disease among farm animals?",o:["Sharing equipment without cleaning","Quarantining new or sick animals and seeking veterinary advice","Keeping animals in overcrowded housing","Ignoring vaccination guidance"],a:1,w:"Appropriate quarantine, hygiene, vaccination and veterinary care reduce disease transmission."}
+],
+7:[
+{q:"Which statement is part of the cell theory?",o:["All living organisms are made of one or more cells","All cells contain chloroplasts","Cells arise spontaneously from non-living matter","Viruses are made of cells"],a:0,w:"Cell theory states that living organisms consist of cells, the cell is the basic unit of life, and cells arise from pre-existing cells."},
+{q:"Which feature distinguishes a typical prokaryotic cell from a eukaryotic cell?",o:["It has a membrane-bound nucleus","It lacks a membrane-bound nucleus","It always contains chloroplasts","It is always larger"],a:1,w:"Prokaryotic cells lack a membrane-bound nucleus; their genetic material is located in a nucleoid region."}
+],
+8:[
+{q:"Which organelle is the main site of aerobic respiration in most eukaryotic cells?",o:["Ribosome","Mitochondrion","Cell wall","Vacuole"],a:1,w:"Mitochondria are major sites of aerobic respiration and ATP production."},
+{q:"Which structure is present in typical plant cells but absent from animal cells?",o:["Cell membrane","Cytoplasm","Cellulose cell wall","Ribosome"],a:2,w:"Typical plant cells have a cellulose cell wall; animal cells do not."}
+],
+9:[
+{q:"The net movement of water through a selectively permeable membrane from higher to lower water potential is:",o:["Diffusion","Osmosis","Active transport","Transpiration"],a:1,w:"Osmosis is the net movement of water across a selectively permeable membrane down a water-potential gradient."},
+{q:"Which process moves mineral ions into root hair cells against a concentration gradient using energy?",o:["Osmosis","Simple diffusion","Active transport","Evaporation"],a:2,w:"Active transport uses energy to move substances against their concentration or electrochemical gradient."}
+],
+10:[
+{q:"What is the main purpose of biological classification?",o:["To organise organisms and support identification and comparison","To give every organism several unrelated names","To show that all organisms are identical","To replace observation"],a:0,w:"Classification organises biodiversity, supports identification and provides a common framework for comparing organisms."},
+{q:"In a dichotomous key, each step normally presents:",o:["Two contrasting statements","A paragraph with many unrelated choices","A numerical calculation only","A picture without features"],a:0,w:"A dichotomous key guides identification through paired contrasting statements based on observable characteristics."}
+],
+11:[
+{q:"Rhizopus obtains nutrients mainly by:",o:["Photosynthesis","Absorbing dissolved nutrients from organic material","Eating through a mouth","Filtering blood"],a:1,w:"Rhizopus is a fungus that secretes enzymes onto its food source and absorbs the soluble products."},
+{q:"Which feature distinguishes ferns from mosses?",o:["Ferns have vascular tissues and true roots, stems and leaves","Ferns produce flowers","Mosses have seeds","Mosses have a woody trunk"],a:0,w:"Ferns are vascular plants with true organs; mosses are non-vascular and lack true roots, stems and leaves."}
+],
+12:[
+{q:"A population consists of:",o:["All organisms of one species in a given area","All the non-living factors in a habitat","Every ecosystem on Earth","Only organisms of different species"],a:0,w:"A population is a group of individuals of the same species living in a particular area at a particular time."},
+{q:"Which is an abiotic factor in a tropical habitat?",o:["Predation","Competition","Rainfall","Parasitism"],a:2,w:"Rainfall is a non-living environmental factor; predation, competition and parasitism are biotic interactions."}
+],
+13:[
+{q:"A quadrat is most suitable for estimating the abundance of:",o:["Plants or slow-moving organisms in a defined area","Fast-flying birds across a continent","Fish in the open ocean without sampling","Clouds in the atmosphere"],a:0,w:"Quadrats are used to sample organisms, especially plants and other relatively immobile organisms, within known areas."},
+{q:"In capture–mark–recapture, why are marked animals released before the second sample?",o:["To allow them to mix with the population","To make them leave the habitat","To prevent any recapture","To change their species"],a:0,w:"The marked individuals need time to mix randomly with the wider population before the second sample is taken."}
+],
+14:[
+{q:"In a food chain, green plants are usually:",o:["Primary consumers","Producers","Decomposers","Top predators"],a:1,w:"Green plants are producers because they make organic food using light energy through photosynthesis."},
+{q:"Why is less energy available at higher trophic levels?",o:["Energy is lost through respiration, heat, movement and waste","Energy is created at every feeding step","All energy is recycled to the next consumer","Consumers do not use energy"],a:0,w:"Only part of the energy at one trophic level is transferred; much is used in life processes or lost as heat and waste."}
+],
+15:[
+{q:"A pathogen is:",o:["An organism or agent that causes disease","An organism that always carries out pollination","A non-living habitat","A medicine used to treat infection"],a:0,w:"A pathogen is a disease-causing biological agent, such as certain bacteria, viruses, fungi or parasites."},
+{q:"Which combination helps interrupt cholera transmission?",o:["Unsafe water and poor sanitation","Safe drinking water, handwashing and proper sanitation","Sharing contaminated food","Leaving refuse near water sources"],a:1,w:"Cholera spreads mainly by the faecal–oral route; safe water, sanitation, handwashing and food hygiene interrupt transmission."}
+],
+16:[
+{q:"Which sequence shows the organisation of a mammalian body from simplest to more complex?",o:["Organ → cell → tissue → system","Cell → tissue → organ → organ system","Tissue → cell → system → organ","System → organ → cell → tissue"],a:1,w:"Specialised cells form tissues; tissues form organs; organs work together in organ systems."},
+{q:"Which system transports oxygen, nutrients and hormones around the mammalian body?",o:["Digestive system","Circulatory system","Skeletal system","Integumentary system"],a:1,w:"The circulatory system transports blood and the substances it carries around the body."}
+],
+17:[
+{q:"Which feature is commonly associated with monocotyledonous plants?",o:["Parallel leaf venation","Two cotyledons","Taproot system in all cases","Floral parts always in fives"],a:0,w:"Monocots commonly have one cotyledon, parallel leaf venation, fibrous roots and floral parts in threes."},
+{q:"Which leaf tissue contains many chloroplasts and is a major site of photosynthesis?",o:["Palisade mesophyll","Epidermis only","Xylem vessel","Root cap"],a:0,w:"Palisade mesophyll cells contain many chloroplasts and absorb light for photosynthesis."}
+],
+18:[
+{q:"Which plant tissue transports water and mineral salts mainly from roots towards the leaves?",o:["Phloem","Xylem","Epidermis","Cortex only"],a:1,w:"Xylem conducts water and mineral ions and also contributes mechanical support."},
+{q:"Which statement correctly describes meristematic tissue?",o:["Its cells actively divide and contribute to plant growth","It consists only of dead conducting vessels","It is found only in mature fruits","It cannot form specialised tissues"],a:0,w:"Meristematic cells divide by mitosis and produce cells that can differentiate into permanent tissues."}
+]
+};
+return (biologyObjectives[number]||[]).map(item=>({q:item.q,o:item.o,a:item.a,w:item.w}));
+}
 if(currentSubject==='additional-maths'){
 const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
 const additionalMathsObjectives=[
