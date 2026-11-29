@@ -97,9 +97,7 @@ jobs:
             await page.locator('#app button.back-link').first().click();
             await page.locator('.nav button[data-page="subjects"]').click();
             await page.locator('button.subject[data-id="chemistry"]').waitFor({state:'visible'});
-                        // Return to the subject catalogue before opening Chemistry from the Biology content audit.
-            await page.locator('.nav button[data-page="subjects"]').click();
-// Audit every Chemistry SHS 1 topic assessment.
+            // Audit every Chemistry SHS 1 topic assessment.
             await page.locator('button.subject[data-id="chemistry"]').click();
             await page.locator('.level-card-current').click();
             const chemistryTopics = page.locator('button.topic-row');
