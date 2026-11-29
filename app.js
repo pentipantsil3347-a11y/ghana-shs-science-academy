@@ -618,7 +618,7 @@ const bank=currentSubject==='biology'?[]:currentSubject==='social'?socialQuiz:cu
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
 const terms=(selectedTopicTitle+' '+selectedTopicSub).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
 const ranked=bank.map((q,index)=>{const text=(q.q+' '+q.o.join(' ')+' '+(q.w||'')).toLowerCase();const score=terms.reduce((n,t)=>n+(text.includes(t)?1:0),0);return {q,index,score};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.index-b.index);
-return ranked.length>=3?ranked.map(x=>x.q):bank;
+return ranked.slice(0,10).map(x=>x.q);
 }
 function setTopicTab(key){selectedTopicTab=key;render();}
 function topicTabButton(key,label){return '<button type="button" class="topic-tab '+(selectedTopicTab===key?'active':'')+'" data-tab="'+key+'" role="tab" aria-selected="'+(selectedTopicTab===key?'true':'false')+'" onclick="setTopicTab(this.dataset.tab)">'+label+'</button>';}
