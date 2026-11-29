@@ -2086,6 +2086,67 @@ const pehAdditionalTheory=[
 const extraTheory=pehAdditionalTheory.find(entry=>entry[0].test(title));
 if(matched)theoryItems=[...matched[1],...(extraTheory?extraTheory[1]:[])];
 }
+
+if(currentSubject==='social'){
+ const number=Number((selectedTopicTitle.match(/^(\\d+)/)||[])[1]);
+ const socialStudiesTheoryBank={
+ 1:[
+  ["Define Social Studies and explain four ways it helps learners become responsible citizens in Ghana.","Social Studies is an integrated study of people, society and the environment. It develops informed decision-making, critical thinking, respect for rights and responsibilities, appreciation of Ghana's history and culture, peaceful cooperation and participation in community improvement. Any four explained points earn credit."],
+  ["Identify four social institutions and explain one important role of each.","The family provides care and early socialisation; schools provide education and skills; government institutions make and implement public decisions and provide services; traditional authorities contribute to customary leadership and community identity; religious organisations may provide moral guidance and social support. Any four relevant institutions with roles earn credit."]
+ ],
+ 2:[
+  ["Distinguish material culture from non-material culture and give three Ghanaian examples of each.","Material culture consists of physical objects, such as kente cloth, drums, tools, buildings or artworks. Non-material culture consists of shared ideas and practices, such as languages, values, beliefs, customs, laws and social expectations. Examples should be accurately identified and respectfully described."],
+  ["Explain how family, school, peers and the media contribute to socialisation. State one way learners can respond critically to harmful social pressure.","Family teaches early language, values and behaviour; schools teach knowledge, rules and cooperation; peers influence identity and conduct; media communicate ideas, role models and social expectations. Learners should compare messages with evidence and values such as dignity, fairness and safety, and seek trusted guidance when pressure encourages harm."]
+ ],
+ 3:[
+  ["Explain four ways improper waste disposal can affect a Ghanaian community and describe practical sanitation measures.","Waste can block drains and contribute to flooding; create breeding places for pests; pollute soil and water; and create health and visual problems. Measures include safe collection and disposal, reducing and sorting waste where facilities exist, keeping drains clear through authorised services, handwashing, clean toilets and protecting water sources. Hazardous waste should be handled by trained personnel."],
+  ["What is sustainable development? Explain how a school can balance environmental protection, social well-being and economic needs in a clean-up project.","Sustainable development meets present needs without undermining future generations. A school can reduce waste and protect water and trees (environment); involve learners and nearby residents fairly and safely (social well-being); and use affordable materials, local services and resources efficiently (economic needs). The project should have clear responsibilities and measurable results."]
+ ],
+ 4:[
+  ["Explain the difference between natural population increase and net migration. Identify four factors that may influence migration.","Natural increase is the excess of births over deaths. Net migration is the difference between people entering and leaving an area. Migration may be influenced by employment, education, family connections, safety, access to services, conflict or environmental conditions. Distinguish push factors from pull factors where appropriate."],
+  ["Discuss two benefits and two challenges of rapid urbanisation, then suggest practical responses for local authorities and residents.","Benefits may include larger markets, more diverse employment, improved access to education and health services, and opportunities for trade. Challenges may include pressure on housing, transport, sanitation, water and infrastructure. Responses include planned land use, reliable waste collection, safe transport, affordable housing, drainage maintenance and meaningful community participation."]
+ ],
+ 5:[
+  ["Explain the meaning of democracy, good governance and the rule of law. Show how the three ideas are related.","Democracy enables people to participate in choosing leaders and influencing decisions. Good governance involves accountability, transparency, participation, responsiveness and fairness. The rule of law requires everyone, including public officials, to act within the law and receive fair legal treatment. Democratic institutions are strengthened when power is accountable and laws are applied fairly."],
+  ["State four fundamental responsibilities that accompany the enjoyment of rights and describe peaceful ways citizens can address a community disagreement.","Citizens should respect the rights of others, obey lawful rules, protect public property and participate responsibly in community life. Disagreements can be addressed through respectful dialogue, listening to affected groups, gathering reliable information, mediation and appropriate local-government or legal channels. Violence, intimidation and discrimination are not acceptable solutions."]
+ ],
+ 6:[
+  ["Explain national development and identify four indicators that can show whether people's quality of life is improving.","National development is sustained improvement in people's well-being and a country's capacity. Indicators include access to quality education and healthcare, decent work and income opportunities, safe water and sanitation, reliable infrastructure, environmental quality, equality, safety and effective institutions. Economic growth alone does not describe every aspect of development."],
+  ["Outline a simple process for developing a small community-enterprise idea and explain why record-keeping, customer care and environmental responsibility matter.","Identify a real need; consult potential users; develop a useful idea; estimate costs and resources; test on a small scale; collect feedback; and improve the service or product. Records help track money and decisions, customer care builds trust, and environmental responsibility reduces harm and supports long-term viability."]
+ ]
+ };
+ theoryItems=socialStudiesTheoryBank[number]||[];
+}
+if(currentSubject==='ict'){
+ const number=Number((selectedTopicTitle.match(/^(\\d+)/)||[])[1]);
+ const ictTheoryBank={
+ 1:[
+  ["Describe the input–process–output–storage cycle using a school-based example. Identify the hardware and software involved.","A school enters learners' marks using a keyboard (input); a spreadsheet or school system calculates totals and averages (processing); the monitor or printer presents results (output); and a drive or secure server saves the records (storage). Hardware is the physical equipment; software is the programs and instructions used to perform tasks."],
+  ["Distinguish RAM, ROM, secondary storage, the CPU and an operating system.","RAM is working memory that is generally volatile; ROM stores essential instructions and is non-volatile; secondary storage such as an SSD or flash drive retains files when power is off. The CPU executes instructions and processes data. The operating system manages hardware, memory, files, devices and user interaction."]
+ ],
+ 2:[
+  ["Convert the denary number 45 to an 8-bit binary number and show your place-value method.","45 = 32 + 8 + 4 + 1. Using 128, 64, 32, 16, 8, 4, 2, 1 gives 0 0 1 0 1 1 0 1, so 45₁₀ = 00101101₂."],
+  ["Explain the roles of bit, byte, image resolution, colour depth and audio sampling in digital representation.","A bit is one binary digit and a byte is eight bits. Image resolution is the number of pixels in an image; colour depth is the number of bits used to represent each pixel's colour. Audio sampling measures a sound signal at regular time intervals; sample rate and bit depth affect how the sound is represented. Higher settings often require more storage."]
+ ],
+ 3:[
+  ["Explain how a spreadsheet can be used to analyse learners' test scores. Include two suitable formulas and one way to present the results.","Enter scores in labelled rows and columns, check the data, and use formulas such as =SUM(B2:B6) for a total and =AVERAGE(B2:B6) for a mean. A labelled chart can compare results or show patterns. Protect personal information and verify formulas before drawing conclusions."],
+  ["Distinguish a database field from a record and explain three features of a well-designed presentation.","A field is one category of data, such as learner ID or surname; a record is a complete set of fields about one learner. A good presentation uses readable text, consistent formatting, a clear sequence and relevant visuals; it avoids overcrowding and credits sources."]
+ ],
+ 4:[
+  ["Compare a LAN and a WAN. Explain the roles of a switch, router and wireless access point.","A LAN connects devices across a limited area such as a school; a WAN connects networks across larger geographic areas. A switch connects devices within a LAN, a router forwards data between networks, and a wireless access point lets Wi-Fi devices join a network."],
+  ["Explain how a learner can evaluate an online source before using its information in an assignment. Distinguish a browser from a search engine.","Check the author or organisation, publication date, evidence, purpose and reputation; compare important claims with independent reliable sources and cite the source. A browser is software used to access and display web pages; a search engine helps locate information on the web."]
+ ],
+ 5:[
+  ["Describe four common cyber risks and give one practical prevention measure for each.","Phishing uses deceptive messages: verify links and senders through official channels. Malware can harm or spy on a device: update software and avoid unsafe downloads. Weak or reused passwords expose accounts: use long, unique passwords and multi-factor authentication. Social engineering manipulates people: protect private information and verify unusual requests independently."],
+  ["A classmate shares another learner's photograph and phone number in a public group without permission. Explain the privacy and digital-citizenship issues and what a responsible learner should do.","Sharing personal information or an image without permission can violate privacy, expose the person to unwanted contact and cause harm. A responsible learner should not forward it, should ask for removal, support the affected learner, report bullying or unsafe conduct to a trusted adult or platform, and seek consent before sharing personal data. Respect copyright and communicate respectfully."]
+ ],
+ 6:[
+  ["Define an algorithm and explain decomposition, pattern recognition and abstraction in computational thinking.","An algorithm is a finite sequence of clear steps for solving a problem. Decomposition breaks a complex task into smaller parts; pattern recognition identifies similarities that can simplify a solution; abstraction focuses on relevant information and ignores unnecessary detail."],
+  ["Write pseudocode to input three test scores, calculate their average and display PASS if the average is at least 50, otherwise display TRY AGAIN. Explain how you would test the algorithm.","INPUT score1, score2, score3; total ← score1 + score2 + score3; average ← total / 3; IF average >= 50 THEN DISPLAY PASS ELSE DISPLAY TRY AGAIN; ENDIF. Test a value below 50, exactly 50 and above 50, as well as valid boundary inputs. A trace table can check the values of total and average."]
+ ]
+ };
+ theoryItems=ictTheoryBank[number]||[];
+}
 const cleanLessonText=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/\s+/g,' ').trim();
 const effectiveTheoryItems=theoryItems;
 const theory=effectiveTheoryItems.length
