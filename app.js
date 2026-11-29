@@ -898,6 +898,25 @@ if(currentSubject==='chemistry'){
  [/^organic compound classes homologous series and functional groups$/,[
  ["Define a homologous series and state three characteristics of its members.","A homologous series is a family of organic compounds with the same functional group and general formula. Members have similar chemical properties, show a gradual change in physical properties, and successive members differ by CH₂."],
  ["Identify the functional groups in alcohols, carboxylic acids and alkenes, and give one example of each.","Alcohols contain hydroxyl –OH, e.g. ethanol. Carboxylic acids contain –COOH, e.g. ethanoic acid. Alkenes contain a carbon–carbon double bond C=C, e.g. ethene."]]]
+,
+ [/^atomic models and experimental evidence$/,[
+ ["Describe the contributions of Dalton, Thomson and Rutherford to atomic theory.","Dalton described atoms as indivisible particles of elements. Thomson discovered electrons through cathode-ray experiments and proposed electrons embedded in positive matter. Rutherford's alpha-scattering experiment showed that atoms have a tiny, dense, positively charged nucleus and are mostly empty space."],
+ ["An atom has atomic number 17 and mass number 35. Find its protons, electrons and neutrons if it is neutral.","Protons = 17; electrons = 17; neutrons = 35 − 17 = 18. Atomic number gives proton number; mass number is the sum of protons and neutrons."]]],
+ [/^electron configuration aufbau pauli and hund$/,[
+ ["Explain the Aufbau principle, Pauli exclusion principle and Hund's rule.","Aufbau: electrons fill orbitals in increasing energy order. Pauli: an orbital holds at most two electrons with opposite spins. Hund: orbitals of equal energy are singly occupied with parallel spins before pairing."],
+ ["Write the electron configuration of chlorine (atomic number 17) and identify its period, group and block.","1s² 2s² 2p⁶ 3s² 3p⁵ (shell arrangement 2,8,7). It is Period 3, Group 17 and p-block because three shells are occupied, seven electrons are in the outer shell and the last electron enters a p subshell."]]],
+ [/^isotopes radioactivity and half life$/,[
+ ["Define isotopes and explain why isotopes of an element have similar chemical properties.","Isotopes have the same proton number but different neutron numbers. Their neutral atoms have the same electron arrangement and outer electrons, so their chemical properties are similar, although their masses and nuclear stability may differ."],
+ ["A radioactive sample has a half-life of 5 days and an initial activity of 800 counts per minute. Calculate its activity after 15 days.","15 days is three half-lives: 800 → 400 → 200 → 100 counts per minute. Each half-life halves the remaining activity."]]],
+ [/^relative masses the mole and standard solutions$/,[
+ ["Define the mole and state the Avogadro constant.","A mole is the amount of substance containing exactly 6.02214076 × 10²³ specified entities. This number is the Avogadro constant, expressed in mol⁻¹."],
+ ["Calculate the amount of substance in 9.0 g of water (M = 18.0 g mol⁻¹) and the number of molecules present.","n = m/M = 9.0/18.0 = 0.50 mol. Number = nNₐ = 0.50 × 6.022 × 10²³ = 3.011 × 10²³ molecules."]]],
+ [/^formulae balanced equations and stoichiometry$/,[
+ ["Explain why chemical equations must be balanced and what the coefficients represent.","Equations are balanced because atoms are conserved in chemical reactions. Coefficients give the relative numbers of particles and the mole ratios of reactants and products. Never balance by changing formula subscripts."],
+ ["For 2Mg + O₂ → 2MgO, calculate the mass of MgO formed from 4.8 g Mg if oxygen is in excess (Mg=24, O=16).","n(Mg)=4.8/24=0.20 mol. The Mg:MgO ratio is 1:1, so n(MgO)=0.20 mol. M(MgO)=40 g mol⁻¹. Mass=0.20×40=8.0 g."]]],
+ [/^kinetic theory gas laws and laboratory gases$/,[
+ ["Use kinetic theory to compare solids, liquids and gases and explain what happens when a gas is heated.","Solid particles are closely packed and vibrate about fixed positions; liquid particles are close but move past one another; gas particles are far apart and move randomly. Heating increases average kinetic energy, so gas particles move faster and may exert greater pressure or cause expansion."],
+ ["State Boyle's law and calculate the new volume when 200 cm³ of gas at 100 kPa is compressed to 250 kPa at constant temperature.","Boyle's law: P₁V₁=P₂V₂. V₂=(100×200)/250=80 cm³. Pressure and volume are inversely proportional at constant temperature for a fixed amount of gas."]]]
  ];
  const matched=chemistryTheoryBank.find(entry=>entry[0].test(title));
  if(matched)theoryItems=matched[1];
