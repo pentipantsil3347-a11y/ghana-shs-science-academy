@@ -147,6 +147,30 @@ jobs:
             await page.locator('#app button.back-link').first().click();
             await page.locator('#app button.back-link').first().click();
             await page.locator('.nav button[data-page="subjects"]').click();
+            // Audit theory coverage and lesson-derived model answers for the remaining SHS 1 subjects.
+            for (const subjectId of ['chemistry','physics','mathematics','additional-maths','ict','social','pehcore']) {
+              await page.locator('button.subject[data-id="'+subjectId+'"]').click();
+              await page.locator('.level-card-current').click();
+              const subjectTopics = page.locator('button.topic-row');
+              const subjectCount = await subjectTopics.count();
+              for (let index = 0; index < subjectCount; index++) {
+                const row = subjectTopics.nth(index);
+                await row.scrollIntoViewIfNeeded();
+                const topicId = await row.getAttribute('data-topic-id');
+                await row.click();
+                await page.locator('.topic-reader').waitFor({state:'visible',timeout:3000});
+                await page.locator('.topic-tabs button[data-tab="theory"]').click();
+                const theoryQuestions = await page.locator('.topic-tab-panel .theory-question-set > ol > li').count();
+                const modelAnswers = await page.locator('.topic-tab-panel details.marking-guide').count();
+                if (theoryQuestions < 1 || modelAnswers !== theoryQuestions) throw new Error(subjectId+' topic '+topicId+' is missing lesson-based theory answers');
+                await page.locator('.topic-reader .back-link').first().click();
+                await page.locator('button.topic-row').first().waitFor({state:'visible'});
+              }
+              console.log('Theory content audit passed for '+subjectId+': '+subjectCount+' topics have model answers.');
+              await page.locator('#app button.back-link').first().click();
+              await page.locator('#app button.back-link').first().click();
+              await page.locator('.nav button[data-page="subjects"]').click();
+            }
             await page.setViewportSize({width:390,height:844});
             await page.locator('.nav button[data-page="subjects"]').click();
             if (!await page.locator('button.subject').first().isVisible()) throw new Error('Mobile subject cards are not visible');
