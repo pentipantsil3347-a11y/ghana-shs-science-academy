@@ -2346,7 +2346,7 @@ const globallyRenderedTopicIds=new Set();
 const topicAssignments=new Map();
 (groups||[]).forEach(g=>(g.items||[]).forEach(x=>{if(x&&x.id)topicAssignments.set(x.id,(topicAssignments.get(x.id)||0)+1);}));
 const duplicateAssignments=[...topicAssignments].filter(([,count])=>count>1).map(([id])=>id);
-if(duplicateAssignments.length)console.warn('Curriculum topics mapped to more than one sub-strand; first displayed mapping is used:',id,duplicateAssignments);
+if(duplicateAssignments.length)console.warn('Curriculum topics mapped to more than one sub-strand; first displayed mapping is used:',duplicateAssignments);
 let topicOrdinal=0;
 const strandMarkup=[...byStrand.values()].map((g,gi)=>{
 const topicIds=new Set();
