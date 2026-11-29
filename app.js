@@ -496,7 +496,7 @@ setPage('topic');
 window.scrollTo({top:0,behavior:'smooth'});
 }
 function topicReaderPage(){
-return '<button class="back-link" onclick="setPage(\\'lessons\\')">← Back to topics</button><div class="textbook-heading"><div><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h1>'+selectedTopicTitle+'</h1><p>'+selectedTopicStrand+' · '+selectedTopicSub+'</p></div></div><article class="article topic-reader">'+selectedTopicMarkup+'</article><button class="back-link" onclick="setPage(\\'lessons\\')">← Return to topic list</button>';
+return '<button class="back-link" onclick="setPage(&quot;lessons&quot;)">← Back to topics</button><div class="textbook-heading"><div><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h1>'+selectedTopicTitle+'</h1><p>'+selectedTopicStrand+' · '+selectedTopicSub+'</p></div></div><article class="article topic-reader">'+selectedTopicMarkup+'</article><button class="back-link" onclick="setPage(&quot;lessons&quot;)">← Return to topic list</button>';
 }
 function curriculumTopicListPage(id,name,sections,groups,lead){
 const byStrand=new Map();
