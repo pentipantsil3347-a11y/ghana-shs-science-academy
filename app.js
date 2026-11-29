@@ -614,6 +614,57 @@ const authored=biologyTopicQuestions.find(x=>x.match.test(title));
 if(authored)return authored.questions;
 return [];
 }
+if(currentSubject==='english'){
+ const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const sets=[
+ [/^reading comprehension and critical reading$/ ,[
+ ["Read a passage and explain its main idea, purpose and tone. Support each point with evidence.","The answer should state the central message, identify the writer's purpose (for example, to inform or persuade), describe the attitude conveyed by word choice, and quote or accurately refer to relevant details."],
+ ["Distinguish fact, opinion and inference in a text, giving one example of each.","A fact can be checked against evidence; an opinion expresses a judgement or belief; an inference is a reasoned conclusion from clues. Answers should identify each accurately and explain the evidence or reasoning."]
+ ]],
+ [/^summary and note making$/ ,[
+ ["Describe the steps you would follow to produce an accurate summary of a passage.","Read for overall meaning, identify the main points, remove repetition and minor examples, combine related ideas, write concisely in your own words, then check accuracy, grammar and the required length."],
+ ["Explain four features of effective study notes.","Effective notes use clear headings, keywords, concise points, logical grouping and useful abbreviations. They preserve meaning, distinguish main ideas from examples and make information easy to review."]
+ ]],
+ [/^grammar sentence structure and agreement$/ ,[
+ ["Explain the difference between simple, compound and complex sentences, giving one example of each.","A simple sentence has one independent clause: 'The class revised.' A compound sentence joins independent clauses: 'The class revised, and the teacher marked.' A complex sentence has an independent clause and a dependent clause: 'The class revised because the test was near.'"],
+ ["Correct and explain the errors in: 'The list of names are on the table. Ama go to school every day.'","Correct: 'The list of names is on the table. Ama goes to school every day.' The head subject list is singular, so it takes is; Ama is third-person singular, so the present simple verb takes -s."]
+ ]],
+ [/^vocabulary word formation and punctuation$/ ,[
+ ["Explain how prefixes and suffixes change words. Give two examples of each.","A prefix is added before a base and may change meaning, e.g. unhappy (un- + happy) and rewrite (re- + write). A suffix is added after a base and may change meaning or word class, e.g. careful (care + -ful) and kindness (kind + -ness)."],
+ ["Explain the functions of the full stop, comma, question mark, colon and apostrophe. Give an example for any three.","A full stop ends a statement; a comma separates items or clauses where appropriate; a question mark ends a direct question; a colon introduces a list or explanation; an apostrophe marks possession or omitted letters. Examples should show correct placement and meaning."]
+ ]],
+ [/^writing paragraphs essays and formal letters$/ ,[
+ ["Describe the structure of a well-organised argumentative essay.","An introduction introduces the issue and position; body paragraphs each develop one reason with explanation and evidence; linking expressions show relationships; the conclusion brings the argument together and may recommend action without introducing an unrelated point."],
+ ["Write the key features of a formal letter to a local authority and explain why register matters.","Include the writer's address and date, recipient's address, suitable salutation, clear subject where appropriate, organised paragraphs, polite closing and name/signature. Formal register shows respect, suits the audience and makes the request clear."]
+ ]],
+ [/^oral communication listening and presentation$/ ,[
+ ["Explain four skills that make group discussion effective.","Listen without interrupting, take turns, speak clearly, ask relevant questions, acknowledge different views and support opinions with reasons or evidence. These skills help the group reach understanding and useful conclusions."],
+ ["Outline how to prepare and deliver a short oral presentation to SHS learners.","Identify purpose and audience, research reliable information, organise an introduction, key points and conclusion, prepare brief notes or visual aids, rehearse timing and pronunciation, speak audibly, maintain appropriate eye contact and respond respectfully to questions."]
+ ]],
+ [/^english speech sounds vowels consonants stress and intonation$/ ,[
+ ["Distinguish vowels from consonants and explain how consonants may be classified.","Vowels are produced without a major obstruction of airflow; consonants involve narrowing or closure. Consonants can be classified by place of articulation, manner of articulation and voicing, e.g. /p/ and /b/ are bilabial plosives but differ in voicing."],
+ ["Explain word stress, sentence stress and intonation, giving examples of how they affect meaning.","Word stress gives prominence to a syllable; sentence stress highlights important information; intonation is pitch movement across an utterance. They help listeners recognise word forms, focus and speaker intention. Examples may include noun/verb stress contrasts and rising intonation in many questions."]
+ ]],
+ [/^listening comprehension listening for meaning and evidence$/ ,[
+ ["Describe what a learner should do before, during and after listening to a spoken text.","Before: read the task and predict the topic. During: listen for gist, key details, signal words, tone and evidence while taking brief notes. After: organise notes, answer in own words and verify each answer against what was heard."],
+ ["Explain how a listener can distinguish a speaker's stated facts from opinions and implied meaning.","Facts are checkable claims; opinions express attitudes or judgements; implied meaning is inferred from clues such as emphasis, tone and word choice. Listeners should cite exact statements and avoid unsupported assumptions."]
+ ]],
+ [/^conversation and communication in context$/ ,[
+ ["Explain how audience, purpose, setting and relationship influence language choice.","A speaker adjusts formality, vocabulary, tone and detail to suit the listener, reason for speaking, location and relationship. A request to a headteacher is usually more formal than a conversation with a close friend."],
+ ["Describe how to disagree respectfully during a group discussion.","Listen fully, acknowledge the other view, state disagreement politely, give reasons and evidence, avoid personal attacks and invite clarification. This keeps discussion focused on ideas rather than individuals."]
+ ]],
+ [/^building and presenting knowledge through writing$/ ,[
+ ["Explain the stages of producing a clear informational text using reliable sources.","Define purpose and audience, research relevant credible sources, record source details, plan headings and paragraphs, explain evidence in one's own words, cite borrowed ideas, draft, revise for meaning and edit grammar and punctuation."],
+ ["Distinguish revising from editing and proofreading.","Revision improves content, argument, paragraph order and evidence. Editing corrects grammar, vocabulary, sentence structure and punctuation. Proofreading is a final close check for typographical and formatting errors."]
+ ]],
+ [/^introduction to narrative drama and poetry$/ ,[
+ ["Compare prose narrative, drama and poetry using their main features.","Prose narrative tells a story through narration, plot, setting and characters. Drama is written for performance and uses dialogue, scenes and stage directions. Poetry uses compressed language, lineation, rhythm, sound and imagery. Each form can explore themes and conflict."],
+ ["Explain how a writer uses characterisation, imagery and theme to communicate meaning.","Characterisation reveals people through actions, speech and description. Imagery creates sensory pictures or associations. Theme is a central idea developed through events, characters and language. Strong answers link a technique to specific textual evidence and its effect."]
+ ]]
+ ];
+ const match=sets.find(x=>x[0].test(title));
+ if(match)theoryItems=match[1];
+}
 if(currentSubject==='chemistry'){
 const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
 const chemistryTopicQuestions=[
@@ -669,6 +720,68 @@ const chemistryTopicQuestions=[
 ];
 const match=chemistryTopicQuestions.find(x=>x.match.test(title));
 if(match)return match.questions;
+}
+if(currentSubject==='english'){
+const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const sets=[
+[/^reading comprehension and critical reading$/ ,[
+["What is the main idea of a passage?",["The central point the passage communicates","The longest sentence","A list of difficult words","The writer's name"],0,"The main idea is the central message; supporting details develop it."],
+["Which reading strategy helps locate a specific date quickly?",["Skimming","Scanning","Predicting","Summarising"],1,"Scanning searches a text for a particular detail such as a date or name."],
+["An inference is best described as ____.",["A copied sentence","A conclusion drawn from textual clues","The title of a passage","A personal guess without evidence"],1,"A sound inference is supported by clues and evidence in the text."]
+]],
+[/^summary and note making$/ ,[
+["A good summary should ____.",["Include every example","Preserve the main ideas briefly in your own words","Add personal opinions","Copy the passage word for word"],1,"A summary selects essential ideas and expresses them concisely and accurately."],
+["Which should normally be removed when summarising?",["Essential main points","Repeated ideas and minor details","The central message","Necessary supporting ideas"],1,"Repetition and minor details are omitted unless the task requires them."],
+["What is a useful purpose of note-making?",["To copy every sentence","To organise key information for later use","To change the author's meaning","To avoid reading"],1,"Notes organise important information in a compact form for learning and revision."]
+]],
+[/^grammar sentence structure and agreement$/ ,[
+["Which sentence has correct subject–verb agreement?",["The students walks to class.","The students walk to class.","The students walking to class.","The students is walking to class."],1,"The plural subject students takes the plural verb walk."],
+["Which is a complex sentence?",["The bell rang.","The bell rang, and learners left.","Learners left because the bell rang.","The bell rang; learners left."],2,"A complex sentence contains an independent clause and at least one dependent clause."],
+["Choose the correct verb: 'The box of exercise books ___ heavy.'",["are","were","is","have"],2,"The subject is box, singular; the phrase of exercise books does not change it."]
+]],
+[/^vocabulary word formation and punctuation$/ ,[
+["A prefix is added ____ a base word.",["At the beginning of","At the end of","Only in the middle of","After a full stop"],0,"A prefix comes before the base, as in unhappy."],
+["In 'careless', the suffix is ____.",["care","less","car","ess"],1,"-less is a suffix meaning without."],
+["Which sentence uses an apostrophe correctly to show possession?",["The girls bag is blue.","The girl's bag is blue.","The girls' bag's is blue.","The girl bag's is blue."],1,"The apostrophe in girl's shows that the bag belongs to one girl."]
+]],
+[/^writing paragraphs essays and formal letters$/ ,[
+["A well-developed paragraph usually begins with a ____.",["Topic sentence","Reference list","Signature","Salutation"],0,"A topic sentence introduces the main idea developed in the paragraph."],
+["Which part of an essay brings the discussion together?",["The title","The conclusion","The first body paragraph","The greeting"],1,"The conclusion draws together the main argument without adding an unrelated point."],
+["Which is appropriate in a formal letter to a Municipal Assembly?",["Slang and insults","Clear, respectful language and a stated purpose","Unrelated jokes","Text-message abbreviations"],1,"Formal letters require an appropriate register, clear purpose and respectful tone."]
+]],
+[/^oral communication listening and presentation$/ ,[
+["Active listening includes ____.",["Interrupting frequently","Attending, asking relevant questions and checking understanding","Planning a reply without hearing the speaker","Ignoring the speaker's evidence"],1,"Active listening requires attention and a relevant response."],
+["When presenting to an audience, a speaker should ____.",["Speak unclearly and face away","Organise ideas and adapt language to the audience","Read every word without looking up","Avoid examples"],1,"Effective presentation is clear, organised and audience-aware."],
+["Which action shows respectful turn-taking?",["Speaking over another person","Waiting for a speaker to finish before responding","Ignoring a question","Changing the topic abruptly"],1,"Respectful turn-taking allows participants to contribute and be heard."]
+]],
+[/^english speech sounds vowels consonants stress and intonation$/ ,[
+["A phoneme is ____.",["A written paragraph","A sound unit that can distinguish meaning","A punctuation mark","A type of sentence"],1,"Phonemes distinguish words, such as /p/ and /b/ in pat and bat."],
+["Which pair differs mainly in the initial consonant sound?",["ship/sheep","pat/bat","food/food","see/see"],1,"Pat and bat differ in the initial phoneme /p/ versus /b/."],
+["Intonation refers to ____.",["The rise and fall of the voice","The spelling of words","The number of paragraphs","The length of a written essay"],0,"Intonation is the pattern of pitch movement in speech."]
+]],
+[/^listening comprehension listening for meaning and evidence$/ ,[
+["Listening differs from hearing because listening involves ____.",["Only sound entering the ear","Attention and interpretation","Speaking continuously","Writing every word"],1,"Listening is active: the listener attends to and interprets a message."],
+["Which is the best note-taking strategy during a talk?",["Write every word","Record main points and supporting details","Ignore signal words","Write only the final sentence"],1,"Selective notes capture the structure and key information."],
+["A listener should make an inference by using ____.",["Evidence and clues from the speaker","An unsupported assumption","The listener's favourite opinion","Only the speaker's volume"],0,"Inferences should be grounded in what the speaker says and how it is expressed."]
+]],
+[/^conversation and communication in context$/ ,[
+["Register means ____.",["The level of formality and language suitable for a situation","The volume of a radio","A list of names","A type of punctuation"],0,"Register is the language style chosen for audience, purpose and context."],
+["Which is a polite way to ask for clarification?",["That makes no sense.","Could you explain what you mean by that point?","You are wrong.","Stop talking."],1,"A respectful clarification request keeps communication constructive."],
+["A strong argument should include a claim, reasons and ____.",["Evidence","Insults","Rumours","Unrelated stories"],0,"Evidence supports the reasons used to defend a position."]
+]],
+[/^building and presenting knowledge through writing$/ ,[
+["Before writing, a learner should identify the purpose and ____.",["Audience","Number of pages only","Favourite colour","The last sentence"],0,"Purpose and audience guide content, organisation and language choices."],
+["A reliable source should be ____.",["Relevant and credible","Anonymous in every case","Unrelated to the topic","Invented"],0,"Use sources that are relevant, trustworthy and identifiable."],
+["Revision mainly improves ____.",["Ideas, organisation and supporting evidence","Only handwriting","The paper colour","The number of commas"],0,"Revision improves meaning and structure; editing then checks language accuracy."]
+]],
+[/^introduction to narrative drama and poetry$/ ,[
+["The sequence of events in a narrative is its ____.",["Plot","Setting","Rhyme","Stage direction"],0,"Plot is the sequence and arrangement of events in a story."],
+["A simile compares two things using ____.",["Like or as","Only a question mark","A stage direction","A rhyme scheme"],0,"A simile makes an explicit comparison using like or as."],
+["In drama, stage directions mainly guide ____.",["Performance, movement and delivery","The reader's dictionary","The poem's rhyme","The chapter numbering"],0,"Stage directions provide information for actors and production."]
+]]
+];
+const match=sets.find(x=>x[0].test(title));
+if(match)return match[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
 }
 const bank=currentSubject==='biology'?[]:currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
