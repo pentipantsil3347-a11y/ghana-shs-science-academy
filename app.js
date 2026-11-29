@@ -607,7 +607,7 @@ if(currentSubject==='social'||currentSubject==='ict'){
  {q:"Which statement about RAM is correct?",o:["It is generally volatile working memory","It is a type of printer","It permanently stores all files without power","It is an input device"],a:0,w:"RAM temporarily holds programs and data in use and normally loses its contents when power is removed."}
  ]],
  [/^data representation bits bytes and binary$/ ,[
- {q:"How many bits are in one byte?",o:["4","8","16"," byte"],a:1,w:"One byte consists of eight bits."},
+ {q:"How many bits are in one byte?",o:["4","8","16","32"],a:1,w:"One byte consists of eight bits."},
  {q:"What is the denary value of 1011₂?",o:["9","10","11","13"],a:2,w:"1011₂ = 8 + 0 + 2 + 1 = 11."},
  {q:"In a digital image, colour depth refers to:",o:["The physical thickness of the screen","The number of bits used to represent each pixel's colour","The number of files in a folder","The speed of a printer"],a:1,w:"Colour depth describes how many bits represent the colour information for each pixel."}
  ]],
