@@ -67,6 +67,8 @@ jobs:
               if (audit.rows) { const first=page.locator('button.topic-row').first(); const topicId=await first.getAttribute('data-topic-id'); await first.click(); await page.locator('.topic-reader').waitFor({state:'visible',timeout:3000}); if (!await page.locator('.topic-reader').innerText().then(t=>t.includes(topicId) || t.length>100)) throw new Error(id+' topic did not open its detailed textbook content'); console.log('DIRECT TOPIC OPEN',id,topicId); }
               await page.locator('#app button.back-link').first().click();
               await page.locator('#app button.back-link').first().click();
+              // Return to the subject catalogue before testing the next subject.
+              await page.locator('.nav button[data-page="subjects"]').click();
             }
             if (errors.length) throw new Error('Browser errors: '+errors.join(' | '));
             await page.setViewportSize({width:390,height:844});
