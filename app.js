@@ -567,7 +567,7 @@ if(match)return match[1];
 }
 
 if(currentSubject==='social'||currentSubject==='ict'){
- const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
  const socialStudiesObjectives=[
  [/^social studies society and citizenship$/ ,[
  {q:"Which statement best describes Social Studies?",o:["An integrated study of people, society and their environment","The study of physical exercise only","The study of chemical reactions","The memorisation of dates without interpretation"],a:0,w:"Social Studies integrates ideas from several social sciences to understand society and develop responsible citizenship."},
