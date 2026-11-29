@@ -88,7 +88,7 @@ const chemistryQuiz=[
 {"q":"A wave has frequency 5 Hz and wavelength 2 m. Its speed is:","o":["2.5 m/s","7 m/s","10 m/s","25 m/s"],"a":2,"w":"Wave speed v = fλ = 5 × 2 = 10 m/s."}
 ,{"q":"Oxidation can be described as:","o":["Gain of electrons","Loss of electrons","Gain of neutrons","Loss of protons"],"a":1,"w":"Oxidation is loss of electrons; reduction is gain of electrons."},{"q":"In an electrolytic cell, positive ions move towards the:","o":["Anode","Cathode","Power switch","Salt bridge only"],"a":1,"w":"The negative cathode attracts positive ions."},{"q":"Which change usually increases reaction rate?","o":["Lowering temperature","Reducing surface area","Increasing concentration","Removing all reactants"],"a":2,"w":"Higher concentration usually increases collision frequency."},{"q":"A catalyst increases reaction rate mainly by:","o":["Increasing product mass","Lowering activation energy through an alternative pathway","Being used up as a reactant","Stopping particle collisions"],"a":1,"w":"A catalyst provides an alternative pathway with lower activation energy."}];
 let currentSubject="biology";
-let page="home",year="SHS 1",active="meaning",answers={},marked=false;const app=document.getElementById("app");
+let page="home",year="SHS 1",active="meaning",answers={},marked=false;let selectedTopicMarkup="",selectedTopicTitle="",selectedTopicStrand="",selectedTopicSub="";const app=document.getElementById("app");
 function setPage(p){page=p;document.querySelectorAll(".nav button").forEach(b=>{const on=b.dataset.page===p;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});render()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
 function years(){return '<div class="yearrow" aria-label="Class availability"><span class="yearbtn active" aria-current="true">SHS 1 · Current focus</span><span class="yearbtn year-locked" aria-disabled="true">SHS 2 · Locked</span><span class="yearbtn year-locked" aria-disabled="true">SHS 3 · Locked</span></div>'}
@@ -481,18 +481,22 @@ return curriculumTopicListPage(id,name,ss,groups,lead);
 
 function openTextbookTopic(id){
 const target=document.getElementById(id);
-if(target){const strand=target.closest('.strand-group');if(strand)strand.open=true;}
 if(!target){
 const notice=document.querySelector('.curriculum-outline');
 if(notice){notice.insertAdjacentHTML('beforeend','<p class="callout" role="status">This topic chapter is being prepared. Please choose another available topic.</p>');}
 return;
 }
-target.hidden=false;
-requestAnimationFrame(()=>{
-target.scrollIntoView({behavior:'smooth',block:'start'});
-target.classList.add('topic-highlight');
-window.setTimeout(()=>target.classList.remove('topic-highlight'),2200);
-});
+const group=target.closest('.strand-group');
+const sub=target.closest('.strand-topic-group');
+selectedTopicTitle=target.querySelector('h2')?.textContent||id;
+selectedTopicMarkup=target.innerHTML;
+selectedTopicStrand=group?.querySelector('.strand-heading')?.textContent||'Curriculum strand';
+selectedTopicSub=sub?.querySelector('.subtopic-label')?.textContent||'Topic';
+setPage('topic');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function topicReaderPage(){
+return '<button class="back-link" onclick="setPage(\\'lessons\\')">← Back to topics</button><div class="textbook-heading"><div><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h1>'+selectedTopicTitle+'</h1><p>'+selectedTopicStrand+' · '+selectedTopicSub+'</p></div></div><article class="article topic-reader">'+selectedTopicMarkup+'</article><button class="back-link" onclick="setPage(\\'lessons\\')">← Return to topic list</button>';
 }
 function curriculumTopicListPage(id,name,sections,groups,lead){
 const byStrand=new Map();
@@ -721,7 +725,7 @@ function bookmarksPage(){let x=getJSON('academy:bookmarks',[]);return '<div clas
 function notesPage(){let a=[];try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k&&k.startsWith('note:')&&localStorage.getItem(k))a.push([k,localStorage.getItem(k)])}}catch(e){}return '<div class="sectionhead"><h2>My study notes</h2><p>Personal notes saved in this browser.</p></div>'+(a.length?a.map(v=>'<div class="panel"><b>'+v[0].slice(5)+'</b><p>'+v[1].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')+'</p></div>').join(''):'<div class="panel">No notes yet. Select “Add note” within a textbook topic.</div>')}
 function glossaryPage(){let a=[['Biology','Cell','The basic structural and functional unit of life.'],['Biology','Magnification','How many times larger an image appears than the actual object.'],['Chemistry','Atom','The smallest unit of an element that retains its chemical identity.'],['Chemistry','Molecule','Two or more atoms chemically bonded together.'],['Physics','Force','A push or pull that can change motion or shape.'],['Physics','Velocity','Rate of change of displacement with time, including direction.'],['Mathematics','Variable','A symbol representing an unknown or changing number.'],['Additional Mathematics','Function','A rule assigning each permitted input exactly one output.'],['ICT','Algorithm','A finite, ordered set of steps for solving a problem.'],['English Language','Inference','A conclusion drawn from clues and evidence in a text.'],['Social Studies','Citizenship','Membership of a state with associated rights and responsibilities.'],['Core PEH','Fitness','The ability to perform physical activity effectively and safely.']];return '<div class="sectionhead"><h2>Subject glossary</h2><p>Starter definitions; more terms will be added as lessons are developed.</p></div><input class="glossary-search" placeholder="Find a term..." oninput="document.querySelectorAll(\'.glossary-item\').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))"><div class="grid glossary-grid">'+a.map(v=>'<div class="panel glossary-item"><span class="tag">'+v[0]+'</span><h3>'+v[1]+'</h3><p>'+v[2]+'</p></div>').join('')+'</div>'}
 function progress(){let q=getJSON("academy:quiz:last",null);let n=0;try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k&&k.startsWith('done:')&&localStorage.getItem(k)==='yes')n++}}catch(e){}return '<div class="sectionhead"><h2>My learning progress</h2><p>Completion is recorded per topic on this device.</p></div>'+(q?'<div class="panel"><b>Most recent quiz</b><p>'+q.subject+' · '+q.year+' · Score: '+q.score+' / '+q.total+'</p></div>':'')+'<div class="stats"><div class="stat"><small>Topics completed</small><strong>'+n+'</strong></div><div class="stat"><small>Subjects</small><strong>9</strong></div><div class="stat"><small>Learning years</small><strong>3</strong></div></div><div class="panel"><h3>Study routine</h3><p>Read each topic, try its embedded activity, answer the review questions, then mark it complete. Use bookmarks and notes for revision.</p><button class="btn" onclick="setPage(\'subjects\')">Continue studying</button></div><p class="muted">Progress, bookmarks and notes remain in this browser. Student accounts and cross-device sync are not included.</p>'}
-function render(){const pageNames={home:"Overview",subjects:"All subjects",levels:"Class pathway",lessons:"Textbook",practice:"Practice & quizzes",simulations:"Interactive simulations",progress:"My progress",curriculum:"Curriculum map",bookmarks:"Bookmarks",notes:"My notes",glossary:"Glossary"};const subjectContext=["levels","lessons","practice"].includes(page)?subjects.find(s=>s.id===currentSubject):null;document.getElementById("crumb").textContent="Learning space"+(subjectContext?" / "+subjectContext.name+" / "+year:"")+" / "+(pageNames[page]||page);app.innerHTML=page==="home"?home():page==="subjects"?subjectPage():page==="levels"?levelsPage():page==="lessons"?lessonPage():page==="practice"?practice():page==="simulations"?simulations():page==="curriculum"?curriculumPage():page==="bookmarks"?bookmarksPage():page==="notes"?notesPage():page==="glossary"?glossaryPage():progress();if(page==="simulations")initSims();if(page==="lessons")initBookSims()}
+function render(){const pageNames={home:"Overview",subjects:"All subjects",levels:"Class pathway",lessons:"Textbook",topic:selectedTopicTitle||"Topic lesson",practice:"Practice & quizzes",simulations:"Interactive simulations",progress:"My progress",curriculum:"Curriculum map",bookmarks:"Bookmarks",notes:"My notes",glossary:"Glossary"};const subjectContext=["levels","lessons","practice","topic"].includes(page)?subjects.find(s=>s.id===currentSubject):null;document.getElementById("crumb").textContent="Learning space"+(subjectContext?" / "+subjectContext.name+" / "+year:"")+" / "+(pageNames[page]||page);app.innerHTML=page==="home"?home():page==="subjects"?subjectPage():page==="levels"?levelsPage():page==="lessons"?lessonPage():page==="topic"?topicReaderPage():page==="practice"?practice():page==="simulations"?simulations():page==="curriculum"?curriculumPage():page==="bookmarks"?bookmarksPage():page==="notes"?notesPage():page==="glossary"?glossaryPage():progress();if(page==="simulations")initSims();if(page==="lessons")initBookSims()}
 document.documentElement.style.setProperty('--reader-size',getVal('academy:font','16')+'px');if(getVal('academy:dark','no')==='yes')document.body.classList.add('dark-mode');
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}))}
 
