@@ -614,6 +614,45 @@ const authored=biologyTopicQuestions.find(x=>x.match.test(title));
 if(authored)return authored.questions;
 return [];
 }
+if(currentSubject==='chemistry'){
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const chemistryTopicQuestions=[
+{match:/^solubility solutions and dynamic equilibrium$/,questions:[
+{q:"A saturated solution at a fixed temperature contains ____.",o:["The maximum amount of dissolved solute at that temperature","No dissolved solute","Only solvent","More solute than can ever dissolve"],a:0,w:"A saturated solution is at the solubility limit under the stated conditions."},
+{q:"At dynamic equilibrium in a saturated solution, the rates of dissolving and crystallisation are ____.",o:["Equal","Both zero","Always increasing","Unrelated"],a:0,w:"Both processes continue at equal rates, so macroscopic amounts remain constant."},
+{q:"Which change generally decreases the solubility of a gas in water?",o:["Increasing temperature","Increasing pressure","Cooling the water","Reducing agitation"],a:0,w:"Gas solubility in liquids generally falls as temperature rises."}]},
+{match:/^solubility rules and precipitation reactions$/,questions:[
+{q:"Which ion pair forms an insoluble precipitate in the reaction between silver nitrate and sodium chloride?",o:["Ag⁺ and Cl⁻","Na⁺ and NO₃⁻","Na⁺ and Cl⁻","Ag⁺ and NO₃⁻"],a:0,w:"Silver ions and chloride ions form insoluble silver chloride."},
+{q:"What is a precipitate?",o:["An insoluble solid formed in a solution reaction","A gas that dissolves completely","A liquid solvent","A soluble salt only"],a:0,w:"A precipitate is a solid that forms when dissolved ions produce an insoluble compound."},
+{q:"Which salt is generally soluble in water?",o:["Sodium nitrate","Silver chloride","Barium sulfate","Calcium carbonate"],a:0,w:"All common nitrates and sodium salts are soluble."}]},
+{match:/^electron configuration and periodic table position$/,questions:[
+{q:"The modern periodic table is arranged in order of increasing ____.",o:["Atomic number","Atomic mass only","Number of neutrons","Density"],a:0,w:"Elements are ordered by atomic number, the number of protons."},
+{q:"An element with shell arrangement 2,8,1 is in which main-group family?",o:["Group 1","Group 7","Group 18","Group 2"],a:0,w:"One outer-shell electron identifies a Group 1 element."},
+{q:"The period number of a main-group element generally indicates the number of ____.",o:["Occupied electron shells","Valence electrons only","Neutrons","Bonds"],a:0,w:"The period corresponds to the highest occupied principal energy level."}]},
+{match:/^periodic properties and their trends$/,questions:[
+{q:"Atomic radius generally decreases across a period because ____.",o:["Nuclear charge increases while electrons enter the same main shell","The number of shells increases","Nuclear charge decreases","Electrons disappear"],a:0,w:"Increasing effective nuclear attraction pulls the electron cloud closer."},
+{q:"First ionisation energy is the energy required to remove an electron from ____.",o:["A gaseous atom","A solid metal","An aqueous ion","A liquid molecule"],a:0,w:"The definition refers to removing one electron from each gaseous atom in one mole."},
+{q:"Electronegativity describes an atom's ability to ____.",o:["Attract shared electrons in a chemical bond","Lose all its protons","Conduct heat","Dissolve in water"],a:0,w:"Electronegativity is an atom's attraction for bonding electrons."}]},
+{match:/^ionic and covalent bonding$/,questions:[
+{q:"Ionic bonding involves ____.",o:["Electrostatic attraction between oppositely charged ions","Sharing only neutral atoms","Attraction between molecules only","Delocalised electrons between metal ions"],a:0,w:"Ionic compounds contain cations and anions held by electrostatic attraction."},
+{q:"A covalent bond forms when atoms ____.",o:["Share electron pairs","Exchange protons","Share neutrons","Become separate ions only"],a:0,w:"Covalent bonding involves shared pairs of electrons."},
+{q:"Solid sodium chloride does not conduct electricity because ____.",o:["Its ions are fixed in a lattice and cannot move freely","It contains no ions","It has no electrons","It is a liquid"],a:0,w:"In the solid lattice, ions are not mobile; molten or dissolved NaCl conducts."}]},
+{match:/^metallic bonding intermolecular forces and molecular shape$/,questions:[
+{q:"Metallic bonding is modelled as attraction between positive metal ions and ____.",o:["Delocalised electrons","Neutral gas molecules","Water molecules","Negative nuclei"],a:0,w:"Mobile delocalised electrons help hold the metal lattice together."},
+{q:"Which intermolecular attraction is associated with H bonded to N, O or F?",o:["Hydrogen bonding","Metallic bonding","Ionic bonding","Nuclear attraction"],a:0,w:"Hydrogen bonding is a relatively strong intermolecular attraction involving N–H, O–H or F–H."},
+{q:"Metals are generally good electrical conductors because they contain ____.",o:["Mobile delocalised electrons","Only fixed ions","No charged particles","Covalent molecules only"],a:0,w:"Delocalised electrons move through the metal and carry charge."}]},
+{match:/^characterisation of organic compounds by elemental analysis$/,questions:[
+{q:"Which elements are commonly present in organic compounds?",o:["Carbon and hydrogen","Only sodium and chlorine","Only iron and copper","Helium and neon"],a:0,w:"Organic compounds are carbon-based and commonly contain hydrogen, often with oxygen, nitrogen, sulfur or halogens."},
+{q:"In a combustion analysis, carbon in an organic sample is commonly detected as ____.",o:["Carbon dioxide","Hydrogen gas","Nitrogen","Sodium chloride"],a:0,w:"Complete combustion converts carbon to carbon dioxide, which can be tested with limewater."},
+{q:"Water formed during combustion provides evidence that the sample contained ____.",o:["Hydrogen","Sodium","Calcium","Chlorine only"],a:0,w:"Hydrogen in the compound is oxidised to water during complete combustion."}]},
+{match:/^organic compound classes homologous series and functional groups$/,questions:[
+{q:"A homologous series is a family of compounds with the same ____.",o:["Functional group and general chemical pattern","Molecular mass","Physical state","Number of carbon atoms"],a:0,w:"Members share a functional group and general formula, with successive members differing by CH₂."},
+{q:"Which functional group identifies alcohols?",o:["Hydroxyl (–OH)","Carboxyl (–COOH)","Aldehyde (–CHO)","Amino (–NH₂)"],a:0,w:"Alcohols contain a hydroxyl group attached to a carbon framework."},
+{q:"Successive members of a homologous series commonly differ by ____.",o:["CH₂","H₂O","CO₂","NH₃"],a:0,w:"Adjacent members differ by one methylene unit, CH₂."}]}
+];
+const match=chemistryTopicQuestions.find(x=>x.match.test(title));
+if(match)return match.questions;
+}
 const bank=currentSubject==='biology'?[]:currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
 const terms=(selectedTopicTitle+' '+selectedTopicSub).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
