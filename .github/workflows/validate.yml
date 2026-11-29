@@ -71,7 +71,29 @@ jobs:
               await page.locator('.nav button[data-page="subjects"]').click();
             }
             if (errors.length) throw new Error('Browser errors: '+errors.join(' | '));
-            await page.setViewportSize({width:390,height:844});
+            // Audit every Biology SHS 1 lesson, not just the first topic.
+    await page.locator('button.subject[data-id="biology"]').click();
+    await page.locator('.level-card-current').click();
+    const biologyTopics = page.locator('button.topic-row');
+    const biologyCount = await biologyTopics.count();
+    for (let index = 0; index < biologyCount; index++) {
+      const row = biologyTopics.nth(index);
+      await row.scrollIntoViewIfNeeded();
+      const topicId = await row.getAttribute('data-topic-id');
+      await row.click();
+      await page.locator('.topic-reader').waitFor({state:'visible',timeout:3000});
+      await page.locator('.topic-tabs button[data-tab="objectives"]').click();
+      const mcqs = await page.locator('.topic-tab-panel .quiz').count();
+      if (mcqs !== 3) throw new Error('Biology topic '+topicId+' expected 3 topic MCQs, found '+mcqs);
+      await page.locator('.topic-tabs button[data-tab="theory"]').click();
+      const theoryQuestions = await page.locator('.topic-tab-panel .theory-question-set > ol > li').count();
+      const modelAnswers = await page.locator('.topic-tab-panel details.marking-guide').count();
+      if (theoryQuestions !== 2 || modelAnswers !== 2) throw new Error('Biology topic '+topicId+' expected 2 theory questions and model answers');
+      await page.locator('.topic-reader .back-link').first().click();
+      await page.locator('button.topic-row').first().waitFor({state:'visible'});
+    }
+    console.log('Biology content audit passed for '+biologyCount+' topics: 3 MCQs and 2 theory model answers each.');
+    await page.setViewportSize({width:390,height:844});
             await page.locator('.nav button[data-page="subjects"]').click();
             if (!await page.locator('button.subject').first().isVisible()) throw new Error('Mobile subject cards are not visible');
             console.log('Mobile layout check passed at 390px width.');
