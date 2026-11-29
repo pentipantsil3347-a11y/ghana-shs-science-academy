@@ -115,3 +115,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .topic-sequence-button:disabled{opacity:.42;cursor:not-allowed}
 .topic-sequence-count{font-size:13px;color:var(--muted);font-weight:700;text-align:center;white-space:nowrap}
 @media(max-width:480px){.topic-sequence{gap:6px;padding:9px}.topic-sequence-button{padding:8px 9px;font-size:12px}.topic-sequence-count{font-size:11px}}
+
+/* Supporting foundation chapters are not NaCCA strand headings. */
+.supporting-topic-group{margin-top:22px;padding-top:14px;border-top:2px dashed var(--line)}
+.supporting-heading{margin:0 0 12px;padding:10px 13px;border-radius:10px;background:#f3f6f8;color:var(--ink);font-size:1rem;font-weight:800}
