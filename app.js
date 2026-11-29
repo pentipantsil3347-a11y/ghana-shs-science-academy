@@ -395,10 +395,10 @@ const extra=[
 const groups=[
 {strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 1: Organising, Managing and Presenting Information Using Essential Productivity Tools",items:[ictSections[2],...extra.slice(0,2)]},
 {strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 2: Emerging Technologies and Applications",items:[extra[2],ictSections[0]]},
-{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 3: Connecting and Communicating Online",items:[extra[3],ictSections[3]]},
+{strand:"Strand 1: ICTs in the Society",sub:"Sub-strand 3: Connecting and Communicating Online",items:[extra[3]]},
 {strand:"Strand 2: Network Systems for Transmitting Information",sub:"Sub-strand 1: Guided and Unguided Network Systems",items:[extra[4],ictSections[3]]},
 {strand:"Strand 2: Network Systems for Transmitting Information",sub:"Sub-strand 2: Data and Information Security",items:[extra[5],ictSections[4]]}
- ,{strand:"Supplementary foundation chapters",sub:"Computer systems, binary representation and computational thinking",items:[ictSections[1],ictSections[5]]}
+ ,{strand:"Supporting foundation lessons",supporting:true,sub:"Computer systems, data representation and computational thinking",items:[ictSections[1],ictSections[5]]}
 ];
 return curriculumTopicListPage("ict","ICT",[...ictSections,...extra],groups,"Build practical digital skills across all five official SHS 1 ICT sub-strands: productivity tools, emerging technologies, online communication, networks and information security. Complete the computer-based activities using school-approved devices and accounts.");
 }
@@ -426,7 +426,7 @@ const groups=[
 {strand:"Strand 6: Production, Exchange and Creativity",sub:"Sub-strand 2: Entrepreneurship, Workplace Culture and Productivity",items:[extra[7]]},
 {strand:"Strand 6: Production, Exchange and Creativity",sub:"Sub-strand 3: Consumer Rights, Protection and Responsibilities",items:[extra[8]]},
 {strand:"Strand 6: Production, Exchange and Creativity",sub:"Sub-strand 4: Financial Literacy",items:[extra[9]]}
- ,{strand:"Supplementary foundation chapters",sub:"Additional society, culture, environment and governance topics",items:socialSections}
+ ,{strand:"Supporting foundation lessons",supporting:true,sub:"Introductory society, culture, environment and governance foundations",items:socialSections}
 ];
 return curriculumTopicListPage("social","Social Studies",[...socialSections,...extra],groups,"Study Africa's geography and history, civic responsibility, ethics, civilisations, economic activity, enterprise, consumer protection and financial literacy. Use historical sources critically and connect concepts to Ghanaian communities and everyday decisions.");
 }
@@ -444,7 +444,7 @@ const groups=[
 {strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 3: Gymnastics",items:[extra[2]]},
 {strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 4: Organised Sports Participation",items:[extra[3]]},
 {strand:"Strand 1: Physical Activity and Health",sub:"Sub-strand 5: Health and Wellness",items:[extra[4]]}
- ,{strand:"Supplementary foundation chapters",sub:"Fitness foundations, exercise, body systems, nutrition and safety",items:pehSections}
+ ,{strand:"Supporting foundation lessons",supporting:true,sub:"Fitness, exercise, body systems, nutrition and safety foundations",items:pehSections}
 ];
 return curriculumTopicListPage("pehcore","Core Physical Education and Health",[...pehSections,...extra],groups,"Explore all five SHS 1 Physical Activity and Health sub-strands. Practical work must be adapted to learner ability, equipment, school facilities and teacher supervision.");
 }
@@ -2323,14 +2323,14 @@ const panels={notes:'<div class="topic-tab-panel"><article class="article topic-
 const previousDisabled=selectedTopicIndex<=0?'disabled aria-disabled="true"':'';
 const nextDisabled=selectedTopicIndex<0||selectedTopicIndex>=topicSequence.length-1?'disabled aria-disabled="true"':'';
 const topicNavigation='<nav class="topic-sequence" aria-label="Move between topics"><button type="button" class="topic-sequence-button" onclick="navigateTopic(-1)" '+previousDisabled+'>← Previous topic</button><span class="topic-sequence-count">Topic '+(selectedTopicIndex+1)+' of '+topicSequence.length+'</span><button type="button" class="topic-sequence-button topic-sequence-next" onclick="navigateTopic(1)" '+nextDisabled+'>Next topic →</button></nav>';
-return '<div class="topic-reader"><button class="back-link" onclick="setPage(&#39;lessons&#39;)">← Back to topics</button><div class="textbook-heading"><div><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h1>'+selectedTopicTitle+'</h1><p>'+selectedTopicStrand+' · '+selectedTopicSub+'</p></div></div>'+topicNavigation+'<nav class="topic-tabs" role="tablist" aria-label="Lesson sections">'+topicTabButton('notes','Notes')+topicTabButton('objectives','Objectives')+topicTabButton('theory','Theory')+'</nav>'+panels[selectedTopicTab]+topicNavigation+'</div>';
+return '<div class="topic-reader"><button class="back-link" onclick="setPage(&#39;lessons&#39;)">← Back to topics</button><div class="textbook-heading"><div><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h1>Topic '+(selectedTopicIndex+1)+'. '+selectedTopicTitle.replace(/^[0-9]+[.]\\s*/,'')+'</h1><p>'+selectedTopicStrand+' · '+selectedTopicSub+'</p></div></div>'+topicNavigation+'<nav class="topic-tabs" role="tablist" aria-label="Lesson sections">'+topicTabButton('notes','Notes')+topicTabButton('objectives','Objectives')+topicTabButton('theory','Theory')+'</nav>'+panels[selectedTopicTab]+topicNavigation+'</div>';
 }
 function curriculumTopicListPage(id,name,sections,groups,lead){
 const byStrand=new Map();
 const assigned=new Set();
 (groups||[]).forEach(g=>{
 const strand=g.strand||"Curriculum strand";
-if(!byStrand.has(strand))byStrand.set(strand,{strand,subgroups:[]});
+if(!byStrand.has(strand))byStrand.set(strand,{strand,supporting:!!g.supporting,subgroups:[]});
 const bucket=byStrand.get(strand);
 const sub=g.sub||"Topics";
 const valid=(g.items||[]).filter(x=>sections.some(s=>s.id===x.id));
@@ -2340,16 +2340,17 @@ valid.forEach(x=>assigned.add(x.id));
 const unmapped=sections.filter(x=>!assigned.has(x.id));
 if(unmapped.length)byStrand.set("Additional topics awaiting official strand mapping",{strand:"Additional topics awaiting official strand mapping",subgroups:[{sub:"Topic-to-strand alignment is being checked against the NaCCA curriculum",items:unmapped}]});
 const globallyRenderedTopicIds=new Set();
+let topicOrdinal=0;
 const strandMarkup=[...byStrand.values()].map((g,gi)=>{
 const topicIds=new Set();
 const content=g.subgroups.map(sg=>{
 const unique=sg.items.filter(x=>{if(topicIds.has(x.id)||globallyRenderedTopicIds.has(x.id))return false;topicIds.add(x.id);globallyRenderedTopicIds.add(x.id);return true;});
-const rows=unique.map(x=>'<button type="button" class="topic-row" data-topic-id="'+x.id+'" onclick="openTextbookTopic(this.dataset.topicId)" aria-label="Open '+x.title.replace(/^[0-9]+[.] /,'')+'"><span class="topic-row-copy"><span class="topic-number">'+(sections.findIndex(s=>s.id===x.id)+1)+'</span><span class="topic-row-text"><strong>'+x.title.replace(/^[0-9]+[.] /,'')+'</strong><small>'+sg.sub+'</small></span></span><span class="btn topic-open">Open lesson →</span></button>').join('');
+const rows=unique.map(x=>{const displayNumber=++topicOrdinal;const cleanTitle=x.title.replace(/^[0-9]+[.] /,'');return '<button type="button" class="topic-row" data-topic-id="'+x.id+'" onclick="openTextbookTopic(this.dataset.topicId)" aria-label="Open '+cleanTitle+'"><span class="topic-row-copy"><span class="topic-number">'+displayNumber+'</span><span class="topic-row-text"><strong>'+cleanTitle+'</strong><small>'+sg.sub+'</small></span></span><span class="btn topic-open">Open lesson →</span></button>';}).join('');
 return '<div class="strand-topic-group"><h3 class="subtopic-label">'+sg.sub+'</h3>'+(rows?'<div class="topic-list">'+rows+'</div>':'<p class="pending-topic">Topics for this sub-strand are being prepared and will be added here.</p>')+'</div>';
 }).join('');
 const items=[...g.subgroups.flatMap(x=>x.items)].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i);
 const chapters=items.length?'<article class="article strand-chapters">'+renderBookSections(id,items)+'</article>':'';
-return '<section class="topic-group strand-group"><h2 class="strand-heading">'+g.strand+'</h2><div class="strand-content">'+content+chapters+'</div></section>';
+return '<section class="topic-group '+(g.supporting?'supporting-topic-group':'strand-group')+'"><h2 class="'+(g.supporting?'supporting-heading':'strand-heading')+'">'+(g.supporting?'Supporting foundation lessons':g.strand)+'</h2><div class="strand-content">'+content+chapters+'</div></section>';
 }).join('');
 const completed=sections.filter(x=>getVal('done:'+id+':'+x.id,'')==='yes').length;
 const pct=sections.length?Math.round(completed/sections.length*100):0;
@@ -2459,12 +2460,12 @@ const groups=[
 {strand:"Strand 1: Mechanics and Matter",sub:"Sub-strand 4: Dynamics",items:[physicsSections[8],extra[2]]},
 {strand:"Strand 2: Energy",sub:"Sub-strand 1: Heat",items:[physicsSections[9],extra[3]]},
 {strand:"Strand 2: Energy",sub:"Sub-strand 2: Waves",items:[physicsSections[10],extra[4]]},
-{strand:"Strand 3: Electric Field, Magnetic Field and Electronics",sub:"Sub-strand 1: Electrostatics",items:[physicsSections[11],physicsSections[17]]},
+{strand:"Strand 3: Electric Field, Magnetic Field and Electronics",sub:"Sub-strand 1: Electrostatics",items:[physicsSections[11]]},
 {strand:"Strand 3: Electric Field, Magnetic Field and Electronics",sub:"Sub-strand 2: Magnetostatics",items:[physicsSections[12],extra[5]]},
-{strand:"Strand 3: Electric Field, Magnetic Field and Electronics",sub:"Sub-strand 3: Analogue Electronics",items:[physicsSections[13],extra[6]]},
+{strand:"Strand 3: Electric Field, Magnetic Field and Electronics",sub:"Sub-strand 3: Analogue Electronics",items:[physicsSections[13],physicsSections[17],extra[6]]},
 {strand:"Strand 4: Atomic and Nuclear Physics",sub:"Sub-strand 1: Atomic Physics",items:[physicsSections[14]]},
 {strand:"Strand 4: Atomic and Nuclear Physics",sub:"Sub-strand 2: Nuclear Physics",items:[physicsSections[15]]},
-{strand:"Supplementary application lessons",sub:"Further practice and applications",items:[physicsSections[16]]}
+{strand:"Supporting foundation lessons",supporting:true,sub:"Work, energy, power and efficiency applications",items:[physicsSections[16]]}
 ];
 const all=[...physicsSections,...extra];
 return curriculumTopicListPage("physics","Physics",all,groups,"Study all four official SHS 1 Physics strands through explanations, worked examples, diagrams and supervised investigations. Topics include measurement, matter, motion, forces, heat, waves, fields, electronics and atomic and nuclear physics.");
@@ -2558,7 +2559,7 @@ function bookmarksPage(){let x=getJSON('academy:bookmarks',[]);return '<div clas
 function notesPage(){let a=[];try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k&&k.startsWith('note:')&&localStorage.getItem(k))a.push([k,localStorage.getItem(k)])}}catch(e){}return '<div class="sectionhead"><h2>My study notes</h2><p>Personal notes saved in this browser.</p></div>'+(a.length?a.map(v=>'<div class="panel"><b>'+v[0].slice(5)+'</b><p>'+v[1].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')+'</p></div>').join(''):'<div class="panel">No notes yet. Select “Add note” within a textbook topic.</div>')}
 function glossaryPage(){let a=[['Biology','Cell','The basic structural and functional unit of life.'],['Biology','Magnification','How many times larger an image appears than the actual object.'],['Chemistry','Atom','The smallest unit of an element that retains its chemical identity.'],['Chemistry','Molecule','Two or more atoms chemically bonded together.'],['Physics','Force','A push or pull that can change motion or shape.'],['Physics','Velocity','Rate of change of displacement with time, including direction.'],['Mathematics','Variable','A symbol representing an unknown or changing number.'],['Additional Mathematics','Function','A rule assigning each permitted input exactly one output.'],['ICT','Algorithm','A finite, ordered set of steps for solving a problem.'],['English Language','Inference','A conclusion drawn from clues and evidence in a text.'],['Social Studies','Citizenship','Membership of a state with associated rights and responsibilities.'],['Core PEH','Fitness','The ability to perform physical activity effectively and safely.']];return '<div class="sectionhead"><h2>Subject glossary</h2><p>Starter definitions; more terms will be added as lessons are developed.</p></div><input class="glossary-search" placeholder="Find a term..." oninput="document.querySelectorAll(\'.glossary-item\').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))"><div class="grid glossary-grid">'+a.map(v=>'<div class="panel glossary-item"><span class="tag">'+v[0]+'</span><h3>'+v[1]+'</h3><p>'+v[2]+'</p></div>').join('')+'</div>'}
 function progress(){let q=getJSON("academy:quiz:last",null);let n=0;try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k&&k.startsWith('done:')&&localStorage.getItem(k)==='yes')n++}}catch(e){}return '<div class="sectionhead"><h2>My learning progress</h2><p>Completion is recorded per topic on this device.</p></div>'+(q?'<div class="panel"><b>Most recent quiz</b><p>'+q.subject+' · '+q.year+' · Score: '+q.score+' / '+q.total+'</p></div>':'')+'<div class="stats"><div class="stat"><small>Topics completed</small><strong>'+n+'</strong></div><div class="stat"><small>Subjects</small><strong>9</strong></div><div class="stat"><small>Learning years</small><strong>3</strong></div></div><div class="panel"><h3>Study routine</h3><p>Read each topic, try its embedded activity, answer the review questions, then mark it complete. Use bookmarks and notes for revision.</p><button class="btn" onclick="setPage(\'subjects\')">Continue studying</button></div><p class="muted">Progress, bookmarks and notes remain in this browser. Student accounts and cross-device sync are not included.</p>'}
-function render(){const pageNames={home:"Overview",subjects:"All subjects",levels:"Class pathway",lessons:"Textbook",topic:selectedTopicTitle||"Topic lesson",simulations:"Interactive simulations",progress:"My progress",curriculum:"Curriculum map",bookmarks:"Bookmarks",notes:"My notes",glossary:"Glossary"};const subjectContext=["levels","lessons","topic"].includes(page)?subjects.find(s=>s.id===currentSubject):null;document.getElementById("crumb").textContent="Learning space"+(subjectContext?" / "+subjectContext.name+" / "+year:"")+" / "+(pageNames[page]||page);app.innerHTML=page==="home"?home():page==="subjects"?subjectPage():page==="levels"?levelsPage():page==="lessons"?lessonPage():page==="topic"?topicReaderPage():page==="simulations"?simulations():page==="curriculum"?curriculumPage():page==="bookmarks"?bookmarksPage():page==="notes"?notesPage():page==="glossary"?glossaryPage():progress();if(page==="simulations")initSims();if(page==="lessons")initBookSims()}
+function render(){const pageNames={home:"Overview",subjects:"All subjects",levels:"Class pathway",lessons:"Textbook",topic:(selectedTopicTitle||"Topic lesson").replace(/^[0-9]+[.]\\s*/,''),simulations:"Interactive simulations",progress:"My progress",curriculum:"Curriculum map",bookmarks:"Bookmarks",notes:"My notes",glossary:"Glossary"};const subjectContext=["levels","lessons","topic"].includes(page)?subjects.find(s=>s.id===currentSubject):null;document.getElementById("crumb").textContent="Learning space"+(subjectContext?" / "+subjectContext.name+" / "+year:"")+" / "+(pageNames[page]||page);app.innerHTML=page==="home"?home():page==="subjects"?subjectPage():page==="levels"?levelsPage():page==="lessons"?lessonPage():page==="topic"?topicReaderPage():page==="simulations"?simulations():page==="curriculum"?curriculumPage():page==="bookmarks"?bookmarksPage():page==="notes"?notesPage():page==="glossary"?glossaryPage():progress();if(page==="simulations")initSims();if(page==="lessons")initBookSims()}
 document.documentElement.style.setProperty('--reader-size',getVal('academy:font','16')+'px');if(getVal('academy:dark','no')==='yes')document.body.classList.add('dark-mode');
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}))}
 
