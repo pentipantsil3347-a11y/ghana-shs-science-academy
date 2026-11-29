@@ -1395,7 +1395,7 @@ if(currentSubject==='english'){
  theoryItems=englishTheoryBank[number]||[];
 }
 if(currentSubject==='mathematics'){
- const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[’']/g,' ');
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[’']/g,' ');
  const mathematicsTheoryBank=[
  [/^real number system: rational and irrational numbers$/,[
  ["Classify −5, 0, 3/4, √2 and π into the appropriate real-number sets. Explain your classification.","−5 and 0 are integers and rational numbers; 3/4 is rational; √2 and π are irrational. All are real numbers. A rational number can be written as a ratio of integers with non-zero denominator; an irrational number cannot."],
@@ -1447,7 +1447,7 @@ if(currentSubject==='mathematics'){
  if(matched)theoryItems=matched[1];
 }
 if(currentSubject==='physics'){
- const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[’']/g,' ');
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[’']/g,' ');
  const physicsTheoryBank=[
  [/^introduction to physics and measurement$/,[
  ["Define Physics and explain four ways it contributes to everyday life and Ghana's development.","Physics studies matter, energy, motion, forces and their interactions. It supports electricity generation and distribution, safe building and transport, medical imaging and treatment, telecommunications, refrigeration, and solar-energy systems."],
@@ -1849,7 +1849,7 @@ if(currentSubject==='physics'){
  if(match)theoryItems=match[1];
 }
 if(currentSubject==='additional-maths'){
- const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
  const additionalMathsTheoryBank=[
  [/^binary operations and operation tables$/,[
  ["Define a binary operation on a set and explain the condition that must be satisfied for a rule to be a binary operation.","A binary operation on a non-empty set S is a rule that assigns exactly one element of S to every ordered pair of elements of S. It must be well-defined for every pair, single-valued, and closed in S: for all a,b in S, a*b must also belong to S."],
