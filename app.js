@@ -1395,7 +1395,7 @@ if(currentSubject==='english'){
  theoryItems=englishTheoryBank[number]||[];
 }
 if(currentSubject==='mathematics'){
- const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'');
+ const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[’']/g,' ');
  const mathematicsTheoryBank=[
  [/^real number system: rational and irrational numbers$/,[
  ["Classify −5, 0, 3/4, √2 and π into the appropriate real-number sets. Explain your classification.","−5 and 0 are integers and rational numbers; 3/4 is rational; √2 and π are irrational. All are real numbers. A rational number can be written as a ratio of integers with non-zero denominator; an irrational number cannot."],
@@ -1447,7 +1447,7 @@ if(currentSubject==='mathematics'){
  if(matched)theoryItems=matched[1];
 }
 if(currentSubject==='physics'){
- const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'');
+ const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[’']/g,' ');
  const physicsTheoryBank=[
  [/^introduction to physics and measurement$/,[
  ["Define Physics and explain four ways it contributes to everyday life and Ghana's development.","Physics studies matter, energy, motion, forces and their interactions. It supports electricity generation and distribution, safe building and transport, medical imaging and treatment, telecommunications, refrigeration, and solar-energy systems."],
