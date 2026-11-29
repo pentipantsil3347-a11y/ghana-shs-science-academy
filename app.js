@@ -1089,6 +1089,93 @@ const sets=[
 const match=sets.find(x=>x[0].test(title));
 if(match)return match[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
 }
+if(currentSubject==='social'){
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const sets=[
+[/^social studies society and citizenship$/ ,[
+["Social Studies mainly helps learners to ____.",["Understand society and participate responsibly","Memorise only dates","Avoid community life","Study only physical objects"],0,"Social Studies develops knowledge, values and skills for responsible participation in society."],
+["Which is an example of responsible citizenship?",["Obeying fair laws and contributing to community well-being","Destroying public property","Spreading false information","Ignoring community needs"],0,"Responsible citizens respect rights, fulfil duties and contribute positively."],
+["A community is best described as ____.",["People connected by place or shared interests","Only people in one family","A group of unrelated buildings","Only government officials"],0,"A community consists of people who share a locality, identity or common interests."]
+]],
+[/^culture identity values and socialisation$/ ,[
+["Culture includes a society's ____.",["Beliefs, values, customs and ways of life","Only its buildings","Only its money","Only its weather"],0,"Culture includes shared beliefs, values, language, customs and practices."],
+["Socialisation is the process through which people ____.",["Learn society's norms and values","Forget all traditions","Avoid interacting","Change their citizenship automatically"],0,"Socialisation teaches people expected behaviours and social roles."],
+["Which is an agent of socialisation?",["Family","Mountain","Rainfall","Mineral deposit"],0,"Family, school, peers, media and religious groups influence socialisation."]
+]],
+[/^the environment sanitation and sustainability$/ ,[
+["Which action helps prevent water pollution?",["Proper disposal of waste and chemicals","Dumping refuse into rivers","Pouring oil into drains","Open defecation near streams"],0,"Safe waste disposal protects water bodies and public health."],
+["Sustainable development aims to ____.",["Meet present needs without compromising future generations","Use all resources immediately","Stop all economic activity","Ignore environmental effects"],0,"Sustainability balances social and economic needs with environmental protection."],
+["Which is a renewable resource when managed responsibly?",["Solar energy","Coal","Crude oil","Natural gas"],0,"Solar energy is replenished naturally and is renewable."]
+]],
+[/^population migration and urbanisation$/ ,[
+["Population density is calculated as ____.",["Population ÷ land area","Land area ÷ rainfall","Births × deaths","Migration ÷ time"],0,"Population density is the number of people per unit area."],
+["Movement of people from rural areas to towns and cities is called ____.",["Urbanisation","Desertification","Afforestation","Industrialisation"],0,"Urbanisation involves growth in the proportion of people living in urban areas."],
+["Which can be a push factor for migration?",["Lack of jobs or services","Better employment opportunities at destination","Higher wages in a city","Access to higher education at destination"],0,"Push factors make people want or need to leave their place of origin."]
+]],
+[/^governance democracy rights and the rule of law$/ ,[
+["The rule of law means ____.",["Everyone, including leaders, is subject to the law","Leaders are above the law","Laws apply only to children","Courts can ignore the constitution"],0,"The rule of law requires equal application of the law and accountability."],
+["Which is an important feature of democracy?",["Free and fair elections","One person ruling without accountability","Banning all public debate","Ignoring minority rights"],0,"Democracy includes participation, accountable government and protected rights."],
+["A constitution mainly provides ____.",["The framework for governing a state","A list of private family customs only","A school timetable","A weather forecast"],0,"A constitution sets out institutions, powers, rights and principles of governance."]
+]],
+[/^national development and active community participation$/ ,[
+["National development includes improvements in ____.",["Living standards, services and economic opportunities","Only the number of buildings","Only one person's wealth","Only sports results"],0,"Development includes social, economic, political and environmental progress."],
+["Which is an example of community participation?",["Residents joining a sanitation planning meeting","Ignoring local decisions","Damaging public facilities","Refusing to share concerns"],0,"Participation allows residents to identify needs and help implement solutions."],
+["Why is accountability important in development projects?",["It helps ensure resources are used for their intended purpose","It removes the need for records","It guarantees no challenges","It prevents community involvement"],0,"Accountability supports transparency and responsible use of public resources."]
+]],
+[/^africa s physical features and their influence on settlement$/ ,[
+["Which physical feature can strongly influence where settlements develop?",["Availability of water","Colour of a flag","National anthem","Type of currency"],0,"Water, relief, soil and climate influence settlement patterns and livelihoods."],
+["Why do many settlements develop near rivers?",["Rivers can provide water, transport and fertile land","Rivers always prevent farming","Rivers remove all disease","Rivers create unlimited land"],0,"Rivers can support water supply, farming, fishing and transport, though flood risks must be considered."],
+["Which physical feature may make transport and construction difficult?",["Steep mountainous terrain","Flat plains","Gentle slopes","Wide valleys"],0,"Steep slopes can increase construction costs and limit transport routes."]
+]],
+[/^civic ideals road safety and responsible citizenship$/ ,[
+["Which action is a responsible road-use practice for a pedestrian?",["Use designated crossings and look carefully before crossing","Run across between moving vehicles","Walk in the middle of the road","Ignore traffic signals"],0,"Pedestrians should use safe crossings and remain alert to traffic."],
+["Civic responsibility includes ____.",["Respecting public property and other people's rights","Destroying streetlights","Avoiding all community duties","Spreading rumours"],0,"Responsible citizens respect shared resources and the rights of others."],
+["Why should road users obey traffic signs?",["They help regulate movement and reduce crashes","They are only decorations","They replace safe driving","They apply only at night"],0,"Traffic signs communicate rules and warnings that support road safety."]
+]],
+[/^indigenous knowledge systems and african technology$/ ,[
+["Indigenous knowledge is often developed through ____.",["Long experience, observation and transmission across generations","Random guessing only","Imported technology alone","Online advertising"],0,"Indigenous knowledge is built and refined through community experience and practice."],
+["Which is an example of indigenous technology in Africa?",["Traditional methods of food preservation","A satellite launch only","A modern smartphone app only","A digital spreadsheet"],0,"Traditional food drying, smoking, weaving and metalworking are examples of indigenous technologies."],
+["Why should indigenous knowledge be documented respectfully?",["To preserve useful knowledge and recognise its owners","To claim it belongs to outsiders","To remove cultural context","To prevent learning"],0,"Documentation can preserve knowledge when communities' rights, consent and context are respected."]
+]],
+[/^ethics values and responsible behaviour$/ ,[
+["Ethics concerns ____.",["Principles of right and wrong behaviour","Only the price of goods","Only population size","Only physical geography"],0,"Ethics examines moral principles and how people should act."],
+["Which action demonstrates integrity?",["Being honest even when no one is watching","Cheating when convenient","Taking credit for another person's work","Hiding a mistake that harms others"],0,"Integrity means acting honestly and consistently with sound principles."],
+["Empathy is the ability to ____.",["Understand or consider another person's feelings","Force everyone to agree","Ignore other people's needs","Avoid all communication"],0,"Empathy helps people understand others' experiences and respond considerately."]
+]],
+[/^ancient african civilisations and western sudan empires$/ ,[
+["Which empire was historically associated with trans-Saharan trade in gold and salt?",["Mali Empire","Roman Empire only","Mongol Empire","Aztec Empire"],0,"The Mali Empire grew through trade networks including gold and salt."],
+["Timbuktu became well known historically as a centre of ____.",["Trade and Islamic scholarship","Industrial car production","Modern aviation","Deep-sea fishing"],0,"Timbuktu was an important centre of commerce, learning and scholarship."],
+["Which factor helped the Western Sudan empires grow?",["Control of trade routes and taxation","Isolation from trade","Absence of agriculture","No political organisation"],0,"Trade, agriculture, leadership and control of routes supported state growth."]
+]],
+[/^revolutions that changed the world industrial change and africa$/ ,[
+["The Industrial Revolution began with major changes in ____.",["Mechanised production and manufacturing","The invention of farming itself","The end of all trade","The disappearance of cities"],0,"Industrialisation involved machinery, factories and new energy sources."],
+["One major effect of industrialisation in Europe was ____.",["Growth of factories and urban centres","The end of transport","A return to only subsistence farming","The disappearance of technology"],0,"Factories and mechanised production encouraged urban growth and changed work."],
+["When studying the impact of industrial change on Africa, learners should consider ____.",["Trade, colonialism, labour and resource extraction","Only European inventions","No local experiences","Only modern entertainment"],0,"Industrial change affected African economies and societies through trade, colonial expansion, labour and resource demands."]
+]],
+[/^economic activities in africa$/ ,[
+["Which is a primary economic activity?",["Farming","Banking","Teaching","Retail sales"],0,"Primary activities obtain raw materials from nature, including farming, fishing and mining."],
+["Value addition means ____.",["Increasing the usefulness or value of a product through processing","Destroying a product","Selling without any preparation","Reducing quality deliberately"],0,"Processing, packaging and improving products can increase their market value."],
+["Which factor can influence the location of an industry?",["Raw materials, labour, transport and markets","Only the colour of buildings","Only the owner's age","The national anthem"],0,"Industries consider inputs, workers, infrastructure, markets and costs."]
+]],
+[/^entrepreneurship workplace culture and productivity$/ ,[
+["An entrepreneur is someone who ____.",["Identifies an opportunity and organises resources to create value","Avoids all planning","Only consumes products","Never takes responsibility"],0,"Entrepreneurs identify opportunities, organise resources and accept calculated risks."],
+["Productivity is generally the relationship between ____.",["Output and inputs used","Wages and birthdays","Population and rainfall only","Profit and national flag"],0,"Productivity measures output relative to resources or inputs used."],
+["Which workplace behaviour supports productivity?",["Punctuality, teamwork and responsible communication","Frequent lateness","Unsafe shortcuts","Withholding important information"],0,"Good workplace culture includes reliability, cooperation and safe practice."]
+]],
+[/^consumer rights protection and responsibilities$/ ,[
+["Which is a basic consumer right?",["The right to safety and accurate information","The right to deceive sellers","The right to ignore product labels","The right to damage goods"],0,"Consumers should receive safe products and truthful information."],
+["What should a consumer do after buying a faulty product?",["Keep proof of purchase and contact the seller or appropriate authority","Destroy the receipt immediately","Post private details publicly","Ignore all safety risks"],0,"A receipt and clear complaint help a consumer seek repair, replacement or refund under applicable rules."],
+["A consumer responsibility is to ____.",["Read labels and use products as instructed","Misuse products deliberately","Hide known defects","Ignore expiry dates"],0,"Consumers should make informed choices and use products responsibly."]
+]],
+[/^financial literacy budgeting saving credit and digital money$/ ,[
+["A budget is a plan for ____.",["Income and expenditure over a period","Only entertainment","Borrowing without repayment","Avoiding all records"],0,"A budget helps plan how income will be allocated to spending and saving."],
+["Which is an example of a safe digital-money practice?",["Protect PINs and verify recipients before confirming transfers","Share one-time codes with callers","Use public Wi-Fi for every payment without care","Send money to unknown accounts under pressure"],0,"Protect credentials and confirm transaction details to reduce fraud."],
+["Simple interest is calculated using ____.",["Principal × rate × time","Principal + rate only","Time ÷ principal","Rate − principal"],0,"Simple interest I = PRT when the rate and time are expressed consistently."]
+]]
+];
+const match=sets.find(x=>x[0].test(title));
+if(match)return match[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
+}
 const bank=currentSubject==='biology'?[]:currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
 const terms=(selectedTopicTitle+' '+selectedTopicSub).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
