@@ -480,7 +480,15 @@ return curriculumTopicListPage(id,name,ss,groups,lead);
 }
 
 function openTextbookTopic(id){
-const target=document.getElementById(id);
+let target=document.getElementById(id);
+if(!target){
+const row=[...document.querySelectorAll('.topic-row')].find(button=>button.dataset.topicId===id);
+const label=row?.querySelector('.topic-row-text strong')?.textContent?.trim().replace(/^[0-9]+[.]\\s*/,'');
+if(label){
+const normalise=value=>String(value||'').trim().replace(/^[0-9]+[.]\\s*/,'').toLowerCase().replace(/[^a-z0-9]+/g,' ');
+target=[...document.querySelectorAll('.strand-chapters section[id]')].find(section=>normalise(section.querySelector('h2')?.textContent)===normalise(label));
+}
+}
 if(!target){const notice=document.querySelector('.curriculum-outline');if(notice)notice.insertAdjacentHTML('beforeend','<p class="callout" role="status">This topic chapter is being prepared. Please choose another available topic.</p>');return;}
 const group=target.closest('.strand-group'),sub=target.closest('.strand-topic-group');
 selectedTopicTitle=target.querySelector('h2')?.textContent||id;
