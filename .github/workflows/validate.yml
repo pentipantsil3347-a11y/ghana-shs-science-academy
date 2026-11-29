@@ -51,7 +51,7 @@ jobs:
                 if (!await page.locator('#app').innerText().then(t => t.toLowerCase().includes(id==='additional-maths'?'additional mathematics':id==='social'?'social studies':id==='pehcore'?'physical education':id))) throw new Error(id+' SHS 1 textbook did not render');
               }
               const audit = await page.evaluate(() => {
-                const groups = [...document.querySelectorAll('details.topic-group')];
+                const groups = [...document.querySelectorAll('section.topic-group')];
                 const pending = [...document.querySelectorAll('.pending-topic')].map(x => x.innerText.trim());
                 const rows = [...document.querySelectorAll('button.topic-row')];
                 const targets = rows.map(button => button.dataset.topicId || null);
@@ -64,19 +64,7 @@ jobs:
               if (audit.emptyOfficial.length) console.log('CONTENT GAP',id,'official sub-strands without lessons:',audit.emptyOfficial.length);
               if (!audit.rows) throw new Error(id+' has no textbook topics');
               console.log('CONTENT MAP',id,JSON.stringify({subStrands:audit.groups,topics:audit.rows,pendingSubStrands:audit.pending.length,emptySubStrands:audit.emptyOfficial.length}));
-              if (audit.rows) { const first=page.locator('button.topic-row').first(); await first.click(); await page.locator('.topic-highlight').waitFor({state:'attached',timeout:3000}); }
-              if (id === 'english') {
-                const group = page.locator('details.topic-group').first();
-                if (await group.count()) {
-                  if (!await group.evaluate(el => el.open)) await group.locator('summary').click();
-                  if (!await group.evaluate(el => el.open)) throw new Error('English strand did not expand');
-                  const read = page.locator('button.topic-row').first();
-                  if (await read.count()) {
-                    await read.click();
-                    await page.locator('.topic-highlight').waitFor({state:'attached', timeout:3000});
-                  }
-                }
-              }
+              if (audit.rows) { const first=page.locator('button.topic-row').first(); const topicId=await first.getAttribute('data-topic-id'); await first.click(); await page.locator('.topic-reader').waitFor({state:'visible',timeout:3000}); if (!await page.locator('.topic-reader').innerText().then(t=>t.includes(topicId) || t.length>100)) throw new Error(id+' topic did not open its detailed textbook content'); console.log('DIRECT TOPIC OPEN',id,topicId); }
               await page.locator('#app button.back-link').first().click();
               await page.locator('#app button.back-link').first().click();
             }
