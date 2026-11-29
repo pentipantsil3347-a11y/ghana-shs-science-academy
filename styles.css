@@ -54,3 +54,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 @media(max-width:650px){.content{padding:18px 14px 45px}.hero{border-radius:18px;padding:25px 21px}.hero h1{font-size:31px}.hero p{font-size:14px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.subject{min-height:0;padding:16px}.subject p{min-height:0}.strand-heading{align-items:flex-start;flex-wrap:wrap;padding:13px}.strand-heading strong{flex:1 1 100%;order:2}.strand-heading .topic-count{order:1;margin-left:auto}.topic-row{align-items:flex-start}.topic-row .topic-open{font-size:0;padding:8px 10px}.topic-row .topic-open:after{content:"→";font-size:16px}.article{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Accessibility and navigation polish */
+.skip-link{position:fixed;z-index:1000;left:14px;top:10px;transform:translateY(-160%);padding:11px 15px;border-radius:10px;background:#fff;color:#17352d;border:2px solid #176b55;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+.skip-link:focus{transform:translateY(0)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #8dbb54;outline-offset:3px}
+.top .crumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.top .crumb{max-width:100%;font-size:11px}.header-tools .toolbtn{flex:0 0 auto}}
