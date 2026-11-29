@@ -1054,6 +1054,117 @@ if(currentSubject==='english'){
  };
  theoryItems=englishTheoryBank[number]||[];
 }
+if(currentSubject==='physics'){
+ const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const sets=[
+ [/^introduction to physics and measurement$/ ,[
+ ["Define Physics and explain four ways it is applied in everyday Ghanaian life.","Physics is the study of matter, energy, motion, forces and their interactions. It is applied in transport through vehicle motion and braking; in electricity through power generation and household circuits; in healthcare through imaging; and in construction through forces, materials and measurement."],
+ ["A learner measures a length three times as 12.1 cm, 12.3 cm and 12.2 cm. Calculate the mean and state one reason for repeating measurements.","Mean = (12.1 + 12.3 + 12.2)/3 = 12.2 cm. Repeating helps reveal random variation and gives a more reliable estimate than relying on a single reading."]
+ ]],
+ [/^careers in physics and its role in ghana s economy$/ ,[
+ ["Describe four careers in which Physics is important and explain the physics used in each.","An electrician applies current, voltage and circuit safety; a solar technician uses photovoltaic energy conversion; a radiographer uses X-ray and imaging principles; a civil engineer applies forces, pressure and material properties. Other valid examples include mechanics, telecommunications and medical physics."],
+ ["Explain how physics-based skills can support Ghana's economic development.","Physics supports reliable energy systems, safer buildings and transport, healthcare technology, mining, manufacturing, telecommunications and repair services. Skilled workers improve productivity, safety, maintenance and innovation."]
+ ]],
+ [/^mathematical tools for physics ratios indices and trigonometry$/ ,[
+ ["Explain how ratios, powers of ten and standard form help solve Physics problems.","Ratios compare quantities and support proportional reasoning; powers of ten express very large or small values compactly; standard form makes calculations and unit conversions easier. Keep units consistent and show steps to avoid scale errors."],
+ ["A right-angled triangle has an opposite side of 3 cm and a hypotenuse of 5 cm. Calculate sin θ and state when trigonometry is useful in Physics.","sin θ = opposite/hypotenuse = 3/5 = 0.6. Trigonometry resolves vectors into components and helps calculate heights, distances, slopes and directions."]
+ ]],
+ [/^physical quantities si base units and dimensional analysis$/ ,[
+ ["Name the seven SI base quantities and their units.","Length—metre (m); mass—kilogram (kg); time—second (s); electric current—ampere (A); thermodynamic temperature—kelvin (K); amount of substance—mole (mol); luminous intensity—candela (cd)."],
+ ["Explain dimensional analysis and use it to check the dimensions of speed and force.","Dimensional analysis checks whether both sides of an equation have compatible dimensions. Speed = distance/time has dimension LT⁻¹. Force = mass × acceleration has dimension M × LT⁻² = MLT⁻²."]
+ ]],
+ [/^measuring instruments readings and experimental errors$/ ,[
+ ["Compare accuracy, precision, resolution and zero error in measurement.","Accuracy is closeness to an accepted value; precision is closeness of repeated readings; resolution is the smallest change an instrument can show; zero error is a non-zero reading when the true input is zero. Check and correct zero error before measuring."],
+ ["Explain how to reduce parallax and random errors when measuring a small diameter.","View the scale at eye level and align the object correctly to reduce parallax. Take several readings at different positions, use a suitable instrument such as a micrometer screw gauge, and calculate a mean to reduce random variation."]
+ ]],
+ [/^scientific notation unit multipliers scalars and vectors$/ ,[
+ ["Distinguish scalars from vectors and give four examples of each.","A scalar has magnitude only, e.g. mass, time, distance and speed. A vector has magnitude and direction, e.g. displacement, velocity, acceleration and force. Direction must be included when adding or describing vector quantities."],
+ ["Convert 0.00072 m to standard form and explain the meaning of the prefix kilo.","0.00072 m = 7.2 × 10⁻⁴ m. Kilo means 10³ or one thousand, so 1 km = 1,000 m."]
+ ]],
+ [/^matter and its states$/ ,[
+ ["Compare solids, liquids and gases using particle arrangement, motion and shape/volume.","In solids, particles are closely packed and vibrate about fixed positions; solids have fixed shape and volume. In liquids, particles remain close but move past one another; liquids have fixed volume but take the container's shape. In gases, particles are far apart and move rapidly; gases have neither fixed shape nor volume."],
+ ["Explain melting, boiling, condensation and freezing in terms of energy transfer.","Melting and boiling absorb energy as particles overcome attractive forces; freezing and condensation release energy as particles lose energy and become more closely arranged. During a pure substance's change of state, temperature remains constant while latent heat is transferred."]
+ ]],
+ [/^kinematics describing motion$/ ,[
+ ["Distinguish distance, displacement, speed and velocity.","Distance is total path length and is scalar. Displacement is change in position in a stated direction and is vector. Speed is distance per time; velocity is displacement per time and includes direction."],
+ ["A vehicle starts from rest and reaches 20 m/s in 5 s. Calculate its average acceleration.","a = (v − u)/t = (20 − 0)/5 = 4 m/s². Acceleration is the rate of change of velocity."]
+ ]],
+ [/^dynamics forces and newton s laws$/ ,[
+ ["State Newton's three laws of motion and give a practical example of each.","First law: motion remains unchanged unless a resultant external force acts; a passenger lurches when a bus stops. Second law: resultant force equals rate of change of momentum, or F = ma for constant mass; pushing a trolley harder increases acceleration. Third law: interacting bodies exert equal and opposite forces on each other, e.g. a swimmer pushes water backwards and moves forwards."],
+ ["A 5 kg trolley accelerates at 2 m/s². Calculate the resultant force and explain what happens if the same force acts on a 10 kg trolley.","F = ma = 5 × 2 = 10 N. For a 10 kg trolley under the same force, a = F/m = 10/10 = 1 m/s², so the acceleration is halved."]
+ ]],
+ [/^heat and thermometry$/ ,[
+ ["Distinguish heat from temperature and explain how a thermometer measures temperature.","Temperature indicates the thermal state of a body and is related to average particle kinetic energy. Heat is energy transferred because of a temperature difference. A thermometer uses a property that changes predictably with temperature, such as liquid expansion or electrical resistance."],
+ ["Explain conduction, convection and radiation with one example of each.","Conduction transfers energy through particle interactions and, in metals, mobile electrons; e.g. a metal spoon warming. Convection transfers energy by bulk movement in fluids; e.g. circulating water. Radiation transfers energy by electromagnetic waves and can cross a vacuum; e.g. sunlight warming Earth."]
+ ]],
+ [/^waves mirrors and refraction$/ ,[
+ ["State the laws of reflection and explain refraction.","The incident ray, reflected ray and normal lie in the same plane; angle of incidence equals angle of reflection. Refraction is a change in direction when a wave enters a medium where its speed changes, except when it travels along the normal."],
+ ["A ray travels from air into glass. Explain why it bends towards the normal and state one use of refraction.","Light travels more slowly in glass than in air, so its direction changes towards the normal. Refraction is used in lenses in spectacles, cameras and microscopes."]
+ ]],
+ [/^electrostatics and electric charge$/ ,[
+ ["Explain how objects become electrically charged by friction and distinguish conductors from insulators.","Friction can transfer electrons between materials, leaving one positively charged and the other negatively charged. Conductors allow charges to move readily; insulators hold charges relatively fixed. Charge is conserved in the transfer."],
+ ["State the behaviour of like and unlike charges and explain the purpose of earthing.","Like charges repel and unlike charges attract. Earthing provides a conducting path between an object and Earth so excess charge can flow away or be supplied, helping prevent dangerous charge build-up."]
+ ]],
+ [/^magnetostatics and magnetic materials$/ ,[
+ ["Describe the magnetic field around a bar magnet and explain how field lines are interpreted.","Outside a bar magnet, field lines run from north to south; they form continuous loops and are closer together where the field is stronger. A compass aligns with the local field direction. Field lines do not cross."],
+ ["Compare magnetic and non-magnetic materials and explain how an electromagnet differs from a permanent magnet.","Ferromagnetic materials such as iron, cobalt and nickel are strongly attracted to magnets and can be magnetised. An electromagnet produces a magnetic field from electric current in a coil, often strengthened by a soft-iron core; it can be switched or varied, unlike a permanent magnet."]
+ ]],
+ [/^analogue electronics and transducers$/ ,[
+ ["Explain what a transducer is and give three examples of input transducers.","A transducer converts a physical quantity or energy form into another, often an electrical signal. Examples include a microphone converting sound to an electrical signal, an LDR responding to light, and a thermistor responding to temperature."],
+ ["Describe how a diode and a transistor are used in analogue electronic circuits.","A diode allows current mainly in one direction and can rectify alternating current. A transistor can amplify a small input signal or act as an electronic switch. Their operation depends on correct biasing and circuit connections."]
+ ]],
+ [/^atomic physics and atomic models$/ ,[
+ ["Describe the structure of an atom in terms of protons, neutrons and electrons.","An atom has a small, dense nucleus containing positively charged protons and neutral neutrons. Negatively charged electrons occupy regions around the nucleus. In a neutral atom, proton and electron numbers are equal."],
+ ["An atom has atomic number 13 and mass number 27. Calculate its numbers of protons, electrons and neutrons if it is neutral.","Protons = 13; electrons = 13 because it is neutral; neutrons = 27 − 13 = 14. Atomic number identifies the proton number; mass number is protons plus neutrons."]
+ ]],
+ [/^nuclear physics and radioactivity$/ ,[
+ ["Compare alpha, beta and gamma radiation in terms of nature, charge and penetrating ability.","Alpha is a helium nucleus, charge +2, strongly ionising and weakly penetrating; beta is a fast electron or positron, charge −1 or +1, moderately penetrating; gamma is electromagnetic radiation, no charge, weakly ionising and highly penetrating. Shielding depends on radiation type."],
+ ["A radioactive sample has a half-life of 4 hours. What fraction remains after 12 hours? Explain.","12 hours is three half-lives. Remaining fraction = (1/2)³ = 1/8. Each half-life halves the number of undecayed nuclei or activity."]
+ ]],
+ [/^work energy power and efficiency$/ ,[
+ ["Define work, energy, power and efficiency and give their SI units.","Work is energy transferred when a force causes displacement, measured in joules (J). Energy is the capacity to do work, also measured in joules. Power is the rate of energy transfer or work done, measured in watts (W). Efficiency is useful output energy divided by total input energy, often expressed as a percentage."],
+ ["A machine receives 500 J and delivers 350 J of useful energy. Calculate its efficiency and state why it is less than 100%.","Efficiency = (350/500) × 100% = 70%. Some input energy is dissipated to the surroundings, for example as heat or sound, or used to overcome friction."]
+ ]],
+ [/^electric circuits current voltage and resistance$/ ,[
+ ["Define current, potential difference and resistance and state their SI units.","Current is rate of flow of charge, measured in amperes (A). Potential difference is energy transferred per unit charge, measured in volts (V). Resistance is opposition to current, measured in ohms (Ω)."],
+ ["A 12 V battery is connected to a 6 Ω resistor. Calculate current and power.","I = V/R = 12/6 = 2 A. Power P = VI = 12 × 2 = 24 W."]
+ ]],
+ [/^density and practical measurement$/ ,[
+ ["Define density and describe how to find the density of an irregular solid.","Density is mass per unit volume, ρ = m/V. Measure mass using a balance. Find volume by water displacement in a measuring cylinder: volume of object = final reading − initial reading. Divide mass by volume and use consistent units."],
+ ["A sample has mass 156 g and volume 20 cm³. Calculate its density and give the unit.","ρ = 156/20 = 7.8 g cm⁻³. The unit is mass per unit volume."]
+ ]],
+ [/^density pressure and the behaviour of fluids$/ ,[
+ ["Define pressure and derive the expression for pressure due to a liquid column.","Pressure is normal force per unit area, P = F/A. For a liquid column, force is its weight ρVg; with V = Ah, P = ρAhg/A = ρgh. This is gauge pressure due to the liquid."],
+ ["State Archimedes' principle and explain why a steel ship can float.","An immersed body experiences an upthrust equal to the weight of fluid displaced. A hollow ship displaces a large volume of water; when the upthrust balances the ship's weight, it floats even though steel itself is denser than water."]
+ ]],
+ [/^motion graphs acceleration and equations of motion$/ ,[
+ ["Explain the meaning of the gradient and area under a velocity-time graph.","The gradient gives acceleration because it is change in velocity divided by time. The signed area under the graph gives displacement. A horizontal line represents constant velocity; a line sloping upward represents positive acceleration."],
+ ["A body accelerates uniformly from 2 m/s to 14 m/s in 4 s. Calculate acceleration and displacement during this interval.","a = (14 − 2)/4 = 3 m/s². For uniform acceleration, displacement = average velocity × time = [(2 + 14)/2] × 4 = 32 m."]
+ ]],
+ [/^newton s laws momentum and conservation$/ ,[
+ ["Define momentum and impulse and state the law of conservation of momentum.","Momentum p = mv. Impulse is force multiplied by time and equals change in momentum. In an isolated system with no resultant external force, total momentum remains constant."],
+ ["A 2 kg trolley moving at 3 m/s collides with a stationary 1 kg trolley and they move together. Calculate their common velocity.","Initial momentum = 2 × 3 + 1 × 0 = 6 kg m/s. Combined mass = 3 kg. Common velocity = 6/3 = 2 m/s, assuming no external resultant force."]
+ ]],
+ [/^heat capacity latent heat and transfer of thermal energy$/ ,[
+ ["Define specific heat capacity and specific latent heat, giving their equations.","Specific heat capacity c is energy required to raise 1 kg by 1 K: Q = mcΔT. Specific latent heat L is energy required to change the state of 1 kg without temperature change: Q = mL."],
+ ["Calculate the energy needed to heat 0.5 kg of water by 20°C if c = 4,200 J kg⁻¹ °C⁻¹.","Q = mcΔT = 0.5 × 4,200 × 20 = 42,000 J. The temperature change is 20°C, equivalent in size to 20 K."]
+ ]],
+ [/^wave properties sound and light$/ ,[
+ ["Define amplitude, wavelength, frequency, period and wave speed.","Amplitude is maximum displacement from equilibrium; wavelength is distance between successive points in phase; frequency is cycles per second; period is time per cycle; wave speed is distance travelled per second. T = 1/f and v = fλ."],
+ ["A sound wave has frequency 500 Hz and wavelength 0.68 m. Calculate its speed and explain why sound cannot travel through a vacuum.","v = fλ = 500 × 0.68 = 340 m/s. Sound is a mechanical wave and requires particles in a medium to transmit vibrations; a vacuum has no particles to carry it."]
+ ]],
+ [/^magnetic fields electromagnetism and electromagnetic induction$/ ,[
+ ["Explain how an electromagnet is made and state two ways to increase its strength.","An electromagnet is made by passing current through a coil of insulated wire, often wound around a soft-iron core. Increase strength by increasing current or number of turns; a suitable soft-iron core also concentrates the field."],
+ ["Describe electromagnetic induction and state two factors that affect the induced voltage.","A changing magnetic flux through a conductor or coil induces an electromotive force. A faster change in flux and a greater number of coil turns increase the induced voltage; stronger magnetic fields can also increase it."]
+ ]],
+ [/^analogue electronics diodes transistors and simple circuits$/ ,[
+ ["Explain the function of a diode and a transistor in a simple electronic circuit.","A diode conducts readily in forward bias and blocks strongly in reverse bias, so it can rectify current. A transistor controls a larger current using a smaller input and can act as a switch or amplifier."],
+ ["Describe how a potential divider can provide a variable output voltage.","Two or more resistors in series share the supply voltage. The output taken across one resistor depends on the resistance ratio. A variable resistor or sensor such as an LDR can change the division and therefore the output voltage."]
+ ]]
+ ];
+ const match=sets.find(x=>x[0].test(title));
+ if(match)theoryItems=match[1];
+}
 if(currentSubject==='chemistry'){
  const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
  const chemistryTheoryBank=[
