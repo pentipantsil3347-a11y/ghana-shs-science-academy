@@ -88,7 +88,7 @@ const chemistryQuiz=[
 {"q":"A wave has frequency 5 Hz and wavelength 2 m. Its speed is:","o":["2.5 m/s","7 m/s","10 m/s","25 m/s"],"a":2,"w":"Wave speed v = fλ = 5 × 2 = 10 m/s."}
 ,{"q":"Oxidation can be described as:","o":["Gain of electrons","Loss of electrons","Gain of neutrons","Loss of protons"],"a":1,"w":"Oxidation is loss of electrons; reduction is gain of electrons."},{"q":"In an electrolytic cell, positive ions move towards the:","o":["Anode","Cathode","Power switch","Salt bridge only"],"a":1,"w":"The negative cathode attracts positive ions."},{"q":"Which change usually increases reaction rate?","o":["Lowering temperature","Reducing surface area","Increasing concentration","Removing all reactants"],"a":2,"w":"Higher concentration usually increases collision frequency."},{"q":"A catalyst increases reaction rate mainly by:","o":["Increasing product mass","Lowering activation energy through an alternative pathway","Being used up as a reactant","Stopping particle collisions"],"a":1,"w":"A catalyst provides an alternative pathway with lower activation energy."}];
 let currentSubject="biology";
-let page="home",year="SHS 1",active="meaning",answers={},marked=false;let selectedTopicMarkup="",selectedTopicTitle="",selectedTopicStrand="",selectedTopicSub="";const app=document.getElementById("app");
+let page="home",year="SHS 1",active="meaning",answers={},marked=false;let selectedTopicMarkup="",selectedTopicTitle="",selectedTopicStrand="",selectedTopicSub="",selectedTopicTab="notes";const app=document.getElementById("app");
 function setPage(p){page=p;document.querySelectorAll(".nav button").forEach(b=>{const on=b.dataset.page===p;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});render()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
 function years(){return '<div class="yearrow" aria-label="Class availability"><span class="yearbtn active" aria-current="true">SHS 1 · Current focus</span><span class="yearbtn year-locked" aria-disabled="true">SHS 2 · Locked</span><span class="yearbtn year-locked" aria-disabled="true">SHS 3 · Locked</span></div>'}
@@ -481,22 +481,24 @@ return curriculumTopicListPage(id,name,ss,groups,lead);
 
 function openTextbookTopic(id){
 const target=document.getElementById(id);
-if(!target){
-const notice=document.querySelector('.curriculum-outline');
-if(notice){notice.insertAdjacentHTML('beforeend','<p class="callout" role="status">This topic chapter is being prepared. Please choose another available topic.</p>');}
-return;
-}
-const group=target.closest('.strand-group');
-const sub=target.closest('.strand-topic-group');
+if(!target){const notice=document.querySelector('.curriculum-outline');if(notice)notice.insertAdjacentHTML('beforeend','<p class="callout" role="status">This topic chapter is being prepared. Please choose another available topic.</p>');return;}
+const group=target.closest('.strand-group'),sub=target.closest('.strand-topic-group');
 selectedTopicTitle=target.querySelector('h2')?.textContent||id;
 selectedTopicMarkup=target.innerHTML;
 selectedTopicStrand=group?.querySelector('.strand-heading')?.textContent||'Curriculum strand';
 selectedTopicSub=sub?.querySelector('.subtopic-label')?.textContent||'Topic';
-setPage('topic');
-window.scrollTo({top:0,behavior:'smooth'});
+selectedTopicTab='notes';setPage('topic');window.scrollTo({top:0,behavior:'smooth'});
 }
+function topicQuizQuestions(){return currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;}
+function topicTabButton(key,label){return '<button type="button" class="topic-tab '+(selectedTopicTab===key?'active':'')+'" role="tab" aria-selected="'+(selectedTopicTab===key?'true':'false')+'" onclick="selectedTopicTab=\\''+key+'\\';render()">'+label+'</button>';}
 function topicReaderPage(){
-return '<button class="back-link" onclick="setPage(&quot;lessons&quot;)">← Back to topics</button><div class="textbook-heading"><div><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h1>'+selectedTopicTitle+'</h1><p>'+selectedTopicStrand+' · '+selectedTopicSub+'</p></div></div><article class="article topic-reader">'+selectedTopicMarkup+'</article><button class="back-link" onclick="setPage(&quot;lessons&quot;)">← Return to topic list</button>';
+const alignment=(selectedTopicMarkup.match(/<div class="alignment-panel">[\\s\\S]*?<\\/div>/)||[])[0]||'';
+const quickNotes=(selectedTopicMarkup.match(/<div class="expanded-notes">[\\s\\S]*?<\\/div>/)||[])[0]||'';
+const notes=alignment+quickNotes+(alignment||quickNotes?'':'<p class="muted">Study the key explanations and examples in the Theory tab. Topic-specific summary notes are being prepared.</p>');
+const questions=topicQuizQuestions(),items=questions.slice(0,10);
+const mcq='<div class="topic-mcq-intro"><h2>Multiple-choice questions (MCQ)</h2><p>Subject revision questions for '+subjectDisplayName()+'. They may cover other topics as well.</p></div>'+items.map((q,i)=>'<div class="quiz"><b>'+(i+1)+'. '+q.q+'</b>'+q.o.map((o,j)=>'<button class="option '+(answers[i]===j?'selected':'')+'" onclick="answers['+i+']='+j+';marked=false;render()">'+String.fromCharCode(65+j)+'. '+o+'</button>').join('')+(marked?'<div class="feedback">'+(answers[i]===q.a?'Correct. ':'Not quite. Correct answer: '+q.o[q.a]+'. ')+q.w+'</div>':'')+'</div>').join('')+'<button class="btn" onclick="if(Object.keys(answers).length<'+items.length+'){alert(\\'Please answer every question first.\\')}else{marked=true;render()}">Mark answers</button> <button class="yearbtn" onclick="answers={};marked=false;render()">Try again</button>'+(marked?'<h3>Score: '+items.filter((q,i)=>answers[i]===q.a).length+' / '+items.length+'</h3>':'');
+const panels={notes:'<div class="topic-tab-panel">'+notes+'</div>',objectives:'<div class="topic-tab-panel">'+(alignment||'<h2>Learning objectives</h2><p class="muted">Official learning outcomes for this topic are being mapped and will appear here when verified against NaCCA.</p>')+'</div>',mcq:'<div class="topic-tab-panel">'+mcq+'</div>',theory:'<div class="topic-tab-panel"><article class="article topic-theory">'+selectedTopicMarkup+'</article></div>'};
+return '<button class="back-link" onclick="setPage(\\'lessons\\')">← Back to topics</button><div class="textbook-heading"><div><span class="tag">'+subjectDisplayName().toUpperCase()+' · '+year+'</span><h1>'+selectedTopicTitle+'</h1><p>'+selectedTopicStrand+' · '+selectedTopicSub+'</p></div></div><nav class="topic-tabs" role="tablist" aria-label="Lesson sections">'+topicTabButton('notes','Notes')+topicTabButton('objectives','Objectives')+topicTabButton('mcq','Questions (MCQ)')+topicTabButton('theory','Theory')+'</nav>'+panels[selectedTopicTab]+'<button class="back-link" onclick="setPage(\\'lessons\\')">← Return to topic list</button>';
 }
 function curriculumTopicListPage(id,name,sections,groups,lead){
 const byStrand=new Map();
