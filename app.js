@@ -499,7 +499,7 @@ selectedTopicTab='notes';setPage('topic');window.scrollTo({top:0,behavior:'smoot
 }
 function topicQuizQuestions(){
 if(currentSubject==='biology'){
-const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'');
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
 const biologyTopicQuestions=[
 {match:/^biology and its importance in everyday life$/,questions:[
 {q:"What is Biology?",o:["The scientific study of living things","The study of rocks and minerals","The study of weather only","The study of numbers"],a:0,w:"Biology is the scientific study of life and living organisms."},
