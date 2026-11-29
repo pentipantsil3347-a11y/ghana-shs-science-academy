@@ -214,6 +214,7 @@ jobs:
                 const topicId = await row.getAttribute('data-topic-id');
                 await row.click();
                 await page.locator('.topic-reader').waitFor({state:'visible',timeout:3000});
+                if (index === 0) console.log('ASSESSMENT DEBUG',id,JSON.stringify(await page.evaluate(()=>({subject:currentSubject,title:selectedTopicTitle,questionCount:topicQuizQuestions().length,firstQuestion:topicQuizQuestions()[0]?.q||null}))));
                 await page.locator('.topic-tabs button[data-tab="objectives"]').click();
                 const mcqs = await page.locator('.topic-tab-panel .quiz').count();
                 await page.locator('.topic-tabs button[data-tab="theory"]').click();
