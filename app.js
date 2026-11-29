@@ -498,6 +498,38 @@ selectedTopicSub=sub?.querySelector('.subtopic-label')?.textContent||'Topic';
 selectedTopicTab='notes';setPage('topic');window.scrollTo({top:0,behavior:'smooth'});
 }
 function topicQuizQuestions(){
+if(currentSubject==='biology'){
+const title=selectedTopicTitle.toLowerCase().replace(/^[0-9]+[.]\\s*/,'');
+const biologyTopicQuestions=[
+{match:/^meaning of biology$/,questions:[
+{q:"What is Biology?",o:["The scientific study of living things","The study of rocks and minerals","The study of weather only","The study of numbers"],a:0,w:"Biology is the scientific study of life and living organisms."},
+{q:"The Greek word bios means ____.",o:["Study","Life","Earth","Change"],a:1,w:"Bios means life, while logos means study or knowledge."},
+{q:"Which person is most directly described as a biologist?",o:["A person who studies living organisms","A person who designs buildings","A person who studies planets only","A person who repairs machines"],a:0,w:"A biologist investigates living things and their life processes."}
+]},
+{match:/^characteristics of living things$/,questions:[
+{q:"Which life process releases energy from food inside cells?",o:["Excretion","Respiration","Reproduction","Sensitivity"],a:1,w:"Respiration releases usable energy from food in living cells."},
+{q:"A plant shoot bends towards light. Which characteristic does this demonstrate?",o:["Sensitivity","Excretion","Reproduction","Nutrition only"],a:0,w:"The shoot responds to a stimulus (light), showing sensitivity."},
+{q:"Which statement correctly describes growth?",o:["A temporary increase in water only","A permanent increase in size and dry mass","Removal of metabolic waste","Production of offspring"],a:1,w:"Biological growth is a permanent increase in size and dry mass."}
+]},
+{match:/^branches of biology$/,questions:[
+{q:"Which branch of Biology focuses on plants?",o:["Zoology","Botany","Genetics","Anatomy"],a:1,w:"Botany is the study of plants."},
+{q:"The study of relationships between organisms and their environment is called ____.",o:["Ecology","Physiology","Zoology","Microbiology"],a:0,w:"Ecology examines interactions among organisms and their surroundings."},
+{q:"Which branch studies inheritance and variation?",o:["Anatomy","Genetics","Botany","Microbiology"],a:1,w:"Genetics investigates heredity and variation in organisms."}
+]},
+{match:/^importance of biology in everyday life$/,questions:[
+{q:"Which is a direct agricultural application of Biology?",o:["Improving crop production and controlling pests","Measuring the distance to the Moon","Designing road signs","Predicting exchange rates"],a:0,w:"Biological knowledge supports crop improvement, animal care and pest management."},
+{q:"Understanding vaccination and disease prevention is an application of Biology in ____.",o:["Transport","Health","Architecture","Astronomy"],a:1,w:"Biology helps explain disease, immunity, hygiene and prevention."},
+{q:"Why is Biology useful in environmental conservation?",o:["It explains how organisms interact with their environment","It replaces the need to study habitats","It prevents all natural disasters","It deals only with machines"],a:0,w:"Biology helps people understand ecosystems and protect living things and habitats."}
+]},
+{match:/^the scientific method$/,questions:[
+{q:"What should a scientist do after making an observation and asking a question?",o:["Suggest a testable hypothesis","Choose a conclusion without evidence","Change every variable at once","Ignore the results"],a:0,w:"A hypothesis is a possible explanation that can be tested."},
+{q:"Why should important conditions be kept the same in a fair test?",o:["To make the investigation longer","To help identify the effect of the factor being tested","To avoid recording results","To guarantee the preferred result"],a:1,w:"Controlling other conditions helps make the test fair and the results meaningful."},
+{q:"A scientific conclusion should be based mainly on ____.",o:["Personal preference","Evidence collected during the investigation","A guess made before testing","The most popular opinion"],a:1,w:"A sound conclusion interprets the evidence gathered and analysed."}
+]}
+];
+const authored=biologyTopicQuestions.find(x=>x.match.test(title));
+if(authored)return authored.questions;
+}
 const bank=currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
 const terms=(selectedTopicTitle+' '+selectedTopicSub).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\\s+/).filter(w=>w.length>2&&!stop.has(w));
