@@ -823,6 +823,143 @@ const sets=[
 const match=sets.find(x=>x[0].test(title));
 if(match)return match[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
 }
+if(currentSubject==='physics'){
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const sets=[
+[/^introduction to physics and measurement$/ ,[
+["Physics mainly studies ____.",["Matter, energy and their interactions","Living organisms only","The history of languages","Only the planets"],0,"Physics studies matter, energy, motion, forces and the laws connecting them."],
+["Which is an SI base unit?",["Newton","Joule","Metre","Watt"],2,"The metre (m) is the SI base unit for length."],
+["A runner covers 400 m in 80 s. What is the average speed?",["2 m/s","5 m/s","80 m/s","480 m/s"],1,"Average speed = distance/time = 400/80 = 5 m/s."]
+]],
+[/^careers in physics and its role in ghana s economy$/ ,[
+["Which physics application is central to a solar photovoltaic technician's work?",["Converting light energy into electrical energy","Classifying plants","Measuring rainfall only","Making medicines"],0,"Photovoltaic cells convert light energy into electrical energy."],
+["A radiographer applies physics mainly when using ____.",["X-rays and imaging equipment","Soil testing tools","Agricultural pesticides","Sounding musical instruments"],0,"Radiography uses ionising radiation and imaging principles."],
+["Why is measurement important in electrical installation?",["It helps ensure correct ratings and safe connections","It makes wires heavier","It removes the need for insulation","It changes the laws of electricity"],0,"Correct measurements and ratings reduce faults and electrical hazards."]
+]],
+[/^mathematical tools for physics ratios indices and trigonometry$/ ,[
+["For a right-angled triangle, sin θ equals ____.",["Adjacent/hypotenuse","Opposite/hypotenuse","Opposite/adjacent","Hypotenuse/opposite"],1,"Sine is opposite divided by hypotenuse."],
+["What is 10⁻³ expressed as a decimal?",["0.001","0.01","0.1","1000"],0,"A negative index means reciprocal: 10⁻³ = 1/1000 = 0.001."],
+["A quantity doubles from 4 to 8. The ratio of new to original value is ____.",["1:2","2:1","4:1","8:1"],1,"The ratio 8:4 simplifies to 2:1."]
+]],
+[/^physical quantities si base units and dimensional analysis$/ ,[
+["The SI base unit of electric current is the ____.",["Volt","Ampere","Ohm","Coulomb"],1,"Electric current is measured in amperes (A)."],
+["Which is a derived SI unit?",["Kilogram","Second","Metre","Newton"],3,"The newton is derived from kg m s⁻²."],
+["The dimensions of speed are ____.",["LT⁻¹","LT⁻²","MLT⁻²","ML⁻³"],0,"Speed = distance/time, so its dimension is length per time."]
+]],
+[/^measuring instruments readings and experimental errors$/ ,[
+["Which instrument is suitable for measuring the diameter of a thin wire?",["Metre rule","Micrometer screw gauge","Stopwatch","Thermometer"],1,"A micrometer screw gauge measures small diameters accurately."],
+["Viewing a scale from an angle may cause ____ error.",["Random","Parallax","Zero","Calibration"],1,"Parallax error results from viewing a scale away from eye level."],
+["Why are repeated measurements useful?",["They remove every error","They help identify variation and calculate a mean","They guarantee the expected result","They change the instrument's range"],1,"Repeats help reveal random variation and improve reliability of an average."]
+]],
+[/^scientific notation unit multipliers scalars and vectors$/ ,[
+["0.00045 in scientific notation is ____.",["4.5 × 10⁻⁴","4.5 × 10⁴","45 × 10⁻³","0.45 × 10⁻⁴"],0,"Move the decimal four places to the right: 4.5 × 10⁻⁴."],
+["Which quantity is a vector?",["Distance","Speed","Mass","Displacement"],3,"Displacement has magnitude and direction."],
+["The prefix kilo represents ____.",["10⁻³","10⁻²","10³","10⁶"],2,"Kilo means one thousand, or 10³."]
+]],
+[/^matter and its states$/ ,[
+["In which state do particles usually have the greatest freedom of movement?",["Solid","Liquid","Gas","All are fixed"],2,"Gas particles move freely and spread to fill their container."],
+["Melting is the change from ____.",["Liquid to gas","Solid to liquid","Gas to liquid","Liquid to solid"],1,"Melting occurs when a solid changes into a liquid."],
+["Diffusion is generally fastest in gases because particles ____.",["Are fixed in place","Move rapidly and are far apart","Have no kinetic energy","Cannot collide"],1,"Gas particles move rapidly and have large spaces between them."]
+]],
+[/^kinematics describing motion$/ ,[
+["Speed is defined as ____.",["Displacement per unit time","Distance travelled per unit time","Change in velocity per unit time","Force per unit mass"],1,"Average speed = total distance divided by total time."],
+["Acceleration is the rate of change of ____.",["Distance","Mass","Velocity","Energy"],2,"Acceleration is change in velocity divided by time."],
+["The gradient of a velocity-time graph gives ____.",["Distance","Acceleration","Momentum","Power"],1,"The gradient is change in velocity per unit time."]
+]],
+[/^dynamics forces and newton s laws$/ ,[
+["Newton's second law for constant mass is expressed as ____.",["F = ma","P = IV","W = mg","V = IR"],0,"Resultant force equals mass multiplied by acceleration."],
+["The tendency of an object to resist a change in its motion is ____.",["Impulse","Inertia","Pressure","Power"],1,"Inertia is resistance to a change in state of motion."],
+["Action and reaction forces act on ____.",["The same object","Different interacting objects","Only stationary objects","No objects"],1,"Newton's third-law force pair acts on two different bodies."]
+]],
+[/^heat and thermometry$/ ,[
+["Temperature is related to the average ____ of particles.",["Random kinetic energy","Potential energy only","Mass","Electrical charge"],0,"Temperature is related to the average random kinetic energy of particles."],
+["Which instrument measures temperature?",["Ammeter","Thermometer","Voltmeter","Barometer"],1,"A thermometer measures temperature."],
+["Heat naturally transfers from ____.",["Colder to hotter regions","Hotter to colder regions","Lower mass to higher mass","Vacuum to matter only"],1,"Thermal energy flows spontaneously from higher to lower temperature."]
+]],
+[/^waves mirrors and refraction$/ ,[
+["Frequency is the number of complete oscillations per ____.",["Minute only","Second","Metre","Kilogram"],1,"Frequency is measured in hertz, or cycles per second."],
+["The law of reflection states that the angle of incidence is ____ the angle of reflection.",["Greater than","Equal to","Less than","Unrelated to"],1,"For reflection at a plane surface, i = r."],
+["Light entering glass from air obliquely usually bends ____ the normal.",["Towards","Away from","Along","Back along"],0,"Light slows on entering glass and bends towards the normal."]
+]],
+[/^electrostatics and electric charge$/ ,[
+["Like electric charges ____.",["Attract","Repel","Always disappear","Have no interaction"],1,"Like charges repel; unlike charges attract."],
+["A material that allows electric charges to move easily is a ____.",["Conductor","Insulator","Vacuum","Semiconductor only"],0,"Conductors contain mobile charge carriers."],
+["Earthing a charged conductor provides a path for charge to flow to or from the ____.",["Ground","Sun","Magnet","Lens"],0,"Earthing connects a conductor to the Earth, allowing charge transfer."]
+]],
+[/^magnetostatics and magnetic materials$/ ,[
+["Outside a bar magnet, magnetic field lines are conventionally drawn from ____.",["South to north","North to south","East to west","Random directions"],1,"The conventional direction outside a magnet is north to south."],
+["Which material is strongly attracted to a magnet?",["Wood","Copper","Iron","Glass"],2,"Iron is ferromagnetic and is strongly attracted to magnets."],
+["The region around a magnet where magnetic force can be detected is its ____.",["Electric circuit","Magnetic field","Nuclear field","Sound wave"],1,"A magnetic field is the region in which magnetic forces act."]
+]],
+[/^analogue electronics and transducers$/ ,[
+["A diode is mainly used to ____.",["Allow current mainly in one direction","Store mechanical energy","Measure mass","Increase resistance with heat only"],0,"A diode conducts readily in forward bias and blocks strongly in reverse bias."],
+["An LDR changes its resistance mainly with ____.",["Light intensity","Sound frequency","Mass","Pressure"],0,"An LDR's resistance generally decreases as light intensity increases."],
+["A transducer converts ____.",["One form of energy or signal into another","A solid into a liquid only","Mass into weight","An atom into an element"],0,"A transducer converts a physical quantity or energy form into a usable signal."]
+]],
+[/^atomic physics and atomic models$/ ,[
+["The atomic number of an element equals its number of ____.",["Neutrons","Protons","Nucleons","Electron shells"],1,"Atomic number is the number of protons in the nucleus."],
+["Which particles are found in the nucleus of an ordinary atom?",["Protons and neutrons","Electrons only","Neutrons and electrons","Photons only"],0,"The nucleus contains protons and neutrons; electrons occupy surrounding regions."],
+["A neutral atom has atomic number 8. How many electrons does it have?",["4","8","16","Cannot be determined"],1,"A neutral atom has equal numbers of protons and electrons."]
+]],
+[/^nuclear physics and radioactivity$/ ,[
+["An alpha particle consists of ____.",["One electron","Two protons and two neutrons","One proton only","A photon"],1,"An alpha particle is a helium nucleus."],
+["Half-life is the time taken for ____.",["All nuclei to decay","Half the radioactive nuclei to decay","The sample to double","The temperature to halve"],1,"Half-life is the time for the number of undecayed nuclei or activity to fall to half."],
+["A sample has a half-life of 3 days. What fraction remains after 6 days?",["1/2","1/4","1/8","All"],1,"Two half-lives pass, leaving (1/2)² = 1/4."]
+]],
+[/^work energy power and efficiency$/ ,[
+["Work done by a constant force parallel to displacement is ____.",["Force × displacement","Mass × acceleration","Power × force","Energy ÷ distance"],0,"Work = force multiplied by displacement in the force direction."],
+["Power is the rate of ____.",["Doing work or transferring energy","Changing mass","Increasing distance only","Producing force"],0,"Power is work done or energy transferred per unit time."],
+["Efficiency is the ratio of useful output energy to ____.",["Total input energy","Mass","Time only","Force"],0,"Efficiency = useful output/input × 100%."]
+]],
+[/^electric circuits current voltage and resistance$/ ,[
+["Ohm's law is expressed as ____ for a conductor at constant temperature.",["V = IR","F = ma","P = F/A","Q = mcΔT"],0,"Potential difference equals current multiplied by resistance."],
+["In a simple series circuit, the current is ____ through each component.",["Different","The same","Always zero","Equal to resistance"],1,"There is one path, so the same current flows through every component."],
+["A 12 V supply is connected across a 6 Ω resistor. The current is ____.",["0.5 A","2 A","6 A","72 A"],1,"I = V/R = 12/6 = 2 A."]
+]],
+[/^density and practical measurement$/ ,[
+["Density is calculated using ____.",["Mass ÷ volume","Volume ÷ mass","Force ÷ area","Distance ÷ time"],0,"Density ρ = m/V."],
+["A block has mass 156 g and volume 20 cm³. Its density is ____.",["0.128 g/cm³","7.8 g/cm³","176 g/cm³","3,120 g/cm³"],1,"Density = 156/20 = 7.8 g/cm³."],
+["Which reading should be taken at eye level to reduce parallax error?",["Liquid meniscus","Object colour","Room temperature","Mass of air"],0,"Read a measuring cylinder's meniscus at eye level."]
+]],
+[/^density pressure and the behaviour of fluids$/ ,[
+["Pressure is defined as ____.",["Force per unit area","Mass per unit volume","Energy per unit time","Distance per unit time"],0,"Pressure P = F/A."],
+["Liquid pressure increases with depth because ____.",["More liquid lies above the point","The liquid loses all mass","Gravity becomes zero","The container gets wider"],0,"Hydrostatic pressure increases with depth: P = ρgh."],
+["The upthrust on an immersed object equals the ____ of fluid displaced.",["Mass","Weight","Volume","Density"],1,"Archimedes' principle states that upthrust equals the weight of displaced fluid."]
+]],
+[/^motion graphs acceleration and equations of motion$/ ,[
+["The gradient of a displacement-time graph gives ____.",["Acceleration","Velocity","Force","Power"],1,"Gradient of displacement-time graph is velocity."],
+["The area under a velocity-time graph represents ____.",["Acceleration","Displacement","Force","Mass"],1,"The signed area under a velocity-time graph is displacement."],
+["A cyclist changes velocity from 4 m/s to 10 m/s in 3 s. Acceleration is ____.",["2 m/s²","3 m/s²","6 m/s²","14 m/s²"],0,"a = (10 − 4)/3 = 2 m/s²."]
+]],
+[/^newton s laws momentum and conservation$/ ,[
+["Momentum is the product of ____.",["Mass and velocity","Mass and acceleration","Force and area","Power and time"],0,"Momentum p = mv."],
+["Impulse equals the change in ____.",["Density","Momentum","Temperature","Resistance"],1,"Impulse = force × time interval = change in momentum."],
+["In an isolated system, total momentum before a collision is ____ total momentum after.",["Greater than","Less than","Equal to","Unrelated to"],2,"Momentum is conserved when there is no resultant external force."]
+]],
+[/^heat capacity latent heat and transfer of thermal energy$/ ,[
+["The equation for thermal energy change without change of state is ____.",["Q = mcΔT","Q = mL","V = IR","p = mv"],0,"Q = mcΔT, where c is specific heat capacity."],
+["During melting, a pure substance at its melting point usually ____.",["Increases temperature continuously","Changes state at constant temperature","Loses all its mass","Stops absorbing energy"],1,"Energy is used to change state as latent heat while temperature stays constant."],
+["Which method of heat transfer can occur through a vacuum?",["Conduction","Convection","Radiation","All three"],2,"Radiation transfers energy by electromagnetic waves and does not require a medium."]
+]],
+[/^wave properties sound and light$/ ,[
+["Wave speed is calculated using ____.",["Frequency × wavelength","Frequency ÷ wavelength","Amplitude × time","Wavelength ÷ amplitude"],0,"Wave speed v = fλ."],
+["Sound in air is mainly a ____ wave.",["Transverse","Longitudinal","Electromagnetic","Stationary only"],1,"Sound travels through air as longitudinal compressions and rarefactions."],
+["Light can travel through a vacuum because it is ____.",["A mechanical wave","An electromagnetic wave","A sound wave","A water wave"],1,"Electromagnetic waves do not require a material medium."]
+]],
+[/^magnetic fields electromagnetism and electromagnetic induction$/ ,[
+["An electromagnet becomes stronger when the coil has ____.",["More turns and greater current","Fewer turns and no current","A wooden core only","No magnetic field"],0,"Increasing current or number of turns strengthens the magnetic field."],
+["Electromagnetic induction occurs when the magnetic flux through a circuit ____.",["Changes","Remains unchanged","Becomes zero forever","Is replaced by sound"],0,"A changing magnetic flux induces an electromotive force."],
+["Which device commonly uses electromagnetic induction?",["Transformer","Thermometer","Micrometer","Simple glass lens"],0,"Transformers operate by mutual electromagnetic induction."]
+]],
+[/^analogue electronics diodes transistors and simple circuits$/ ,[
+["A transistor can be used as an electronic ____.",["Switch or amplifier","Thermometer only","Magnetic compass","Measuring cylinder"],0,"Transistors can switch or amplify electrical signals."],
+["A forward-biased diode ideally ____.",["Conducts current","Blocks all current","Stores mechanical energy","Measures resistance"],0,"A forward-biased diode allows current to pass readily."],
+["A simple potential divider uses resistors connected ____.",["In series across a supply","Only in parallel with no supply","To a magnet","Without a circuit"],0,"Series resistors divide the supply voltage between them."]
+]]
+];
+const hit=sets.find(x=>x[0].test(title));
+if(hit)return hit[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
+}
 const bank=currentSubject==='biology'?[]:currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
 const terms=(selectedTopicTitle+' '+selectedTopicSub).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
