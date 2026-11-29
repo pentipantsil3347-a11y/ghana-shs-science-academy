@@ -302,3 +302,10 @@ These changes improve navigation and release visibility. They do **not** certify
 - Added two structured **Theory** questions with model answers and self-check guidance for each of those five Core PEH chapters.
 - The assessments remain inside each topic's Objectives and Theory tabs; no separate practice or quiz destination is required.
 - This is a targeted improvement to Core PEH assessment coverage, not a declaration that all nine SHS 1 textbooks are complete. The remaining subjects still require a topic-by-topic audit of NaCCA learning indicators, notes, diagrams, practical work, MCQs and written-response questions, followed by subject-teacher review.
+
+## SHS 1 Biology objective assessment update — 29 November 2026
+
+- Added 36 topic-specific Biology MCQs across all 18 Year One Biology lesson chapters (two questions per chapter).
+- Each question has four answer options, a keyed answer and an explanatory feedback note. The question set is selected directly from the chapter number so unrelated Biology questions are not substituted.
+- Questions appear in the existing Objectives tab. Notes and Theory remain separate textbook sections; no separate practice/quiz mode was added.
+- JavaScript syntax validation passed after the update. Curriculum-indicator review, browser/device interaction testing and subject-teacher review remain outstanding.
