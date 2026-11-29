@@ -29,7 +29,7 @@ The validation workflow checks JavaScript syntax and exercises subject/class/top
 - Electives: Additional Mathematics, ICT, Biology, Chemistry and Physics
 - Expanded SHS 1 English Language starter textbook: reading comprehension, summary and note-making, grammar and sentence structure, vocabulary and punctuation, essay/formal-letter writing, oral communication and listening; includes an embedded sentence-structure activity and an 8-question quiz
 - Expanded SHS 1 ICT starter textbook: computer systems, hardware/software, data representation and binary, productivity software, networks and internet, cyber safety, algorithms and computational thinking; includes an embedded decimal-to-binary converter and an 8-question quiz
-- Expanded SHS 1 Biology lesson and ten-question practice quiz
+- Expanded SHS 1 Biology textbook across 18 lesson chapters, with topic-specific Objectives (36 MCQs) and structured Theory questions
 - Expanded SHS 1 Physics starter lessons covering measurement and SI units, scalars and vectors, matter and particle theory, kinematics, motion graphs, uniform acceleration, Newton’s laws, force and pressure; includes diagrams and a ten-question quiz
 - Physics interactive simulations: acceleration calculator, Newton’s second-law force explorer and pressure/contact-area model
 - SHS 1 Physics now includes detailed Heat and Thermometry plus Waves, plane and curved mirrors, refraction and total internal reflection lessons, with labelled diagrams, worked examples and 7 additional quiz questions
