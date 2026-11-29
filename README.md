@@ -3,6 +3,19 @@
 A browser-based digital textbook project for learners in Ghana's SHS Science learning area.
 
 ## Current application
+
+## Application structure
+
+The app is kept as a lightweight static web application with separate responsibilities:
+
+- `index.html` — semantic page shell and navigation landmarks.
+- `styles.css` — responsive visual system, textbook reading styles and accessibility states.
+- `app.js` — subject data, textbook rendering, navigation, quizzes and interactive learning activities.
+- `sw.js` — offline app-shell caching and update lifecycle.
+- `manifest.json` — installable web-app metadata.
+
+The validation workflow checks JavaScript syntax and exercises subject/class/topic navigation in a real browser at desktop and mobile widths. Curriculum gaps are reported separately from interaction failures so a working button is not mistaken for a completed textbook.
+
 - SHS 1, SHS 2 and SHS 3 navigation
 - Core subjects: English Language, Mathematics, Social Studies and Core Physical Education and Health (PEH)
 - Electives: Additional Mathematics, ICT, Biology, Chemistry and Physics
