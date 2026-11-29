@@ -716,7 +716,32 @@ const chemistryTopicQuestions=[
 {match:/^organic compound classes homologous series and functional groups$/,questions:[
 {q:"A homologous series is a family of compounds with the same ____.",o:["Functional group and general chemical pattern","Molecular mass","Physical state","Number of carbon atoms"],a:0,w:"Members share a functional group and general formula, with successive members differing by CH₂."},
 {q:"Which functional group identifies alcohols?",o:["Hydroxyl (–OH)","Carboxyl (–COOH)","Aldehyde (–CHO)","Amino (–NH₂)"],a:0,w:"Alcohols contain a hydroxyl group attached to a carbon framework."},
-{q:"Successive members of a homologous series commonly differ by ____.",o:["CH₂","H₂O","CO₂","NH₃"],a:0,w:"Adjacent members differ by one methylene unit, CH₂."}]}
+{q:"Successive members of a homologous series commonly differ by ____.",o:["CH₂","H₂O","CO₂","NH₃"],a:0,w:"Adjacent members differ by one methylene unit, CH₂."}]},
+{match:/^atomic models and experimental evidence$/,questions:[
+{q:"Rutherford's alpha-scattering experiment provided evidence for ____.",o:["a tiny dense positive nucleus","a solid indivisible atom","electrons embedded in uniform positive matter","neutrons outside the atom"],a:0,w:"Most alpha particles passed through; a few were strongly deflected by a small dense nucleus."},
+{q:"Which subatomic particle has no electrical charge?",o:["Proton","Electron","Neutron","Positron"],a:2,w:"Neutrons are electrically neutral."},
+{q:"The atomic number of an element is its number of ____.",o:["neutrons","protons","protons plus neutrons","electron shells"],a:1,w:"Atomic number is defined by proton number."}]},
+{match:/^electron configuration aufbau pauli and hund$/,questions:[
+{q:"The Aufbau principle states that electrons fill orbitals in order of ____.",o:["increasing energy","decreasing atomic number","increasing mass","random selection"],a:0,w:"Electrons occupy lower-energy orbitals before higher-energy orbitals."},
+{q:"How many electrons can one orbital contain at most?",o:["One","Two with opposite spins","Four","Eight"],a:1,w:"The Pauli exclusion principle limits an orbital to two opposite-spin electrons."},
+{q:"According to Hund's rule, equal-energy orbitals are ____ before pairing occurs.",o:["filled in pairs","singly occupied with parallel spins","left empty","occupied by protons"],a:1,w:"Electrons occupy degenerate orbitals singly before pairing."}]},
+{match:/^isotopes radioactivity and half life$/,questions:[
+{q:"Isotopes of an element have the same number of ____.",o:["neutrons","protons","nucleons","shells only"],a:1,w:"Isotopes share the same proton number but differ in neutron number."},
+{q:"A radioactive sample has a half-life of 4 hours. What fraction remains after 8 hours?",o:["One-half","One-quarter","One-eighth","All of it"],a:1,w:"Eight hours is two half-lives: one-half multiplied by one-half is one-quarter."},
+{q:"Which is an important safety principle for radioactive sources?",o:["Handle them directly","Keep them in pockets","Use shielding and minimise exposure under authorised control","Dispose of them in ordinary waste"],a:2,w:"Radioactive sources require authorised handling, shielding, distance and exposure-time controls."}]},
+{match:/^relative masses the mole and standard solutions$/,questions:[
+{q:"One mole contains approximately ____ specified entities.",o:["6.022 × 10²³","3.00 × 10⁸","9.81","1.00 × 10³"],a:0,w:"The Avogadro constant is 6.02214076 × 10²³ mol⁻¹."},
+{q:"How many moles are present in 18 g of water (M = 18 g mol⁻¹)?",o:["0.5","1.0","18","324"],a:1,w:"n = m/M = 18/18 = 1 mol."},
+{q:"A standard solution has a ____ concentration.",o:["known accurately","random","zero","permanently changing"],a:0,w:"A standard solution is prepared so that its concentration is accurately known."}]},
+{match:/^formulae balanced equations and stoichiometry$/,questions:[
+{q:"Why are chemical equations balanced?",o:["To conserve atoms of each element","To make all coefficients equal","To change the formulae","To remove products"],a:0,w:"Atoms are conserved, so each element has equal atom counts on both sides."},
+{q:"In 2H₂ + O₂ → 2H₂O, what is the mole ratio H₂:O₂?",o:["1:2","2:1","1:1","2:2"],a:1,w:"The coefficients show two moles of hydrogen react with one mole of oxygen."},
+{q:"The limiting reactant is the reactant that ____.",o:["is used up first","has the greatest mass","is always a gas","is left over"],a:0,w:"The limiting reactant is consumed first and limits the amount of product."}]},
+{match:/^kinetic theory gas laws and laboratory gases$/,questions:[
+{q:"According to kinetic theory, gas particles ____.",o:["are fixed in a lattice","move continuously and randomly","have no kinetic energy","cannot collide"],a:1,w:"Gas particles move continuously and randomly and collide with one another and container walls."},
+{q:"Boyle's law applies when temperature is ____.",o:["constant","increasing","zero","unknown"],a:0,w:"For a fixed amount of gas at constant temperature, pressure is inversely proportional to volume."},
+{q:"Which temperature unit is required in gas-law calculations?",o:["Celsius","Kelvin","Fahrenheit","Any scale"],a:1,w:"Gas-law equations use absolute temperature in kelvin."}]}
+
 ];
 const match=chemistryTopicQuestions.find(x=>x.match.test(title));
 if(match)return match.questions;
@@ -778,38 +803,7 @@ const sets=[
 ["The sequence of events in a narrative is its ____.",["Plot","Setting","Rhyme","Stage direction"],0,"Plot is the sequence and arrangement of events in a story."],
 ["A simile compares two things using ____.",["Like or as","Only a question mark","A stage direction","A rhyme scheme"],0,"A simile makes an explicit comparison using like or as."],
 ["In drama, stage directions mainly guide ____.",["Performance, movement and delivery","The reader's dictionary","The poem's rhyme","The chapter numbering"],0,"Stage directions provide information for actors and production."]
-]],
-[/^atomic models and experimental evidence$/ ,[
-["Rutherford's alpha-scattering experiment provided evidence for ____.",["a tiny dense positive nucleus","a solid indivisible atom","electrons embedded in a uniform positive sphere","neutrons outside the atom"],0,"Most alpha particles passed through; a few were strongly deflected by a small dense nucleus."],
-["Which subatomic particle has no electrical charge?",["Proton","Electron","Neutron","Positron"],2,"Neutrons are electrically neutral."],
-["The atomic number of an element is its number of ____.",["neutrons","protons","protons plus neutrons","electron shells"],1,"Atomic number is defined by proton number."]
-]],
-[/^electron configuration aufbau pauli and hund$/ ,[
-["The Aufbau principle states that electrons fill orbitals in order of ____.",["increasing energy","decreasing atomic number","increasing mass","random selection"],0,"Electrons occupy lower-energy orbitals before higher-energy orbitals."],
-["How many electrons can one orbital contain at most?",["One","Two with opposite spins","Four","Eight"],1,"The Pauli exclusion principle limits an orbital to two opposite-spin electrons."],
-["According to Hund's rule, equal-energy orbitals are ____ before pairing occurs.",["filled in pairs","singly occupied with parallel spins","left empty","occupied by protons"],1,"Electrons occupy degenerate orbitals singly before pairing."]
-]],
-[/^isotopes radioactivity and half life$/ ,[
-["Isotopes of an element have the same number of ____.",["neutrons","protons","nucleons","shells only"],1,"Isotopes share the same proton number but differ in neutron number."],
-["A radioactive sample has a half-life of 4 hours. What fraction remains after 8 hours?",["One-half","One-quarter","One-eighth","All of it"],1,"Eight hours is two half-lives: 1/2 × 1/2 = 1/4."],
-["Which is an important safety principle for radioactive sources?",["Handle them directly","Keep them in pockets","Use shielding and minimise exposure under authorised control","Dispose of them in ordinary waste"],2,"Radioactive sources require authorised handling, shielding, distance and exposure-time controls."]
-]],
-[/^relative masses the mole and standard solutions$/ ,[
-["One mole contains approximately ____ specified entities.",["6.022 × 10²³","3.00 × 10⁸","9.81","1.00 × 10³"],0,"The Avogadro constant is 6.02214076 × 10²³ mol⁻¹."],
-["How many moles are present in 18 g of water (M = 18 g mol⁻¹)?",["0.5","1.0","18","324"],1,"n = m/M = 18/18 = 1 mol."],
-["A standard solution has a ____ concentration.",["known accurately","random","zero","permanently changing"],0,"A standard solution is prepared so that its concentration is accurately known."]
-]],
-[/^formulae balanced equations and stoichiometry$/ ,[
-["Why are chemical equations balanced?",["To conserve atoms of each element","To make all coefficients equal","To change the formulae","To remove products"],0,"Atoms are conserved, so each element must have equal atom counts on both sides."],
-["In 2H₂ + O₂ → 2H₂O, what is the mole ratio H₂:O₂?",["1:2","2:1","1:1","2:2"],1,"The coefficients show two moles of hydrogen react with one mole of oxygen."],
-["The limiting reactant is the reactant that ____.",["is used up first","has the greatest mass","is always a gas","is left over"],0,"The limiting reactant is consumed first and limits the amount of product."]
-]],
-[/^kinetic theory gas laws and laboratory gases$/ ,[
-["According to kinetic theory, gas particles ____.",["are fixed in a lattice","move continuously and randomly","have no kinetic energy","cannot collide"],1,"Gas particles move continuously and randomly and collide with one another and container walls."],
-["Boyle's law applies when temperature is ____.",["constant","increasing","zero","unknown"],0,"For a fixed amount of gas at constant temperature, pressure is inversely proportional to volume."],
-["Which temperature unit is required in gas-law calculations?",["Celsius","Kelvin","Fahrenheit","Any scale"],1,"Gas-law equations use absolute temperature in kelvin."]
 ]]
-
 ];
 const match=sets.find(x=>x[0].test(title));
 if(match)return match[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
