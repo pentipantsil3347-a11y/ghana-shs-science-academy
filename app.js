@@ -533,7 +533,7 @@ const topicId=row.dataset.topicId;
 const label=row.querySelector('.topic-row-text strong')?.textContent?.trim()||'';
 const target=chapterNodes.find(node=>node.id===topicId)||chapterNodes.find(node=>normalise(node.querySelector('h2')?.textContent)===normalise(label));
 if(!target)return null;
-return {id:topicId,title:target.querySelector('h2')?.textContent||label||topicId,markup:target.innerHTML,strand:target.closest('.strand-group')?.querySelector('.strand-heading')?.textContent||'Curriculum strand',sub:target.closest('.strand-topic-group')?.querySelector('.subtopic-label')?.textContent||row.querySelector('.topic-row-text small')?.textContent||'Topic'};
+return {id:topicId,title:target.querySelector('h2')?.textContent||label||topicId,markup:target.innerHTML,strand:target.closest('.strand-group, .supporting-topic-group')?.querySelector('.strand-heading, .supporting-heading')?.textContent||'Curriculum strand',sub:target.closest('.strand-topic-group')?.querySelector('.subtopic-label')?.textContent||row.querySelector('.topic-row-text small')?.textContent||'Topic'};
 }).filter(Boolean);
 const index=topicSequence.findIndex(item=>item.id===id);
 if(index<0){
@@ -2343,6 +2343,10 @@ valid.forEach(x=>assigned.add(x.id));
 const unmapped=sections.filter(x=>!assigned.has(x.id));
 if(unmapped.length)byStrand.set("Additional topics awaiting official strand mapping",{strand:"Additional topics awaiting official strand mapping",subgroups:[{sub:"Topic-to-strand alignment is being checked against the NaCCA curriculum",items:unmapped}]});
 const globallyRenderedTopicIds=new Set();
+const topicAssignments=new Map();
+(groups||[]).forEach(g=>(g.items||[]).forEach(x=>{if(x&&x.id)topicAssignments.set(x.id,(topicAssignments.get(x.id)||0)+1);}));
+const duplicateAssignments=[...topicAssignments].filter(([,count])=>count>1).map(([id])=>id);
+if(duplicateAssignments.length)console.warn('Curriculum topics mapped to more than one sub-strand; first displayed mapping is used:',id,duplicateAssignments);
 let topicOrdinal=0;
 const strandMarkup=[...byStrand.values()].map((g,gi)=>{
 const topicIds=new Set();
