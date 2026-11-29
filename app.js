@@ -1198,6 +1198,108 @@ const sets=[
 const match=sets.find(x=>x[0].test(title));
 if(match)return match[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
 }
+if(currentSubject==='mathematics'){
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const sets=[
+[/^real number system rational and irrational numbers$/ ,[
+["Which number is irrational?",["3/4","0.25","√2","−5"],2,"√2 cannot be expressed as a ratio of two integers."],
+["Which set contains all rational and irrational numbers?",["Natural numbers","Integers","Real numbers","Whole numbers"],2,"The real number system includes rational and irrational numbers."],
+["Which decimal represents a rational number?",["0.1010010001... with no repeating pattern","0.333...","π","√3"],1,"A repeating decimal such as 0.333... is rational and equals 1/3."]
+]],
+[/^closure property of real number subsets$/ ,[
+["A set is closed under an operation if ____.",["The result always belongs to the set","The result is always zero","The operation is impossible","Every element is negative"],0,"Closure means performing the operation on members produces a result in the same set."],
+["The integers are closed under ____.",["Division by every non-zero integer","Addition","Square roots of all integers","Division by zero"],1,"Adding two integers always gives an integer."],
+["Are the natural numbers closed under subtraction?",["Yes, always","No, because 2 − 5 is not a natural number","Only when numbers are equal","Only for even numbers"],1,"Subtraction can produce a negative number or zero, which may not belong to the natural numbers as defined."]
+]],
+[/^rational and irrational numbers fractions and decimals$/ ,[
+["Which fraction is equivalent to 0.75?",["1/4","1/2","3/4","4/3"],2,"0.75 = 75/100 = 3/4."],
+["A terminating decimal is always ____.",["Irrational","Rational","Prime","Negative"],1,"A terminating decimal can be written as a fraction with a power of ten denominator."],
+["Which decimal is equivalent to 2/5?",["0.2","0.4","0.5","2.5"],1,"2 ÷ 5 = 0.4."]
+]],
+[/^properties of real number operations$/ ,[
+["Which property is shown by 4 + 7 = 7 + 4?",["Associative","Commutative","Distributive","Identity"],1,"The commutative property allows the order of addition to change."],
+["Which number is the multiplicative identity?",["0","1","−1","10"],1,"Multiplying any real number by 1 leaves it unchanged."],
+["The expression 3(4 + 5) = 3×4 + 3×5 demonstrates the ____ property.",["Distributive","Commutative","Inverse","Closure only"],0,"Multiplication distributes over addition."]
+]],
+[/^sets subsets and two set venn diagrams$/ ,[
+["A set is a collection of ____.",["Well-defined objects","Random guesses","Only numbers","Unrelated sentences"],0,"A set is a well-defined collection of distinct objects."],
+["If A={1,2,3} and B={3,4}, what is A∩B?",["{1,2,3,4}","{1,2}","{3}","{4}"],2,"The intersection contains elements common to both sets."],
+["The universal set contains ____.",["All objects under consideration","Only the empty set","Only common elements","No elements"],0,"The universal set is the complete collection being considered in a problem."]
+]],
+[/^three set venn diagrams and school community surveys$/ ,[
+["A three-set Venn diagram can show relationships among ____.",["Three sets","Only one number","Two equations only","No overlapping groups"],0,"Three overlapping circles can represent three sets and their intersections."],
+["If 12 learners like football, 9 like athletics and 4 like both, how many like at least one?",["17","21","25","4"],0,"Use n(A∪B)=n(A)+n(B)−n(A∩B)=12+9−4=17."],
+["Why is the intersection subtracted when calculating the union of two sets?",["It was counted twice","It was not counted","It is always empty","It is outside both sets"],0,"Common members are counted once in each set, so subtract one duplicate count."]
+]],
+[/^relationships between sets set equations and de morgan s laws$/ ,[
+["The complement of set A contains elements ____.",["In the universal set but not in A","In A only","In every set","Outside the universal set"],0,"A complement consists of universal-set elements not in A."],
+["De Morgan's law states that (A∪B)' equals ____.",["A'∪B'","A'∩B'","A∩B","A∪B"],1,"The complement of a union equals the intersection of the complements."],
+["If A is a subset of B, every element of A ____.",["Is also in B","Is outside B","Must be negative","Is not in B"],0,"A⊆B means every member of A is a member of B."]
+]],
+[/^fractions decimals and percentages$/ ,[
+["Convert 3/4 to a percentage.",["25%","50%","75%","80%"],2,"3/4 × 100% = 75%."],
+["What is 0.35 as a fraction in simplest form?",["7/20","3/5","35/10","1/35"],0,"0.35 = 35/100 = 7/20."],
+["A shirt costs GH₵80 and is discounted by 10%. What is the discount?",["GH₵4","GH₵8","GH₵10","GH₵72"],1,"10% of 80 = 0.10 × 80 = GH₵8."]
+]],
+[/^additive and multiplicative inverses of fractions$/ ,[
+["The additive inverse of 5/7 is ____.",["7/5","−5/7","5/7","−7/5"],1,"A number plus its additive inverse equals zero."],
+["The multiplicative inverse of 3/4 is ____.",["−3/4","4/3","3/4","1/4"],1,"The reciprocal 4/3 multiplied by 3/4 equals 1."],
+["What is the sum of 2/5 and its additive inverse?",["1","0","2/5","−2/5"],1,"A number and its additive inverse sum to zero."]
+]],
+[/^percentages percentage change and household finance$/ ,[
+["A price rises from GH₵50 to GH₵60. What is the percentage increase?",["10%","15%","20%","25%"],2,"Increase = 10; percentage increase = 10/50 × 100% = 20%."],
+["A household spends GH₵300 from an income of GH₵1,500. What percentage is spent?",["10%","15%","20%","30%"],2,"300/1500 × 100% = 20%."],
+["A 25% reduction on GH₵200 gives a new price of ____.",["GH₵50","GH₵125","GH₵150","GH₵175"],2,"Discount = 50; new price = 200 − 50 = GH₵150."]
+]],
+[/^financial mathematics discount profit loss commission and interest$/ ,[
+["An item bought for GH₵80 is sold for GH₵100. What is the profit?",["GH₵10","GH₵20","GH₵80","GH₵180"],1,"Profit = selling price − cost price = 100 − 80 = GH₵20."],
+["Simple interest is calculated using ____.",["I=PRT","I=P/R","I=R/T","I=P+R+T"],0,"Simple interest I = principal × rate × time, with consistent units."],
+["A salesperson earns 5% commission on sales of GH₵2,000. Commission is ____.",["GH₵50","GH₵100","GH₵200","GH₵500"],1,"Commission = 0.05 × 2,000 = GH₵100."]
+]],
+[/^algebraic expressions and their applications$/ ,[
+["Simplify 3x + 2x − 4.",["5x−4","5x+4","6x−4","x−4"],0,"Collect like terms: 3x + 2x = 5x."],
+["Expand 2(x + 3).",["2x+3","2x+6","x+6","2x−6"],1,"Multiply 2 by each term inside the bracket."],
+["If x=4, evaluate x²−3.",["5","7","13","19"],2,"4² − 3 = 16 − 3 = 13."]
+]],
+[/^equations inequalities and problem solving$/ ,[
+["Solve 3x + 5 = 20.",["3","5","8","15"],1,"3x = 15, so x = 5."],
+["Which symbol means 'less than or equal to'?",["≥","≤","≠","≈"],1,"The symbol ≤ means less than or equal to."],
+["Solve 2x < 10.",["x<5","x>5","x<10","x>10"],0,"Divide both sides by positive 2: x < 5."]
+]],
+[/^patterns sequences and relationships$/ ,[
+["What is the next term in 3, 6, 9, 12, ...?",["13","14","15","18"],2,"The sequence increases by 3 each time."],
+["A sequence with a constant difference is called ____.",["Geometric","Arithmetic","Random","Quadratic only"],1,"An arithmetic sequence has a constant common difference."],
+["If y=2x+1, what is y when x=3?",["5","6","7","8"],2,"y = 2(3)+1 = 7."]
+]],
+[/^spatial sense angles shapes and transformations$/ ,[
+["Angles on a straight line add up to ____.",["90°","180°","270°","360°"],1,"Angles on a straight line sum to 180°."],
+["A triangle has angles 50° and 60°. The third angle is ____.",["60°","70°","80°","90°"],1,"Angles in a triangle sum to 180°, so 180−50−60=70°."],
+["A reflection produces a shape that is ____.",["Congruent to the original","Always larger","Always smaller","A different number of sides"],0,"Reflection preserves lengths and angles, producing a congruent image."]
+]],
+[/^measurement length area volume and units$/ ,[
+["The area of a rectangle is ____.",["Length + width","2(length + width)","Length × width","Length × width × height"],2,"Area = length × width."],
+["How many cubic centimetres are in 1 litre?",["10","100","1,000","10,000"],2,"1 litre = 1,000 cm³."],
+["A square has side 5 cm. Its perimeter is ____.",["10 cm","20 cm","25 cm","100 cm"],1,"Perimeter = 4 × 5 = 20 cm."]
+]],
+[/^statistical reasoning and real life data$/ ,[
+["The mean of 2, 4 and 6 is ____.",["3","4","5","6"],1,"Mean = (2+4+6)/3 = 4."],
+["The median is ____.",["The most frequent value","The middle value when data are ordered","The difference between maximum and minimum","The total divided by frequency"],1,"Median is the middle ordered value, or the mean of the two middle values."],
+["Which graph is commonly used to compare categories?",["Bar chart","Histogram only","Scatterplot only","Flowchart"],0,"Bar charts compare quantities across distinct categories."]
+]],
+[/^probability and chance$/ ,[
+["The probability of an impossible event is ____.",["0","1","1/2","100"],0,"An impossible event has probability zero."],
+["A fair coin is tossed once. What is the probability of heads?",["0","1/4","1/2","1"],2,"There are two equally likely outcomes, so P(heads)=1/2."],
+["The probability of an event lies between ____.",["−1 and 1","0 and 1 inclusive","1 and 10","0 and 1000"],1,"Probability ranges from 0 to 1 inclusive."]
+]],
+[/^applying ratio rate and proportion$/ ,[
+["Simplify the ratio 12:18.",["2:3","3:2","6:9","12:6"],0,"Divide both terms by their greatest common factor, 6."],
+["If 4 notebooks cost GH₵20, what is the cost of 6 at the same rate?",["GH₵24","GH₵25","GH₵30","GH₵40"],2,"Unit cost = 20/4 = GH₵5; 6 cost 6×5 = GH₵30."],
+["A car travels 150 km in 3 hours. Its average speed is ____.",["30 km/h","50 km/h","75 km/h","450 km/h"],1,"Average speed = distance/time = 150/3 = 50 km/h."]
+]]
+];
+const match=sets.find(x=>x[0].test(title));
+if(match)return match[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
+}
 const bank=currentSubject==='biology'?[]:currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
 const terms=(selectedTopicTitle+' '+selectedTopicSub).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
