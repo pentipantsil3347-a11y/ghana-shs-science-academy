@@ -14,11 +14,11 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
-          if (scripts.length !== 1) throw new Error('Expected exactly one inline application script; found ' + scripts.length);
-          fs.writeFileSync('/tmp/app.js', scripts[0][1]);
+          if (!html.includes('<link rel="stylesheet" href="styles.css">')) throw new Error('Missing external design system');
+          if (!html.includes('<script src="app.js" defer></script>')) throw new Error('Missing deferred application bundle');
+          if (!fs.existsSync('styles.css') || !fs.existsSync('app.js')) throw new Error('Missing external app assets');
           NODE
-          node --check /tmp/app.js
+          node --check app.js
       - name: Install browser test tools
         run: |
           npm init -y
