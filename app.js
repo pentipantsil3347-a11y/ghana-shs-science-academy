@@ -480,9 +480,8 @@ return curriculumTopicListPage(id,name,ss,groups,lead);
 }
 
 function openTextbookTopic(id){
-const panel=document.querySelector('.all-lessons');
-if(panel)panel.open=true;
 const target=document.getElementById(id);
+if(target){const strand=target.closest('.strand-group');if(strand)strand.open=true;}
 if(!target){
 const notice=document.querySelector('.curriculum-outline');
 if(notice){notice.insertAdjacentHTML('beforeend','<p class="callout" role="status">This topic chapter is being prepared. Please choose another available topic.</p>');}
@@ -496,11 +495,33 @@ window.setTimeout(()=>target.classList.remove('topic-highlight'),2200);
 });
 }
 function curriculumTopicListPage(id,name,sections,groups,lead){
-const safeGroups=groups;
-const markup=safeGroups.map((g,gi)=>'<details class="topic-group" '+(gi===0?'open':'')+'><summary class="topic-group-heading"><span class="tag">'+g.strand+'</span><h2>'+g.sub+'</h2><span class="topic-count">'+(g.items&&g.items.length?g.items.length+' lesson'+(g.items.length===1?'':'s'):'lesson being prepared')+'</span><span class="strand-toggle">Tap to expand</span></summary><div class="topic-list">'+(g.items&&g.items.length?g.items.map(x=>'<button type="button" class="topic-row" data-topic-id="'+x.id+'" onclick="openTextbookTopic(this.dataset.topicId)" aria-label="Read '+x.title.replace(/^[0-9]+[.] /,'')+'"><span class="topic-row-copy"><span class="topic-number">'+(sections.indexOf(x)+1)+'</span><span class="topic-row-text"><strong>'+x.title.replace(/^[0-9]+[.] /,'')+'</strong><small>'+name+' · '+year+'</small></span></span><span class="btn topic-open">Read topic →</span></button>').join(''):'<p class="pending-topic">This curriculum sub-strand is listed in the official Year One sequence. Its full lesson chapters are still being developed and will be added before SHS 1 is marked complete.</p>')+'</div></details>').join('');
+const byStrand=new Map();
+const assigned=new Set();
+(groups||[]).forEach(g=>{
+const strand=g.strand||"Curriculum strand";
+if(!byStrand.has(strand))byStrand.set(strand,{strand,subgroups:[]});
+const bucket=byStrand.get(strand);
+const sub=g.sub||"Topics";
+const valid=(g.items||[]).filter(x=>sections.some(s=>s.id===x.id));
+bucket.subgroups.push({sub,items:valid});
+valid.forEach(x=>assigned.add(x.id));
+});
+const unmapped=sections.filter(x=>!assigned.has(x.id));
+if(unmapped.length)byStrand.set("Additional topics awaiting official strand mapping",{strand:"Additional topics awaiting official strand mapping",subgroups:[{sub:"Topic-to-strand alignment is being checked against the NaCCA curriculum",items:unmapped}]});
+const strandMarkup=[...byStrand.values()].map((g,gi)=>{
+const topicIds=new Set();
+const content=g.subgroups.map(sg=>{
+const unique=sg.items.filter(x=>{if(topicIds.has(x.id))return false;topicIds.add(x.id);return true;});
+const rows=unique.map(x=>'<button type="button" class="topic-row" data-topic-id="'+x.id+'" onclick="openTextbookTopic(this.dataset.topicId)" aria-label="Open '+x.title.replace(/^[0-9]+[.] /,'')+'"><span class="topic-row-copy"><span class="topic-number">'+(sections.findIndex(s=>s.id===x.id)+1)+'</span><span class="topic-row-text"><strong>'+x.title.replace(/^[0-9]+[.] /,'')+'</strong><small>'+sg.sub+'</small></span></span><span class="btn topic-open">Open lesson →</span></button>').join('');
+return '<div class="strand-topic-group"><h3 class="subtopic-label">'+sg.sub+'</h3>'+(rows?'<div class="topic-list">'+rows+'</div>':'<p class="pending-topic">Topics for this sub-strand are being prepared and will be added here.</p>')+'</div>';
+}).join('');
+const items=[...g.subgroups.flatMap(x=>x.items)].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i);
+const chapters=items.length?'<article class="article strand-chapters">'+renderBookSections(id,items)+'</article>':'';
+return '<details class="topic-group strand-group" '+(gi===0?'open':'')+'><summary class="topic-group-heading"><span class="tag">STRAND '+(gi+1)+'</span><h2>'+g.strand+'</h2><span class="topic-count">'+items.length+' topic'+(items.length===1?'':'s')+'</span><span class="strand-toggle">Tap to expand</span></summary><div class="strand-content">'+content+chapters+'</div></details>';
+}).join('');
 const completed=sections.filter(x=>getVal('done:'+id+':'+x.id,'')==='yes').length;
 const pct=sections.length?Math.round(completed/sections.length*100):0;
-return '<button class="back-link" onclick="setPage(\'levels\')">← Back to SHS classes</button><div class="textbook-heading"><div><span class="tag">'+name.toUpperCase()+' · '+year+'</span><h1>'+name+', '+year+'</h1><p>Choose a strand or sub-strand to reveal its topics. Select Read topic to jump to the matching textbook chapter.</p></div></div><div class="reading-progress"><div class="progress-label"><b>Topic completion</b><span>'+completed+' of '+sections.length+' topics · '+pct+'%</span></div><div class="progress-track"><span style="width:'+pct+'%"></span></div></div><div class="curriculum-outline"><div class="callout"><b>How to use this textbook:</b> Expand a strand/sub-strand, choose a topic, study its explanation and examples, then mark it complete when you are confident. Curriculum mapping is shown within lessons where available.</div>'+markup+'</div><details class="all-lessons" open><summary>Textbook chapters · '+sections.length+' topics</summary><article class="article"><span class="tag">'+name.toUpperCase()+' · '+year+'</span><h1>'+name+'</h1><p class="lead">'+lead+'</p>'+renderBookSections(id,sections)+'<section><h2>Revision checklist</h2><p>Review each key term, explain worked examples without looking, complete activities and note any question to ask your teacher.</p></section></article></details>';
+return '<button class="back-link" onclick="setPage(\\'levels\\')">← Back to SHS classes</button><div class="textbook-heading"><div><span class="tag">'+name.toUpperCase()+' · '+year+'</span><h1>'+name+', '+year+'</h1><p>Choose a strand to see its topics. Each topic opens its textbook lesson directly below the topic list, with its sub-strand and curriculum alignment retained.</p></div></div><div class="reading-progress"><div class="progress-label"><b>Topic completion</b><span>'+completed+' of '+sections.length+' topics · '+pct+'%</span></div><div class="progress-track"><span style="width:'+pct+'%"></span></div></div><div class="curriculum-outline"><div class="callout"><b>How to use this textbook:</b> Open a strand, choose a topic and study the lesson shown within that same strand. The sub-strand is displayed as supporting curriculum information, not as a separate navigation level.</div>'+strandMarkup+'</div>';
 }
 function biologyLessonPage(){
 const ss=[
