@@ -501,15 +501,25 @@ function topicQuizQuestions(){
 if(currentSubject==='biology'){
 const title=selectedTopicTitle.toLowerCase().replace(/^[0-9]+[.]\\s*/,'');
 const biologyTopicQuestions=[
-{match:/^meaning of biology$/,questions:[
+{match:/^biology and its importance in everyday life$/,questions:[
 {q:"What is Biology?",o:["The scientific study of living things","The study of rocks and minerals","The study of weather only","The study of numbers"],a:0,w:"Biology is the scientific study of life and living organisms."},
 {q:"The Greek word bios means ____.",o:["Study","Life","Earth","Change"],a:1,w:"Bios means life, while logos means study or knowledge."},
-{q:"Which person is most directly described as a biologist?",o:["A person who studies living organisms","A person who designs buildings","A person who studies planets only","A person who repairs machines"],a:0,w:"A biologist investigates living things and their life processes."}
+{q:"Which example shows Biology helping a Ghanaian community?",o:["Using knowledge of crop pests to protect maize","Measuring the speed of a car","Designing a bridge","Calculating exchange rates"],a:0,w:"Biology supports agriculture, public health, aquaculture and conservation."}
 ]},
 {match:/^characteristics of living things$/,questions:[
 {q:"Which life process releases energy from food inside cells?",o:["Excretion","Respiration","Reproduction","Sensitivity"],a:1,w:"Respiration releases usable energy from food in living cells."},
 {q:"A plant shoot bends towards light. Which characteristic does this demonstrate?",o:["Sensitivity","Excretion","Reproduction","Nutrition only"],a:0,w:"The shoot responds to a stimulus (light), showing sensitivity."},
 {q:"Which statement correctly describes growth?",o:["A temporary increase in water only","A permanent increase in size and dry mass","Removal of metabolic waste","Production of offspring"],a:1,w:"Biological growth is a permanent increase in size and dry mass."}
+]},
+{match:/^symmetry orientation sectioning and biological drawings$/,questions:[
+{q:"An organism that can be divided into similar left and right halves by one plane has ____ symmetry.",o:["Radial","Bilateral","Asymmetrical","Spherical"],a:1,w:"Bilateral symmetry produces similar left and right halves in one plane."},
+{q:"A transverse section is made by cutting ____.",o:["Along the length of an organism","Across the body or structure","Only through the head","Along the dorsal surface"],a:1,w:"A transverse section cuts across the length of a structure."},
+{q:"Which is a good practice when making a biological drawing?",o:["Shade every region heavily","Use clear single lines and straight label lines","Draw from memory instead of observing","Use several overlapping outlines"],a:1,w:"Biological drawings should be clear, proportional, accurately observed and neatly labelled."}
+]},
+{match:/^light microscope parts use care and magnification$/,questions:[
+{q:"Which microscope part holds the objective lenses?",o:["Stage","Revolving nosepiece","Diaphragm","Eyepiece"],a:1,w:"The revolving nosepiece carries the objective lenses and rotates to change magnification."},
+{q:"A microscope has a 10× eyepiece and a 40× objective. What is the total magnification?",o:["50×","400×","4×","4,000×"],a:1,w:"Total magnification = eyepiece × objective = 10 × 40 = 400×."},
+{q:"Which focusing knob should be used for fine adjustment, especially at high power?",o:["Coarse-focus knob","Fine-focus knob","Stage clip","Revolving nosepiece"],a:1,w:"The fine-focus knob sharpens the image with small controlled movements."}
 ]},
 {match:/^branches of biology$/,questions:[
 {q:"Which branch of Biology focuses on plants?",o:["Zoology","Botany","Genetics","Anatomy"],a:1,w:"Botany is the study of plants."},
@@ -521,7 +531,7 @@ const biologyTopicQuestions=[
 {q:"Understanding vaccination and disease prevention is an application of Biology in ____.",o:["Transport","Health","Architecture","Astronomy"],a:1,w:"Biology helps explain disease, immunity, hygiene and prevention."},
 {q:"Why is Biology useful in environmental conservation?",o:["It explains how organisms interact with their environment","It replaces the need to study habitats","It prevents all natural disasters","It deals only with machines"],a:0,w:"Biology helps people understand ecosystems and protect living things and habitats."}
 ]},
-{match:/^the scientific method$/,questions:[
+{match:/^scientific method and solving everyday problems$/,questions:[
 {q:"What should a scientist do after making an observation and asking a question?",o:["Suggest a testable hypothesis","Choose a conclusion without evidence","Change every variable at once","Ignore the results"],a:0,w:"A hypothesis is a possible explanation that can be tested."},
 {q:"Why should important conditions be kept the same in a fair test?",o:["To make the investigation longer","To help identify the effect of the factor being tested","To avoid recording results","To guarantee the preferred result"],a:1,w:"Controlling other conditions helps make the test fair and the results meaningful."},
 {q:"A scientific conclusion should be based mainly on ____.",o:["Personal preference","Evidence collected during the investigation","A guess made before testing","The most popular opinion"],a:1,w:"A sound conclusion interprets the evidence gathered and analysed."}
@@ -539,7 +549,7 @@ return ranked.length>=3?ranked.map(x=>x.q):bank;
 function setTopicTab(key){selectedTopicTab=key;render();}
 function topicTabButton(key,label){return '<button type="button" class="topic-tab '+(selectedTopicTab===key?'active':'')+'" data-tab="'+key+'" role="tab" aria-selected="'+(selectedTopicTab===key?'true':'false')+'" onclick="setTopicTab(this.dataset.tab)">'+label+'</button>';}
 function topicReaderPage(){
-const questions=topicQuizQuestions(),items=questions.slice(0,10);
+let questions;try{questions=topicQuizQuestions();}catch(error){console.error('Topic question bank fallback:',error);questions=Array.isArray(quiz)?quiz:[];}const items=(Array.isArray(questions)?questions:[]).slice(0,10);
 const mcq='<div class="topic-mcq-intro"><h2>Objective questions (MCQ)</h2><p>Choose the best answer for each question. Questions are selected from the '+subjectDisplayName()+' question bank using this topic’s title and sub-strand; where there are too few matches, broader subject-review questions are shown.</p></div>'+items.map((q,i)=>'<div class="quiz"><b>'+(i+1)+'. '+q.q+'</b>'+q.o.map((o,j)=>'<button class="option '+(answers[i]===j?'selected':'')+'" onclick="answers['+i+']='+j+';marked=false;render()">'+String.fromCharCode(65+j)+'. '+o+'</button>').join('')+(marked?'<div class="feedback">'+(answers[i]===q.a?'Correct. ':'Not quite. Correct answer: '+q.o[q.a]+'. ')+q.w+'</div>':'')+'</div>').join('')+'<button class="btn" onclick="if(Object.keys(answers).length<'+items.length+'){alert(&#39;Please answer every question first.&#39;)}else{marked=true;render()}">Mark answers</button> <button class="yearbtn" onclick="answers={};marked=false;render()">Try again</button>'+(marked?'<h3>Score: '+items.filter((q,i)=>answers[i]===q.a).length+' / '+items.length+'</h3>':'');
 const headings=selectedTopicMarkup.split(/<h3[^>]*>/i).slice(1).map(x=>x.split('</h3>')[0].replace(/<[^>]+>/g,'').trim()).filter(Boolean);
 const keyTerms=selectedTopicMarkup.split(/<b[^>]*>/i).slice(1).map(x=>x.split('</b>')[0].replace(/<[^>]+>/g,'').trim()).filter(x=>x.length>2&&x.length<70).slice(0,5);
