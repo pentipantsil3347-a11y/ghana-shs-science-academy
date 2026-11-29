@@ -572,16 +572,16 @@ const biologyObjectives={
 {q:"Which measure helps prevent the spread of disease among farm animals?",o:["Sharing equipment without cleaning","Quarantining new or sick animals and seeking veterinary advice","Keeping animals in overcrowded housing","Ignoring vaccination guidance"],a:1,w:"Appropriate quarantine, hygiene, vaccination and veterinary care reduce disease transmission."}
 ],
 7:[
-{q:"Which statement is part of the cell theory?",o:["All living organisms are made of one or more cells","All cells contain chloroplasts","Cells arise spontaneously from non-living matter","Viruses are made of cells"],a:0,w:"Cell theory states that living organisms consist of cells, the cell is the basic unit of life, and cells arise from pre-existing cells."},
-{q:"Which feature distinguishes a typical prokaryotic cell from a eukaryotic cell?",o:["It has a membrane-bound nucleus","It lacks a membrane-bound nucleus","It always contains chloroplasts","It is always larger"],a:1,w:"Prokaryotic cells lack a membrane-bound nucleus; their genetic material is located in a nucleoid region."}
+{q:"Diffusion is the net movement of particles:",o:["From lower to higher concentration using ATP","From higher to lower concentration due to random motion","Only through a protein pump","Only when a cell divides"],a:1,w:"Diffusion is passive net movement down a concentration gradient due to random particle motion."},
+{q:"Facilitated diffusion differs from simple diffusion because it:",o:["Always uses ATP","Moves substances against a gradient","Uses specific membrane proteins but remains passive","Moves only water"],a:2,w:"Channel or carrier proteins help selected substances cross down their gradient without directly using ATP."}
 ],
 8:[
-{q:"Which organelle is the main site of aerobic respiration in most eukaryotic cells?",o:["Ribosome","Mitochondrion","Cell wall","Vacuole"],a:1,w:"Mitochondria are major sites of aerobic respiration and ATP production."},
-{q:"Which structure is present in typical plant cells but absent from animal cells?",o:["Cell membrane","Cytoplasm","Cellulose cell wall","Ribosome"],a:2,w:"Typical plant cells have a cellulose cell wall; animal cells do not."}
+{q:"Osmosis is the net movement of:",o:["Salt from high to low concentration","Water through a selectively permeable membrane down a water-potential gradient","Any molecule using ATP","Oxygen against its concentration gradient"],a:1,w:"Osmosis concerns water moving through a selectively permeable membrane from higher to lower water potential."},
+{q:"A plant cell placed in a concentrated salt solution may become plasmolysed because:",o:["Water enters and the vacuole expands","Water leaves and the protoplast pulls away from the cell wall","Salt is converted into starch","The cell wall dissolves"],a:1,w:"The external solution has lower water potential, so water leaves the cell by osmosis and the protoplast shrinks."}
 ],
 9:[
-{q:"The net movement of water through a selectively permeable membrane from higher to lower water potential is:",o:["Diffusion","Osmosis","Active transport","Transpiration"],a:1,w:"Osmosis is the net movement of water across a selectively permeable membrane down a water-potential gradient."},
-{q:"Which process moves mineral ions into root hair cells against a concentration gradient using energy?",o:["Osmosis","Simple diffusion","Active transport","Evaporation"],a:2,w:"Active transport uses energy to move substances against their concentration or electrochemical gradient."}
+{q:"Which process allows a white blood cell to engulf a bacterium in a vesicle?",o:["Osmosis","Phagocytosis","Simple diffusion","Evaporation"],a:1,w:"Phagocytosis is a form of endocytosis in which a cell surrounds and takes in a relatively large particle."},
+{q:"Which process releases substances when an intracellular vesicle fuses with the cell membrane?",o:["Exocytosis","Osmosis","Facilitated diffusion","Plasmolysis"],a:0,w:"During exocytosis, a vesicle fuses with the plasma membrane and releases its contents outside the cell."}
 ],
 10:[
 {q:"What is the main purpose of biological classification?",o:["To organise organisms and support identification and comparison","To give every organism several unrelated names","To show that all organisms are identical","To replace observation"],a:0,w:"Classification organises biodiversity, supports identification and provides a common framework for comparing organisms."},
@@ -1640,9 +1640,9 @@ const d={
 "bio-light-microscope":["Compound microscope: light path",["Light source","Condenser / diaphragm","Specimen on slide","Objective lens","Eyepiece lens","Magnified image"]],
 "bio-entrepreneurship-fish":["Fish production cycle",["Hatchery: eggs and fry","Nursery: fingerlings","Grow-out: feeding and care","Harvest","Processing and marketing"]],
 "bio-entrepreneurship-crop":["Sustainable crop production",["Prepare healthy soil","Select viable seeds","Plant at suitable spacing","Water and manage pests","Harvest at maturity","Store safely"]],
-"bio-cell-theory-types":["Cell diversity",["Unicellular organism","Animal cell","Plant cell","Bacterial cell","Specialised cells"]],
-"bio-cell-organelles":["Plant cell: structures",["Cell wall","Cell membrane","Cytoplasm","Nucleus","Chloroplasts","Large vacuole"]],
-"bio-cell-movement":["Movement across cell membrane",["High concentration","Net diffusion →","Selectively permeable membrane","Low concentration","Equilibrium: no net movement"]],
+"bio-cell-theory-types":["Diffusion",["High particle concentration","Random particle movement","Net movement down gradient","Low particle concentration","Equilibrium: no net movement"]],
+"bio-cell-organelles":["Osmosis",["Dilute solution: higher water potential","Water moves through selectively permeable membrane","Concentrated cell sap: lower water potential","Plant cell becomes turgid or plasmolysed depending on solution"]],
+"bio-cell-movement":["Active and bulk transport",["ATP supplies energy","Carrier protein pumps ions against gradient","Endocytosis: vesicle enters cell","Exocytosis: vesicle releases contents"]],
 "bio-living-keys-classification":["Dichotomous identification key",["Start with specimen","Choice 1: feature present / absent","Follow matching branch","Make next paired choice","Reach identification"]],
 "bio-lower-organisms":["Lower plant-like and fungal groups",["Rhizopus: hyphae and spores","Moss: rhizoids and leafy shoots","Fern: fronds and sori","Compare reproduction and structure"]],
 "bio-ecology-habitats":["Ecosystem components",["Abiotic: light, water, soil, air","Producers: green plants","Consumers: animals","Decomposers: fungi and bacteria","Interactions and nutrient cycling"]],
