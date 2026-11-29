@@ -257,6 +257,7 @@ const physicsAlignment={
 const mathematicsAlignment={
 "math-real-numbers":{outcome:"1.1.1.LO.1",standard:"1.1.1.CS.1",indicator:"1.1.1.LI.1",text:"Develop the real-number system using the closure property; test closure of number subsets under addition, subtraction, multiplication and division."},
 "math-closure-properties":{outcome:"1.1.1.LO.1",standard:"1.1.1.CS.1",indicator:"1.1.1.LI.3",text:"Establish commutative, associative, identity, inverse and distributive properties of real numbers."},
+"math-real-properties":{outcome:"1.1.1.LO.1",standard:"1.1.1.CS.1",indicator:"1.1.1.LI.3",text:"Apply the commutative, associative, identity, inverse and distributive properties of real-number operations to simplify expressions and solve problems."},
 "math-rational-irrational":{outcome:"1.1.1.LO.1",standard:"1.1.1.CS.1",indicator:"1.1.1.LI.2",text:"Distinguish rational and irrational numbers using conversion of common fractions to decimals and solve related problems."},
 "math-set-two":{outcome:"1.1.1.LO.2",standard:"1.1.1.CS.2",indicator:"1.1.1.LI.1",text:"Determine properties of subsets for two-set problems, vocabulary and operations, and solve real-life problems."},
 "math-three-sets":{outcome:"1.1.1.LO.2",standard:"1.1.1.CS.2",indicator:"1.1.1.LI.2",text:"Organise information visually to establish relationships among three sets and conduct mini-surveys."},
