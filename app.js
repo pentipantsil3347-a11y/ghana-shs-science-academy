@@ -1848,6 +1848,41 @@ if(currentSubject==='physics'){
  const match=sets.find(x=>x[0].test(title));
  if(match)theoryItems=match[1];
 }
+if(currentSubject==='additional-maths'){
+ const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const additionalMathsTheoryBank=[
+ [/^binary operations and operation tables$/,[
+ ["Define a binary operation on a set and explain the condition that must be satisfied for a rule to be a binary operation.","A binary operation on a non-empty set S is a rule that assigns exactly one element of S to every ordered pair of elements of S. It must be well-defined for every pair, single-valued, and closed in S: for all a,b in S, a*b must also belong to S."],
+ ["On the real numbers define a*b=a+b−2ab. Evaluate 3*2 and determine whether 0 is an identity element.","3*2=3+2−2(3)(2)=5−12=−7. For 0 to be an identity, a*0=a and 0*a=a for every real a. Here a*0=a and 0*a=a, so 0 is a two-sided identity."]
+ ]],
+ [/^properties of binary operations$/,[
+ ["Explain closure, commutativity, associativity and distributivity for a binary operation.","Closure means a*b remains in the set. Commutativity means a*b=b*a. Associativity means (a*b)*c=a*(b*c). Distributivity describes how one operation interacts with another, for example a*(b+c)=a*b+a*c when the operations are ordinary multiplication and addition."],
+ ["For a*b=a+b+1 on the integers, test commutativity and associativity, showing your working.","Commutativity: a*b=a+b+1=b+a+1=b*a. Associativity: (a*b)*c=(a+b+1)+c+1=a+b+c+2; a*(b*c)=a+(b+c+1)+1=a+b+c+2. Therefore the operation is both commutative and associative."]
+ ]],
+ [/^identity elements and inverses$/,[
+ ["What is an identity element for a binary operation? Distinguish a left identity from a right identity.","An identity e satisfies e*a=a for every a (left identity) and/or a*e=a (right identity). A two-sided identity satisfies both conditions. The identity depends on the operation and the set."],
+ ["For a*b=a+b−2ab on the real numbers, find the identity and derive the inverse of an element a, where it exists.","The identity is 0 because a*0=0*a=a. The inverse x satisfies a*x=0. Thus a+x−2ax=0, so x(1−2a)=−a and x=a/(2a−1), provided a≠1/2. For a=1/2 no inverse exists because the equation has no solution."]
+ ]],
+ [/^sets set operations and venn diagrams$/,[
+ ["Define union, intersection, complement and difference of sets, using set notation.","A∪B contains elements in A or B or both. A∩B contains elements common to both. A′ (relative to universal set U) contains elements in U but not A. A\B contains elements in A that are not in B."],
+ ["In a class of 40 learners, 23 study French, 18 study Spanish and 7 study both. Find how many study at least one language and how many study neither.","n(F∪S)=n(F)+n(S)−n(F∩S)=23+18−7=34. Neither=40−34=6 learners. The overlap is subtracted once because it was counted in both groups."]
+ ]],
+ [/^binomial theorem and pascal triangle$/,[
+ ["State the binomial theorem for a positive integer n and explain how Pascal's triangle gives the coefficients.","(a+b)^n=Σ from r=0 to n of C(n,r)a^(n−r)b^r. The coefficients C(n,r) form row n of Pascal's triangle; each interior entry is the sum of the two entries immediately above it."],
+ ["Expand (2x−1)^4 using the binomial theorem.","(2x−1)^4=(2x)^4+4(2x)^3(−1)+6(2x)^2(−1)^2+4(2x)(−1)^3+(−1)^4 = 16x^4−32x^3+24x^2−8x+1."]
+ ]],
+ [/^surds and operations on surds$/,[
+ ["Define a surd and simplify √72−2√8+√18, showing each step.","A surd is an irrational root expressed exactly in radical form. √72=6√2, √8=2√2 and √18=3√2. Therefore 6√2−2(2√2)+3√2=(6−4+3)√2=5√2."],
+ ["Rationalise the denominator of 5/(√3+1), showing the conjugate used.","Multiply numerator and denominator by the conjugate √3−1: 5/(√3+1) × (√3−1)/(√3−1)=5(√3−1)/(3−1)=5(√3−1)/2."]
+ ]],
+ [/^indices and logarithms$/,[
+ ["State four laws of indices for non-zero a and explain how fractional indices are related to roots.","a^m×a^n=a^(m+n); a^m/a^n=a^(m−n); (a^m)^n=a^(mn); a^0=1. Also a^(1/n)=ⁿ√a and a^(m/n)=ⁿ√(a^m), where the expressions are defined."],
+ ["Solve 3^(2x−1)=27 and evaluate log₂32, explaining the relationship between logarithms and indices.","Since 27=3³, 2x−1=3, so x=2. log₂32=5 because 2⁵=32. A logarithm answers the question: to what power must the base be raised to obtain the given number?"]
+ ]]
+ ];
+ const matched=additionalMathsTheoryBank.find(entry=>entry[0].test(title));
+ if(matched)theoryItems=matched[1];
+}
 if(currentSubject==='chemistry'){
  const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
  const chemistryTheoryBank=[
