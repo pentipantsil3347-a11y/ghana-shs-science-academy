@@ -1,3 +1,5 @@
+- SHS 1 Physics navigation audit — corrected the displayed topic numbering so the 19 authored Physics units now run consecutively from 1 to 19. The change only updates display titles; lesson content and title-based assessment matching are preserved. JavaScript syntax passed. Full NaCCA strand/sub-strand alignment and browser/device testing remain in progress.
+
 # Ghana SHS Science Academy
 
 A browser-based digital textbook project for learners in Ghana's SHS Science learning area.
