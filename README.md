@@ -4,6 +4,8 @@ A browser-based digital textbook project for learners in Ghana's SHS Science lea
 
 ## Current application
 
+- SHS 1 assessment expansion: added two topic-specific structured theory questions with model answers for each of the six currently authored Social Studies units and six ICT units. These appear in the existing Theory tab; no separate practice or quiz mode was introduced. The questions are authored for the current lesson titles and still require curriculum-indicator review.
+
 ## Application structure
 
 The app is kept as a lightweight static web application with separate responsibilities:
