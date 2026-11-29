@@ -960,6 +960,135 @@ const sets=[
 const hit=sets.find(x=>x[0].test(title));
 if(hit)return hit[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
 }
+if(currentSubject==='ict'){
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const sets=[
+[/^computer systems hardware software and users$/ ,[
+["Which component is commonly called the brain of a computer?",["CPU","Monitor","Keyboard","Printer"],0,"The central processing unit executes instructions and controls processing."],
+["Which is an example of system software?",["Operating system","Presentation slide","Photograph","Spreadsheet cell"],0,"An operating system manages hardware and provides services for applications."],
+["Which device is an output device?",["Mouse","Keyboard","Monitor","Scanner"],2,"A monitor presents information from the computer to the user."]
+]],
+[/^data representation bits bytes and binary$/ ,[
+["A bit can have which values?",["0 or 1","0 to 9","A to Z","Any decimal number"],0,"A bit is a binary digit and has one of two values, 0 or 1."],
+["How many bits are in one byte?",["4","8","16","32"],1,"One byte consists of eight bits."],
+["What is the binary equivalent of decimal 5?",["101","110","111","100"],0,"5 = 4 + 1, so its binary representation is 101."]
+]],
+[/^productivity software and information handling$/ ,[
+["Which application is best suited to calculations in rows and columns?",["Word processor","Spreadsheet","Media player","Web browser"],1,"Spreadsheets organise data in cells and support formulas and calculations."],
+["Which feature helps arrange information under headings in a document?",["Table","Recycle Bin","Taskbar","Firewall"],0,"Tables organise information into rows and columns."],
+["Why should a learner save work using a meaningful file name?",["To make it easier to identify and retrieve","To increase screen brightness","To remove all viruses","To change the file type automatically"],0,"Descriptive file names make documents easier to organise and find."]
+]],
+[/^computer networks and the internet$/ ,[
+["A network that connects computers within a school laboratory is usually a ____.",["LAN","WAN","PAN","Satellite"],0,"A local area network covers a limited area such as a school or office."],
+["Which device forwards data between different networks?",["Router","Keyboard","Speaker","Scanner"],0,"A router directs packets between networks."],
+["The internet is best described as ____.",["A global network of interconnected networks","One computer in a school","A type of printer","A single application"],0,"The internet connects many networks using common communication protocols."]
+]],
+[/^cyber safety privacy and responsible use$/ ,[
+["A message that tricks a user into revealing a password is an example of ____.",["Phishing","Formatting","Compression","Defragmentation"],0,"Phishing uses deceptive messages or websites to steal information."],
+["Which is the safest password practice?",["Reuse one short password everywhere","Use long, unique passwords for different accounts","Share passwords with classmates","Write passwords on a public noticeboard"],1,"Unique, strong passwords reduce the impact of account compromise."],
+["What should you do before sharing another person's photograph online?",["Obtain their permission","Post it immediately","Add their phone number","Share their password"],0,"Respect privacy and obtain consent before sharing another person's image."]
+]],
+[/^algorithms problem solving and computational thinking$/ ,[
+["An algorithm is ____.",["A step-by-step procedure for solving a problem","A computer monitor","A storage device","A type of virus"],0,"An algorithm is an ordered set of instructions for solving a problem."],
+["Which flowchart symbol usually represents a decision?",["Diamond","Oval","Rectangle","Arrow"],0,"A diamond represents a decision or condition with alternative paths."],
+["Breaking a complex problem into smaller manageable parts is called ____.",["Decomposition","Encryption","Formatting","Broadcasting"],0,"Decomposition divides a complex problem into smaller subproblems."]
+]],
+[/^creating and formatting documents with word processors$/ ,[
+["Which feature checks spelling in a word-processing document?",["Spell checker","Slide sorter","Cell formula","Router"],0,"A spell checker identifies possible spelling errors."],
+["Which alignment makes text line up evenly along both left and right margins?",["Centre","Right","Justify","Left"],2,"Justified text is aligned along both margins."],
+["A header normally appears ____.",["At the top of a page","Only in a spreadsheet formula","Inside the recycle bin","At the end of every word"],0,"A header is repeated information in the top margin of a page."]
+]],
+[/^spreadsheets charts and presentations for information$/ ,[
+["In a spreadsheet, a cell is identified by its ____.",["Column letter and row number","Font and colour","Slide and animation","File size"],0,"A cell reference combines a column letter and row number, such as B4."],
+["Which chart is useful for comparing values across categories?",["Bar chart","Flowchart","Network diagram","Text box"],0,"A bar chart compares quantities across categories."],
+["Which presentation practice improves readability?",["Use brief points and legible text","Fill every slide with paragraphs","Use many distracting animations","Use very small fonts"],0,"Concise content and readable fonts help an audience follow a presentation."]
+]],
+[/^emerging technologies and their applications$/ ,[
+["Artificial intelligence generally refers to systems that ____.",["Perform tasks associated with human intelligence","Only store printed books","Replace every network cable","Work without data"],0,"AI systems perform tasks such as recognising patterns, language or making predictions."],
+["Which technology uses connected sensors to collect and exchange data?",["Internet of Things","Typewriter","Photocopier","Manual filing"],0,"The Internet of Things connects devices and sensors to collect and share data."],
+["Why should emerging technologies be assessed for ethical impact?",["They can affect privacy, fairness, safety and employment","They always have no risks","They cannot collect data","They remove the need for human decisions"],0,"Technology can create social and ethical risks that should be considered."]
+]],
+[/^connecting and communicating online$/ ,[
+["Which field in an email identifies the main topic of the message?",["Subject","Attachment","Password","Browser history"],0,"A clear subject line tells the recipient what the message concerns."],
+["What is a digital footprint?",["The trail of information created by online activity","A computer's physical weight","A printer setting","A type of keyboard"],0,"Posts, searches and interactions can leave a digital footprint."],
+["How can a learner check whether an online claim is reliable?",["Check the source, date and evidence and compare trusted sources","Forward it immediately","Trust the headline only","Assume every image is genuine"],0,"Check authorship, date, supporting evidence and independent reliable sources."]
+]],
+[/^computer networks topologies and transmission media$/ ,[
+["In a star topology, devices connect to ____.",["A central switch or hub","One closed loop only","A single shared bus only","No network device"],0,"A star network connects devices to a central networking device."],
+["Which transmission medium carries data as light pulses?",["Optical fibre","Twisted-pair copper","Coaxial copper only","Radio antenna"],0,"Optical fibre carries information using light."],
+["A network covering a large geographical area is called a ____.",["WAN","LAN","PAN","Single-user system"],0,"A wide area network spans large geographical distances."]
+]],
+[/^data and information security$/ ,[
+["The confidentiality, integrity and availability model is known as ____.",["CIA triad","CPU cycle","URL system","Binary tree"],0,"The CIA triad describes core information security goals."],
+["Which action helps protect files from ransomware or accidental loss?",["Keeping secure backups","Sharing passwords","Disabling updates","Opening unknown attachments"],0,"Backups allow information to be restored after loss or attack."],
+["Multi-factor authentication improves security by ____.",["Requiring more than one proof of identity","Removing the need for passwords in every case","Sharing accounts","Making all files public"],0,"MFA adds another verification factor beyond a password."]
+]]
+];
+const match=sets.find(x=>x[0].test(title));
+if(match)return match[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
+}
+if(currentSubject==='pehcore'){
+const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const sets=[
+[/^physical education health and total well being$/ ,[
+["Physical education aims to develop ____.",["Physical, mental and social well-being","Only examination skills","Only muscle size","Only professional athletes"],0,"Physical education supports total well-being through movement, knowledge and positive participation."],
+["Which is an example of a health-related benefit of regular physical activity?",["Improved cardiovascular fitness","Guaranteed immunity to all diseases","No need for sleep","Automatic weight loss in everyone"],0,"Regular activity can improve heart and lung fitness and support general health."],
+["Why should physical education be inclusive?",["Everyone should have safe opportunities to participate","Only the strongest learners should take part","Learners with disabilities should always be excluded","Rules should never be adapted"],0,"Inclusive PE adapts activities so learners with different abilities can participate safely."]
+]],
+[/^physical fitness and its components$/ ,[
+["Which is a component of health-related fitness?",["Cardiorespiratory endurance","Typing speed","Memory of dates","Drawing skill"],0,"Health-related fitness includes endurance, muscular strength, muscular endurance, flexibility and body composition."],
+["The ability of a muscle to exert force is called ____.",["Muscular strength","Flexibility","Coordination","Balance"],0,"Muscular strength is the ability to exert force against resistance."],
+["Which test may assess flexibility?",["Sit-and-reach test","50-m sprint","Standing long jump","Pulse count only"],0,"The sit-and-reach test is commonly used to assess flexibility of the lower back and hamstrings."]
+]],
+[/^exercise principles warm up and cool down$/ ,[
+["A warm-up prepares the body for activity by ____.",["Gradually increasing heart rate and muscle temperature","Immediately exhausting the muscles","Stopping blood flow","Reducing body temperature sharply"],0,"A gradual warm-up prepares the cardiovascular and muscular systems."],
+["Which principle means increasing training demands gradually?",["Progression","Reversibility","Specificity","Rest only"],0,"Progression increases training load in a planned and safe manner."],
+["A cool-down helps the body ____.",["Return gradually towards its resting state","Stop circulation suddenly","Avoid all sweating","Increase injury risk"],0,"A cool-down allows heart rate and breathing to decrease gradually."]
+]],
+[/^the body and its response to exercise$/ ,[
+["During exercise, heart rate generally ____.",["Increases to deliver more oxygen and nutrients","Falls to zero","Remains identical in every person","Stops circulation"],0,"The heart pumps faster to meet working muscles' increased demands."],
+["Which body system brings oxygen from the lungs to working muscles?",["Circulatory system","Digestive system","Skeletal system only","Urinary system"],0,"Blood transports oxygen from the lungs to tissues."],
+["Sweating helps regulate body temperature through ____.",["Evaporation","Freezing","Condensation only","Radiation from bones"],0,"Evaporation of sweat removes heat from the skin."]
+]],
+[/^nutrition hydration rest and hygiene$/ ,[
+["Which nutrient is a major source of energy for many activities?",["Carbohydrate","Vitamin C only","Water only","Mineral salts only"],0,"Carbohydrates are an important energy source, especially during moderate to vigorous activity."],
+["Why is hydration important during exercise?",["It replaces water lost through sweat and supports body functions","It stops the need for food","It prevents every injury","It increases body temperature"],0,"Water supports temperature regulation, circulation and normal body functions."],
+["Adequate sleep and rest help the body ____.",["Recover and adapt to activity","Lose all muscle","Avoid learning","Stop growing"],0,"Rest supports recovery, repair and readiness for further activity."]
+]],
+[/^safety first aid awareness inclusion and fair play$/ ,[
+["Before starting a physical activity, learners should ____.",["Check the activity area and equipment for hazards","Ignore broken equipment","Remove all safety rules","Compete before instructions"],0,"A safety check helps identify hazards before participation."],
+["Fair play means ____.",["Respecting rules, opponents and officials","Winning at any cost","Deliberately injuring opponents","Ignoring decisions"],0,"Fair play promotes respect, honesty and safe participation."],
+["If a learner is seriously injured, the first response should be to ____.",["Make the area safe and seek trained help","Move them roughly","Give food immediately","Leave them alone"],0,"Protect the scene, avoid unnecessary movement and get a qualified adult or emergency assistance."]
+]],
+[/^career pathways in physical activity and sports$/ ,[
+["Which professional helps athletes improve performance through training plans?",["Coach","Referee only","Spectator","Scoreboard operator"],0,"Coaches plan and guide training and skill development."],
+["A sports physiotherapist mainly supports ____.",["Injury prevention, rehabilitation and movement recovery","Ticket sales","Changing game rules","Broadcast advertising"],0,"Physiotherapists help assess and rehabilitate movement-related injuries."],
+["Which quality is important in sports leadership?",["Communication and fairness","Dishonesty","Disrespect","Ignoring safety"],0,"Effective leaders communicate clearly and model respect and fairness."]
+]],
+[/^traditional dances culture and movement$/ ,[
+["Traditional dance can communicate ____.",["Cultural identity, history and community values","Only mathematics formulas","No social meaning","Only individual fitness scores"],0,"Dance can preserve and express a community's heritage and identity."],
+["Why should learners study the context of a traditional dance?",["To understand its meaning, occasions and cultural significance","To mock unfamiliar movements","To remove its history","To assume all dances are identical"],0,"Context helps learners appreciate the meaning and role of dance."],
+["Which practice shows respect when learning a traditional dance?",["Learn its background and follow respectful guidance","Use sacred movements carelessly","Ignore community permission","Misrepresent its origin"],0,"Respectful learning recognises the source community and cultural context."]
+]],
+[/^gymnastics balance movement and safe practice$/ ,[
+["Which ability is especially important in balancing activities?",["Postural control","Typing speed","Long-distance hearing","Colour recognition only"],0,"Balance requires control of body position over a base of support."],
+["A safe gymnastics lesson should use ____.",["Suitable mats, clear space and teacher supervision","Slippery floors","Unsupervised high-risk stunts","Damaged equipment"],0,"Safe equipment, space and supervision reduce injury risk."],
+["Why should gymnastics skills be learned progressively?",["To build control and confidence before harder skills","To skip basic movements","To increase risk","To avoid practising"],0,"Progressive learning develops technique and reduces injury risk."]
+]],
+[/^organised sports participation rules and fair play$/ ,[
+["Why are rules important in organised sport?",["They make play structured, fair and safer","They remove teamwork","They guarantee every team wins","They prevent skill development"],0,"Rules establish common expectations and help protect participants."],
+["A referee's main responsibility is to ____.",["Apply the rules impartially","Choose a favourite team","Ignore dangerous play","Change scores secretly"],0,"Officials apply the rules fairly and help maintain safe competition."],
+["Which behaviour demonstrates teamwork?",["Communicating and supporting teammates","Blaming others","Ignoring team strategy","Breaking rules deliberately"],0,"Teamwork involves cooperation, communication and shared responsibility."]
+]],
+[/^health wellness fitness and healthy active living$/ ,[
+["Wellness includes ____.",["Physical, mental and social aspects of health","Only body weight","Only sporting ability","Only absence of fever"],0,"Wellness is broader than fitness and includes multiple dimensions of health."],
+["Which habit supports healthy active living?",["Regular physical activity and balanced nutrition","Long periods of inactivity","Chronic sleep deprivation","Avoiding water"],0,"Activity, nutrition, hydration and rest support long-term health."],
+["A personal fitness goal should be ____.",["Specific, realistic and measurable","Impossible to measure","Unrelated to ability","Changed every hour"],0,"Clear measurable goals help track progress and maintain motivation."]
+]]
+];
+const match=sets.find(x=>x[0].test(title));
+if(match)return match[1].map(x=>({q:x[0],o:x[1],a:x[2],w:x[3]}));
+}
 const bank=currentSubject==='biology'?[]:currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
 const terms=(selectedTopicTitle+' '+selectedTopicSub).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
