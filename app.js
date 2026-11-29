@@ -565,6 +565,77 @@ const additionalMathsObjectives=[
 const match=additionalMathsObjectives.find(entry=>entry[0].test(title));
 if(match)return match[1];
 }
+
+if(currentSubject==='social'||currentSubject==='ict'){
+ const title=selectedTopicTitle.toLowerCase().replace(/^\\d+\\.\\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const socialStudiesObjectives=[
+ [/^social studies society and citizenship$/ ,[
+ {q:"Which statement best describes Social Studies?",o:["An integrated study of people, society and their environment","The study of physical exercise only","The study of chemical reactions","The memorisation of dates without interpretation"],a:0,w:"Social Studies integrates ideas from several social sciences to understand society and develop responsible citizenship."},
+ {q:"Which action demonstrates responsible citizenship in a school community?",o:["Damaging shared property","Respecting others' rights and helping protect public facilities","Spreading unverified allegations","Excluding learners from different backgrounds"],a:1,w:"Responsible citizenship includes respecting rights, obeying lawful rules and caring for shared resources."},
+ {q:"Which institution is primarily responsible for providing formal education?",o:["School","Market","Transport station","Sports club"],a:0,w:"Schools provide organised teaching, learning and skills development."}
+ ]],
+ [/^culture identity values and socialisation$/ ,[
+ {q:"Which of the following is an example of material culture?",o:["A traditional language","A shared belief","A kente cloth","A social value"],a:2,w:"Material culture consists of physical objects; language, beliefs and values are non-material."},
+ {q:"The process through which people learn society's values, norms and skills is called:",o:["Urbanisation","Socialisation","Industrialisation","Migration"],a:1,w:"Socialisation is the lifelong learning of the knowledge and behaviour needed to participate in society."},
+ {q:"Which response best demonstrates respect for Ghana's cultural diversity?",o:["Assuming all communities have identical customs","Mocking unfamiliar languages","Learning about traditions accurately and without stereotyping","Treating one group's practices as universal"],a:2,w:"Respectful cultural understanding recognises differences and avoids stereotypes."}
+ ]],
+ [/^the environment sanitation and sustainability$/ ,[
+ {q:"Which is a likely consequence of dumping solid waste into drains?",o:["Improved water quality","Blocked drainage and increased flood risk","Greater soil fertility everywhere","Reduced breeding of pests"],a:1,w:"Waste can obstruct water flow, contribute to flooding and create unhealthy conditions."},
+ {q:"Sustainable development means:",o:["Using all resources as quickly as possible","Meeting present needs while protecting future generations' ability to meet theirs","Stopping all economic activity","Focusing only on short-term profit"],a:1,w:"Sustainability balances environmental protection, social well-being and economic activity over time."},
+ {q:"Which practice helps protect community water sources?",o:["Dumping chemicals near streams","Washing vehicles directly in a drinking-water source","Preventing waste and harmful runoff from entering water bodies","Disposing of batteries in rivers"],a:2,w:"Preventing pollution at its source protects water quality and aquatic ecosystems."}
+ ]],
+ [/^population migration and urbanisation$/ ,[
+ {q:"Natural population increase occurs when:",o:["Deaths exceed births","Births exceed deaths","All migration stops","The population density is zero"],a:1,w:"Natural increase is the difference between births and deaths when births are greater."},
+ {q:"Which is a possible pull factor for rural-to-urban migration?",o:["Lack of services in the destination","Access to employment and education opportunities","A desire to avoid all social contact","The absence of transport"],a:1,w:"People may be attracted by jobs, education, healthcare and other services."},
+ {q:"Population density is calculated by:",o:["Land area divided by population","Population divided by land area","Birth rate plus death rate","Migration multiplied by rainfall"],a:1,w:"Population density expresses the number of people per unit of land area."}
+ ]],
+ [/^governance democracy rights and the rule of law$/ ,[
+ {q:"The rule of law requires that:",o:["Only ordinary citizens obey the law","Public officials are above the law","Everyone, including people in authority, is subject to the law","Laws are applied only to unpopular people"],a:2,w:"The rule of law means no person is above the law and legal processes should be fair."},
+ {q:"Which is an example of democratic participation?",o:["Taking part in lawful elections and public consultation","Using threats to silence opponents","Destroying public records","Preventing others from expressing lawful views"],a:0,w:"Democracy includes participation in choosing leaders and influencing public decisions."},
+ {q:"Which quality is associated with good governance?",o:["Secrecy and arbitrary decisions","Accountability and transparency","Discrimination and intimidation","Unrestricted misuse of public funds"],a:1,w:"Accountability and transparency help public institutions explain and justify their decisions."}
+ ]],
+ [/^national development and active community participation$/ ,[
+ {q:"Which is a broad indicator of national development?",o:["Only the number of luxury vehicles","Access to education, healthcare, decent work and safe water","Only the size of the capital city","The number of advertisements"],a:1,w:"Development concerns people's quality of life and includes social, economic and environmental conditions."},
+ {q:"A useful first step when planning a community project is to:",o:["Identify a real need with input from affected people","Spend the entire budget immediately","Ignore who will benefit","Avoid setting objectives"],a:0,w:"Understanding the problem and consulting affected people helps make a project relevant."},
+ {q:"Why should a small enterprise keep accurate financial records?",o:["To hide its costs","To track income, expenses and business performance","To avoid serving customers","To guarantee that it never faces risk"],a:1,w:"Records help owners understand costs, income, cash flow and whether the enterprise is viable."}
+ ]]
+ ];
+ const ictObjectives=[
+ [/^computer systems hardware software and users$/ ,[
+ {q:"Which of the following is an input device?",o:["Monitor","Keyboard","Speaker","Projector"],a:1,w:"A keyboard sends data and instructions into a computer."},
+ {q:"Which component executes program instructions and processes data?",o:["CPU","Printer","Mouse pad","Loudspeaker"],a:0,w:"The central processing unit carries out instructions and performs processing."},
+ {q:"Which statement about RAM is correct?",o:["It is generally volatile working memory","It is a type of printer","It permanently stores all files without power","It is an input device"],a:0,w:"RAM temporarily holds programs and data in use and normally loses its contents when power is removed."}
+ ]],
+ [/^data representation bits bytes and binary$/ ,[
+ {q:"How many bits are in one byte?",o:["4","8","16"," byte"],a:1,w:"One byte consists of eight bits."},
+ {q:"What is the denary value of 1011₂?",o:["9","10","11","13"],a:2,w:"1011₂ = 8 + 0 + 2 + 1 = 11."},
+ {q:"In a digital image, colour depth refers to:",o:["The physical thickness of the screen","The number of bits used to represent each pixel's colour","The number of files in a folder","The speed of a printer"],a:1,w:"Colour depth describes how many bits represent the colour information for each pixel."}
+ ]],
+ [/^productivity software and information handling$/ ,[
+ {q:"Which spreadsheet formula adds values from cells B2 to B6?",o:["=SUM(B2:B6)","=ADD(B2-B6)","=TOTAL(B2;B6)","=PLUS(B2:B6)"],a:0,w:"SUM adds the values in the specified range."},
+ {q:"In a database, a field is:",o:["A complete collection of unrelated databases","One category of information in a record","A printed page","A type of computer virus"],a:1,w:"A field stores one attribute, such as surname or date of birth."},
+ {q:"Which feature makes a presentation easier for an audience to read?",o:["Very small text and crowded slides","Consistent layout and readable text","Unrelated images on every slide","Long paragraphs in every heading"],a:1,w:"Clear, consistent design and readable text help an audience follow the message."}
+ ]],
+ [/^computer networks and the internet$/ ,[
+ {q:"A Local Area Network (LAN) usually connects devices within:",o:["A limited area such as a school building","The entire world only","A single computer chip","An orbit around Earth"],a:0,w:"A LAN covers a relatively small geographic area such as a home, office or school."},
+ {q:"Which device forwards data between different networks?",o:["Router","Keyboard","Scanner","Webcam"],a:0,w:"A router directs data packets between networks."},
+ {q:"What does HTTPS provide in addition to ordinary HTTP communication?",o:["An encrypted connection","A guaranteed truthful website","Free unlimited storage","Automatic removal of all viruses"],a:0,w:"HTTPS uses encryption to help protect data exchanged between a browser and website."}
+ ]],
+ [/^cyber safety privacy and responsible use$/ ,[
+ {q:"A message that tricks a user into revealing a password is an example of:",o:["Phishing","Formatting","Defragmentation","Data compression"],a:0,w:"Phishing uses deceptive messages or websites to steal sensitive information."},
+ {q:"Which is the strongest password practice?",o:["Reusing one short password everywhere","Using a long, unique password for each account","Sharing passwords with classmates","Writing passwords on a public noticeboard"],a:1,w:"Long, unique passwords reduce the damage caused if one account is compromised."},
+ {q:"Before sharing another person's photograph online, you should:",o:["Post it immediately","Ask for permission and consider their privacy","Add their phone number","Assume consent because the photo exists"],a:1,w:"Responsible digital citizenship respects consent, privacy and the person's dignity."}
+ ]],
+ [/^algorithms problem solving and computational thinking$/ ,[
+ {q:"An algorithm is:",o:["A finite sequence of clear steps for solving a problem","A computer screen","A random collection of files","A type of network cable"],a:0,w:"An algorithm gives ordered, unambiguous steps to complete a task."},
+ {q:"Which flowchart symbol commonly represents a decision?",o:["Diamond","Oval","Parallelogram","Rectangle"],a:0,w:"A diamond represents a decision or condition with alternative paths."},
+ {q:"In programming, iteration means:",o:["Repeating a set of instructions","Deleting all variables","Displaying only a title","Turning off the computer"],a:0,w:"Iteration repeats instructions while or until a specified condition is met."}
+ ]]
+ ];
+ const selected=currentSubject==='social'?socialStudiesObjectives:ictObjectives;
+ const match=selected.find(entry=>entry[0].test(title));
+ return match?match[1]:[];
+}
 if(currentSubject==='biology'){
 const title=selectedTopicTitle.toLowerCase().replace(/^\d+\.\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
 const biologyTopicQuestions=[
