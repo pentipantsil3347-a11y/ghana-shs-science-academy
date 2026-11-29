@@ -1371,8 +1371,30 @@ const pehCurriculumObjectives=[
 {q:"Why should training load increase gradually?",o:["To allow the body to adapt and reduce injury risk","To make every session exhausting","To remove the need for rest","To guarantee immediate performance gains"],a:0,w:"Progressive overload allows adaptation when increases are appropriate and recovery is included."}
 ]]
 ];
-const matched=pehCurriculumObjectives.find(entry=>entry[0].test(title));
-if(matched)return matched[1];
+const pehAdditionalObjectives=[
+[/^career pathways in physical activity and sports$/ ,[
+{q:"Which professional is most likely to plan and manage a school sports competition?",o:["Sports administrator or event manager","Spectator","Sports fan","Stadium visitor"],a:0,w:"Sports administrators and event managers coordinate facilities, schedules, personnel, budgets and event safety."},
+{q:"Why is continuing professional development important in a sports career?",o:["It keeps knowledge and practice current","It removes the need for ethical conduct","It guarantees fame","It replaces all practical experience"],a:0,w:"Ongoing learning helps professionals update skills, understand current evidence and maintain safe, effective practice."}
+]],
+[/^traditional dances culture and movement$/ ,[
+{q:"In dance, a formation describes:",o:["How performers are arranged in space","The price of costumes","The length of the school term","The audience's age"],a:0,w:"Formation refers to the spatial arrangement of dancers, such as a line, circle or semicircle."},
+{q:"Which practice helps prevent cultural misrepresentation during a dance presentation?",o:["Credit the source community and explain the context accurately","Claim every dance has the same meaning","Remove all cultural context","Invent a history for the performance"],a:0,w:"Accurate attribution and respectful contextual explanation help preserve cultural meaning."}
+]],
+[/^gymnastics balance movement and safe practice$/ ,[
+{q:"Which action is an appropriate safety check before gymnastics?",o:["Check mats, floor space and equipment stability","Practise beside sharp furniture","Ignore damaged equipment","Allow unsupervised advanced stunts"],a:0,w:"The practice area and equipment should be inspected and hazards removed before activity."},
+{q:"What does controlled landing technique help to do?",o:["Absorb impact safely through appropriate joint and muscle action","Increase impact on locked joints","Guarantee no injury can occur","Replace the need for suitable surfaces"],a:0,w:"Bending the hips, knees and ankles appropriately helps absorb landing forces; instruction and suitable surfaces remain essential."}
+]],
+[/^organised sports participation rules and fair play$/ ,[
+{q:"What is the main purpose of a referee or umpire?",o:["Apply the rules impartially and manage the contest","Choose the winning team before play","Coach one team during play","Ignore dangerous conduct"],a:0,w:"Officials apply the rules consistently, make decisions and help maintain safe, fair play."},
+{q:"Which is an example of an inclusive adaptation in sport?",o:["Adjusting equipment or rules to enable meaningful participation","Excluding beginners from all activities","Allowing only the strongest learners to play","Ignoring individual safety needs"],a:0,w:"Adaptations can make activities accessible while preserving the learning or sporting purpose."}
+]],
+[/^health wellness fitness and healthy active living$/ ,[
+{q:"Which is the best way to monitor exercise intensity during a session?",o:["Use an appropriate method such as perceived exertion or heart-rate guidance","Assume every learner has the same capacity","Continue despite warning symptoms","Compete to exercise at maximum effort every day"],a:0,w:"Intensity should be appropriate to the person and activity; perceived exertion and suitable heart-rate methods can help monitor effort."},
+{q:"Why are rest and recovery important in a fitness programme?",o:["They allow the body to adapt and help reduce excessive fatigue","They prevent all future injuries","They make warm-ups unnecessary","They mean training should never progress"],a:0,w:"Recovery supports adaptation, performance and well-being. Programmes should balance activity with sufficient rest."}
+]]
+];
+const extraObjectives=pehAdditionalObjectives.find(entry=>entry[0].test(title));
+if(matched)return [...matched[1],...(extraObjectives?extraObjectives[1]:[])];
 }
 const bank=currentSubject==='biology'?[]:currentSubject==='social'?socialQuiz:currentSubject==='pehcore'?pehQuiz:currentSubject==='physics'?physicsQuiz:currentSubject==='chemistry'?chemistryQuiz:currentSubject==='mathematics'?mathematicsQuiz:currentSubject==='additional-maths'?additionalMathematicsQuiz:currentSubject==='english'?englishQuiz:currentSubject==='ict'?ictQuiz:quiz;
 const stop=new Set(['the','and','for','from','with','into','that','this','what','which','when','where','does','are','was','were','how','why','its','their','your','about','main','ideas','topic','explain','describe','apply','shs','one','two','three']);
@@ -2044,8 +2066,25 @@ const pehTheoryBank=[
 ["Explain the FITT principle and describe how a learner can use it to plan a safe weekly activity programme.","FITT means Frequency (how often), Intensity (how hard), Time (duration) and Type (kind of activity). A safe plan selects suitable activities, begins at an appropriate level, increases demands gradually, includes warm-up, cool-down and recovery, and considers facilities, hydration and individual ability. Learners should seek teacher or health-professional guidance when needed."]
 ]]
 ];
-const matched=pehTheoryBank.find(entry=>entry[0].test(title));
-if(matched)theoryItems=matched[1];
+const pehAdditionalTheory=[
+[/^career pathways in physical activity and sports$/ ,[
+["Explain why professional ethics, safeguarding and continuing development are important in sports careers.","Ethical practice protects participants' dignity, safety and rights. Safeguarding requires appropriate supervision, safe environments, clear reporting procedures and action on concerns. Continuing professional development keeps knowledge and skills current and supports competent, responsible practice."]
+]],
+[/^traditional dances culture and movement$/ ,[
+["Plan a short culturally respectful dance presentation and identify the information you should research before performing it.","Select a dance with guidance from reliable community or cultural sources; research its origin, purpose, music, movement vocabulary and appropriate context; credit the community and sources; rehearse safely; and explain the meaning accurately. Avoid treating distinct traditions as interchangeable."]
+]],
+[/^gymnastics balance movement and safe practice$/ ,[
+["Describe how a teacher can organise a safe, inclusive gymnastics lesson for learners with different abilities.","Inspect and arrange equipment safely, provide adequate space and mats, explain rules, demonstrate skills and use progressive stations. Offer suitable variations in height, support, duration or equipment; supervise actively; allow rest; and ensure learners attempt only skills appropriate to their preparation."]
+]],
+[/^organised sports participation rules and fair play$/ ,[
+["A school competition becomes heated after a disputed decision. Explain how players, officials and teachers should respond to restore fair play.","Players should remain calm, avoid retaliation and follow the rules. Officials should explain and apply the relevant rule impartially. Teachers should protect learners, address misconduct consistently, encourage respectful communication and review any safety concerns. The result should be settled through the recognised procedure."]
+]],
+[/^health wellness fitness and healthy active living$/ ,[
+["Develop a simple, balanced weekly physical-activity plan for a generally healthy SHS learner and explain how it should be adjusted safely.","A balanced plan can combine regular moderate aerobic activity, age-appropriate muscle- and bone-strengthening activities, mobility work and active recreation across the week, with recovery and reduced prolonged sitting. Frequency, intensity, time and type should match the learner's ability and current guidance. Increase activity gradually, warm up and cool down, hydrate, and stop and seek help for concerning symptoms."]
+]]
+];
+const extraTheory=pehAdditionalTheory.find(entry=>entry[0].test(title));
+if(matched)theoryItems=[...matched[1],...(extraTheory?extraTheory[1]:[])];
 }
 const cleanLessonText=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/\s+/g,' ').trim();
 const effectiveTheoryItems=theoryItems;
