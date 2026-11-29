@@ -93,6 +93,10 @@ jobs:
             await page.locator('button.topic-row').first().waitFor({state:'visible'});
             }
             console.log('Biology content audit passed for '+biologyCount+' topics: 3 MCQs and 2 theory model answers each.');
+            await page.locator('#app button.back-link').first().click();
+            await page.locator('#app button.back-link').first().click();
+            await page.locator('.nav button[data-page="subjects"]').click();
+            await page.locator('button.subject[data-id="chemistry"]').waitFor({state:'visible'});
                         // Return to the subject catalogue before opening Chemistry from the Biology content audit.
             await page.locator('.nav button[data-page="subjects"]').click();
 // Audit every Chemistry SHS 1 topic assessment.
